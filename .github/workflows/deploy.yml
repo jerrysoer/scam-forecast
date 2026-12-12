@@ -27,7 +27,7 @@ jobs:
         run: |
           python3 preview/build.py
           mkdir -p dist
-          cp preview/index.html dist/index.html
+          cp preview/index.html preview/privacy.html preview/og.png dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

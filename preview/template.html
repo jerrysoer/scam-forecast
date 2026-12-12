@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scam Forecast: Australia</title>
+<meta name="description" content="After an Australian company is breached: what was taken, which scams to expect, and what to do today. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Scam Forecast Australia">
+<meta property="og:description" content="Trackers tell you what happened. Scam Forecast tells you what happens next.">
+<meta property="og:url" content="https://jerrysoer.github.io/scam-forecast/">
+<meta property="og:image" content="https://jerrysoer.github.io/scam-forecast/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Scam Forecast is a test build of a breach-aftermath checker for Australians. Pick a company you use from a list of recent data breaches to see what was taken, which scams are likely to follow, and what to do today. You can also paste a suspicious message to see its scam signals. Mobile-first tool with company chips, result cards and a checklist; also called a data breach scam checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -49,7 +58,6 @@ h1 { font-size: 30px; font-weight: 800; line-height: 1.1; }
 .edition { color: var(--accent); white-space: nowrap; }
 .lede { font-size: 17px; max-width: 34em; }
 #meta-line { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.test-note { background: var(--warn-soft); color: var(--ink); border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 6px; font-size: 14px; }
 
 main { display: flex; flex-direction: column; gap: 32px; padding-top: 20px; padding-bottom: 40px; }
 section > h2 { font-size: 21px; font-weight: 700; margin-bottom: 4px; }
@@ -79,7 +87,7 @@ textarea { min-height: 120px; resize: vertical; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .card h3 { font-size: 23px; font-weight: 800; line-height: 1.15; scroll-margin-top: 16px; }
 .when { color: var(--muted); font-size: 14px; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.remove { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); flex: none; }
+.remove { background: none; border: 1px solid var(--line); border-radius: 999px; min-height: 40px; padding: 4px 14px; font-size: 13px; color: var(--muted); flex: none; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
 .badge.small { font-size: 12px; padding: 2px 8px; }
@@ -89,8 +97,6 @@ textarea { min-height: 120px; resize: vertical; }
 .badge.im-exposed { background: var(--crit-soft); color: var(--crit); }
 .badge.t-fin { background: var(--crit-soft); color: var(--crit); } .badge.t-health { background: var(--health-soft); color: var(--health); }
 .badge.t-personal { background: var(--warn-soft); color: var(--warn); } .badge.t-limited { background: var(--neutral-soft); color: var(--muted); } .badge.t-none { background: var(--ok-soft); color: var(--ok); }
-#combined { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--r); padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-#combined h3 { font-size: 21px; font-weight: 800; }
 .cond { font-size: 15px; }
 .tag .x { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fresh { background: var(--ink); color: var(--surface); border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 700; }
@@ -107,19 +113,11 @@ textarea { min-height: 120px; resize: vertical; }
 .seen { border-left: 4px solid var(--crit); background: var(--crit-soft); padding: 12px; border-radius: 6px; font-size: 15px; }
 .seen h4 { color: var(--crit); }
 .forecast h4 { color: var(--ink); font-size: 14px; }
-.affected { border: 1.5px solid var(--accent); background: var(--accent-soft); padding: 12px; border-radius: 8px; font-size: 15px; }
-.affected h4 { color: var(--accent); }
 .aff { margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .aff dt { font-weight: 700; font-size: 14px; }
 .aff dd { margin: 0; }
 .assume { font-weight: 600; }
-.custom-box { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
-.custom-box summary { font-weight: 600; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
-.custom-box .label { margin: 14px 0 6px; }
-.custom-box .chip { min-height: 36px; font-size: 14px; padding: 4px 12px; }
-.steps-inline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 blockquote { margin: 0; padding: 8px 12px; border-left: 4px solid var(--line); background: var(--paper); border-radius: 0 6px 6px 0; font-size: 15px; }
-.affected blockquote, .words blockquote { border-left-color: var(--accent); }
 .svc { display: flex; flex-direction: column; gap: 6px; }
 .svc li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; font-size: 15px; align-items: start; }
 .svc-state { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 3px; }
@@ -141,13 +139,6 @@ blockquote { margin: 0; padding: 8px 12px; border-left: 4px solid var(--line); b
 .lure { color: var(--muted); }
 .src { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
 
-#steps { display: flex; flex-direction: column; gap: 8px; }
-.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; }
-.prio { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
-.p1 .prio { color: var(--crit); } .p2 .prio { color: var(--warn); } .p3 .prio { color: var(--muted); }
-.step-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; font-size: 13px; color: var(--muted); }
-.report { margin-top: 14px; font-size: 15px; }
-.report ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
 
 .check-row { display: flex; flex-direction: column; gap: 14px; }
 .count { color: var(--muted); font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; margin-top: 4px; }
@@ -163,19 +154,74 @@ blockquote { margin: 0; padding: 8px 12px; border-left: 4px solid var(--line); b
 .rel { display: flex; flex-wrap: wrap; gap: 8px; }
 .check-error { color: var(--crit); font-weight: 600; }
 
-#latest { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-#latest li + li { border-top: 1px solid var(--line); }
-.latest-row { width: 100%; background: none; border: 0; display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; text-align: left; min-height: 48px; }
-.l-date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-.l-name { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 
 footer { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 48px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
 footer strong { color: var(--ink); }
+
+/* Redesign, Dec 2026: one question at a time. Three tabs, a risk strip per company, details behind tap-to-open rows. */
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--neutral-soft); padding: 4px; border-radius: 12px; }
+.modes button { border: 0; background: none; border-radius: 9px; min-height: 44px; font-weight: 600; font-size: 15px; color: var(--muted); transition: background-color 160ms ease-out, color 160ms ease-out; }
+.modes button:hover { color: var(--ink); }
+.modes button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.panel { display: flex; flex-direction: column; gap: 32px; }
+#custom-types .label { margin: 18px 0 0; } #custom-types .label:first-child { margin-top: 0; }
+.opt { font-weight: 400; color: var(--muted); font-size: 13px; }
+.words blockquote, .more-body blockquote { border-left-color: var(--accent); }
+
+/* The forecast strip: worst expected risk per channel, read like a weather outlook. */
+.outlook { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.ol { background: var(--paper); border-radius: 8px; padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 7px; }
+.ol-ch { font-size: 13px; font-weight: 600; color: var(--muted); }
+.ol-lv { font: 800 18px/1 var(--display); letter-spacing: -0.01em; }
+.ol-bar { display: flex; gap: 3px; }
+.ol-bar i { flex: 1; height: 6px; border-radius: 2px; background: var(--line); }
+.ol.sev-3 .ol-bar i { background: var(--crit); } .ol.sev-3 .ol-lv { color: var(--crit); }
+.ol.sev-2 .ol-bar i:nth-child(-n+2) { background: var(--warn); } .ol.sev-2 .ol-lv { color: var(--warn); }
+.ol.sev-1 .ol-bar i:first-child { background: var(--muted); } .ol.sev-1 .ol-lv { color: var(--muted); }
+
+.row { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: start; }
+.row-label { font: 700 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 6px; }
+.row .quiet { padding-top: 4px; }
+.scams { display: flex; flex-direction: column; gap: 8px; }
+
+.mores { border-bottom: 1px solid var(--line); }
+.more { border-top: 1px solid var(--line); }
+.more > summary { min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 15px; cursor: pointer; list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font: 600 20px/1 var(--body); color: var(--muted); }
+.more[open] > summary::after { content: "\2212"; }
+.more > summary:hover { color: var(--accent); }
+.more-body { padding: 0 0 16px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.more-body h5 { margin: 4px 0 0; font: 700 14px/1.3 var(--body); }
+.aff { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.aff dt { font-weight: 700; font-size: 14px; } .aff dd { margin: 0; }
+.assume { font-weight: 600; }
+#combined { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0 16px; margin-bottom: 16px; }
+#combined .more { border: 0; }
+.about { border-bottom: 1px solid var(--line); }
+
+/* Steps as a tick list. Ticks live in memory only. */
+#steps, .steps-in { display: flex; flex-direction: column; gap: 10px; }
+.todo-h { font: 700 13px/1.3 var(--body); text-transform: uppercase; letter-spacing: 0.06em; color: var(--crit); }
+.todo-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.card .todo-list { background: var(--paper); border: 0; }
+.todo + .todo { border-top: 1px solid var(--line); }
+.todo label { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; padding: 13px 14px; margin: 0; min-height: 48px; font-weight: 400; font-size: 16px; cursor: pointer; }
+.todo input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.todo input:checked + span { color: var(--muted); text-decoration: line-through; }
+.todo-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.later { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 0 14px; }
+.card .later { background: var(--paper); border: 0; }
+.later.more { border-top: 1px solid var(--line); }
+.card .later.more { border-top: 0; }
+.later .todo-list { background: none; border: 0; margin: 0 -14px; }
+.later .more-body { padding-bottom: 4px; }
+.report { font-size: 15px; color: var(--muted); margin-top: 14px; }
+.report a { margin-left: 10px; font-weight: 600; }
 @media (max-width: 420px) {
   h1 { font-size: 26px; }
-  .step { grid-template-columns: 1fr; gap: 4px; }
-  .latest-row { grid-template-columns: 56px 1fr; }
-  .latest-row .badge { grid-column: 2; justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
@@ -186,86 +232,89 @@ footer strong { color: var(--ink); }
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M9 21a5 5 0 0 1 1.2-9.9A6.5 6.5 0 0 1 22.8 12 4.6 4.6 0 0 1 24 21z" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 17l-2.5 4h3.5l-2 4" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1>Scam Forecast <span class="edition" id="country-name">Australia</span></h1>
   </div>
-  <p class="lede">Which scams to expect after a company you use gets breached, and what to do about it today.</p>
+  <p class="lede">See which scams follow a data breach, and what to do first.</p>
   <p id="meta-line"></p>
-  <p class="test-note"><strong>Test build.</strong> Ten incidents have been checked against the company's own notice and seven more against a news report quoting the company. The rest come from one news source. The steps under "Do this today" link to agency home pages, not to specific guidance pages.</p>
 </header>
 
 <main>
-  <section aria-labelledby="pick-h">
-    <h2 id="pick-h">Which of these do you use?</h2>
-    <p class="sub"><span id="pick-scope">Recent breaches affecting people in Australia.</span> Pick one or more. Nothing you select leaves this page.</p>
-    <form id="search-form" role="search">
-      <label for="brand-search">Search by company, brand or loyalty program</label>
-      <input type="search" id="brand-search" autocomplete="off" placeholder="Try Woolies, Adina or Accesso">
-    </form>
-    <p id="search-hint" aria-live="polite"></p>
-    <div class="chips" id="chips"></div>
-    <button type="button" class="linkish" id="chips-more"></button>
-    <p class="legend" aria-hidden="true"><span><i class="chip-dot t-fin"></i>IDs, cards or bank details</span><span><i class="chip-dot t-health"></i>Health information</span><span><i class="chip-dot t-personal"></i>Personal details</span><span><i class="chip-dot t-limited"></i>Details not specified</span><span><i class="chip-dot t-none"></i>No data exposure reported</span></p>
-  </section>
+  <div class="modes" role="tablist" aria-label="What do you want to check?">
+    <button type="button" role="tab" id="tab-company" data-mode="company" aria-controls="panel-company" aria-selected="true">Company</button>
+    <button type="button" role="tab" id="tab-message" data-mode="message" aria-controls="panel-message" aria-selected="false" tabindex="-1">Message</button>
+    <button type="button" role="tab" id="tab-custom" data-mode="custom" aria-controls="panel-custom" aria-selected="false" tabindex="-1">Not listed</button>
+  </div>
 
-  <section aria-labelledby="res-h">
-    <h2 id="res-h">Your forecast</h2>
-    <p class="sub">What was taken, and the scams most likely to follow.</p>
-    <p class="empty" id="results-empty" hidden>Pick a company above to see what was taken and which scams to expect.</p>
-    <div id="combined" role="region" aria-labelledby="combined-h" hidden></div>
-    <div id="results"></div>
-  </section>
+  <div id="panel-company" class="panel" role="tabpanel" data-panel="company" aria-labelledby="tab-company">
+    <section aria-labelledby="pick-h">
+      <h2 id="pick-h">Which of these do you use?</h2>
+      <p class="sub" id="pick-scope">Recent breaches in Australia. Pick any.</p>
+      <form id="search-form" role="search">
+        <label for="brand-search" class="vh">Search by company, brand or loyalty program</label>
+        <input type="search" id="brand-search" autocomplete="off" placeholder="Search, for example Woolies">
+      </form>
+      <p id="search-hint" aria-live="polite"></p>
+      <div class="chips" id="chips"></div>
+      <button type="button" class="linkish" id="chips-more"></button>
+      <p class="legend"><span><i class="chip-dot t-fin"></i>IDs, cards or bank</span><span><i class="chip-dot t-health"></i>Health</span><span><i class="chip-dot t-personal"></i>Personal details</span><span><i class="chip-dot t-limited"></i>Not specified</span><span><i class="chip-dot t-none"></i>Nothing reported taken</span></p>
+    </section>
 
-  <section aria-labelledby="steps-h" id="steps-section">
-    <h2 id="steps-h">Do this today</h2>
-    <p class="sub" id="steps-sub"></p>
-    <ol id="steps"></ol>
-    <div class="report"><strong>Report a scam</strong><ul id="report-links"></ul></div>
-  </section>
+    <section aria-labelledby="res-h" id="results-section">
+      <h2 id="res-h">Your forecast</h2>
+      <div id="combined" hidden></div>
+      <div id="results"></div>
+    </section>
 
-  <section aria-labelledby="custom-h">
-    <h2 id="custom-h">Breach not listed here?</h2>
-    <p class="sub">Tick what your notice says was taken. You'll get the same forecast and steps.</p>
-    <details class="custom-box"><summary>Tick what was taken</summary>
+    <section aria-labelledby="steps-h" id="steps-section">
+      <h2 id="steps-h">Do this today</h2>
+      <p class="sub" id="steps-sub"></p>
+      <div id="steps"></div>
+      <p class="report">Report a scam: <span id="report-links"></span></p>
+    </section>
+  </div>
+
+  <div id="panel-message" class="panel" role="tabpanel" data-panel="message" aria-labelledby="tab-message" hidden>
+    <section aria-labelledby="check-h">
+      <h2 id="check-h">Got a suspicious message?</h2>
+      <p class="sub">Paste it to see its warning signs.</p>
+      <form id="check-form" class="check-row">
+        <div>
+          <label for="msg-text" class="vh">Message text</label>
+          <textarea id="msg-text" maxlength="6000" placeholder="Paste the text, email or WhatsApp message"></textarea>
+          <p class="count" id="msg-count">0 / 5000</p>
+        </div>
+        <div>
+          <label for="msg-sender">Who it says it is from <span class="opt">optional</span></label>
+          <input type="text" id="msg-sender" autocomplete="off" placeholder="For example, Australia Post">
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Check message</button>
+          <button type="button" class="linkish" id="check-example">Try an example</button>
+          <button type="button" class="linkish" id="check-clear">Clear</button>
+        </div>
+        <p class="private">Checked in your browser, never sent or stored. It flags warning signs. It cannot tell you a message is safe.</p>
+      </form>
+      <div id="check-out" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div id="panel-custom" class="panel" role="tabpanel" data-panel="custom" aria-labelledby="tab-custom" hidden>
+    <section aria-labelledby="custom-h">
+      <h2 id="custom-h">Breach not listed?</h2>
+      <p class="sub">Tick what your notice says was taken.</p>
       <div id="custom-types"></div>
       <button type="button" class="linkish" id="custom-clear">Clear ticks</button>
-    </details>
-    <div id="custom-out" aria-live="polite"></div>
-  </section>
-
-  <section aria-labelledby="check-h">
-    <h2 id="check-h">Got a suspicious message?</h2>
-    <p class="sub">Paste it to see its scam signals and whether it ties to a recent incident.</p>
-    <form id="check-form" class="check-row">
-      <div>
-        <label for="msg-text">Message text</label>
-        <textarea id="msg-text" maxlength="6000" placeholder="Paste the text, email or WhatsApp message here"></textarea>
-        <p class="count" id="msg-count">0 / 5000</p>
-      </div>
-      <div>
-        <label for="msg-sender">Who it says it is from (optional)</label>
-        <input type="text" id="msg-sender" autocomplete="off" placeholder="For example, Australia Post">
-      </div>
-      <div class="actions">
-        <button type="submit" class="primary">Check message</button>
-        <button type="button" class="linkish" id="check-example">Use an example</button>
-        <button type="button" class="linkish" id="check-clear">Clear</button>
-      </div>
-      <p class="private">The check runs in your browser. Your message is not sent or stored anywhere. This tool can flag risk signals. It cannot tell you a message is safe.</p>
-    </form>
-    <div id="check-out" aria-live="polite"></div>
-  </section>
-
-  <section aria-labelledby="latest-h">
-    <h2 id="latest-h">Latest incidents</h2>
-    <p class="sub">Newest first. Select one to add it to your forecast.</p>
-    <ul id="latest"></ul>
-    <button type="button" class="linkish" id="latest-more"></button>
-  </section>
+      <div id="custom-out" aria-live="polite"></div>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <p><strong>General information, not legal or security advice.</strong> Always check the company's own notice. An incident missing from this list does not mean it did not happen.</p>
-  <p>Report scams to <a href="https://www.scamwatch.gov.au/" target="_blank" rel="noopener">Scamwatch</a>. Check whether your email address is in known breaches at <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a>.</p>
-  <p>Data sources: incident list compiled from <a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" target="_blank" rel="noopener">The Nightly</a>, summarised in our own words. Breach cross-references from Have I Been Pwned (CC BY 4.0).</p>
-  <p>This page collects no personal data. The Claude and ChatGPT connector is not live in this test build.</p>
+  <p><strong>General information, not legal or security advice.</strong> Always check the company's own notice.</p>
+  <details class="more about"><summary>About this data</summary><div class="more-body">
+    <p><strong>Test build.</strong> Ten incidents have been checked against the company's own notice and seven more against a news report quoting the company. The rest come from one news source. The steps link to agency home pages, not to specific guidance pages.</p>
+    <p>An incident missing from this list does not mean it did not happen.</p>
+    <p>Incident list compiled from <a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" target="_blank" rel="noopener">The Nightly</a>, summarised in our own words. Breach cross-references from <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a> (CC BY 4.0).</p>
+    <p>Nothing you pick, tick or paste leaves this page. <a href="privacy.html">Privacy</a>. The Claude and ChatGPT connector is not live in this test build.</p>
+  </div></details>
 </footer>
 
 <script>

@@ -11,6 +11,9 @@ After an Australian company is breached: what was taken, which scams to expect, 
 | `preview/template.html` | Page shell and styles |
 | `preview/build.py` | Inlines the two scripts into `preview/index.html` |
 | `preview/test.js` | Tests: `node preview/test.js` |
+| `preview/privacy.html` | Privacy page, published beside the main page |
+| `preview/og.html`, `preview/og.png` | Share image and the page it is rendered from |
+| `docs/SWEEP.md` | What the nightly sweep does and must never do |
 | `docs/ScamForecast-PRD.md` | Product spec |
 | `research/notices-notes.md` | Notes on each company's notice |
 

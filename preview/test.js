@@ -9,6 +9,8 @@ ok("37 published events", C.published().length === 37, C.published().length);
 ok("country: Australia is active and every listed incident is Australian", C.country().name === "Australia" && C.published().every(e => e.country === "AU"));
 { const extra = Object.assign({}, C.EVENTS[0], { id: "nz-test", country: "NZ" }); C.EVENTS.push(extra);
   ok("country: another country's incident is not listed or searchable", C.published().length === 37 && !C.searchEvents("").includes(extra)); C.EVENTS.pop(); }
+{ const nz = C.ev("test-co", "Test Co", "2026-12-01", "retail", "confirmed", "exposed", ["names"], { country: "NZ" });
+  ok("country: ev() takes a country and prefixes the id with it", nz.id === "nz-2026-12-01-test-co" && nz.country === "NZ" && C.ev("x", "X", "2026-12-01", "retail", "confirmed", "exposed", []).id === "au-2026-12-01-x"); }
 { let threw = false; try { C.setCountry("ZZ"); } catch (e) { threw = true; } ok("country: unknown code is refused", threw && C.country().code === "AU"); }
 ok("ids unique", new Set(C.EVENTS.map(e => e.id)).size === C.EVENTS.length);
 const bad = []; for (const e of C.EVENTS) for (const t of e.data_types.concat(e.claimed_data_types || [])) if (!C.TYPE_LABELS[t]) bad.push(e.id + ":" + t);

@@ -20,12 +20,15 @@ A free, mobile-first page that tells Australians, after a company they use is br
 
 - Countries (Dec 12): the page is one country at a time. `COUNTRIES` in `preview/core.js` holds each country's name, playbook, links, source and placeholders; incidents carry a country code and only the active country's are listed. The header reads "Scam Forecast Australia". To add a country: add its entry and playbook, tag its incidents, then turn the country word in the header into a switcher (not built; one country needs none).
 
+- Page layout (Dec 12, Jerry: too wordy): three tabs (Company, Message, Not listed) instead of five stacked sections. Each company card leads with a risk strip (worst expected risk per channel), what was taken and the scams, all collapsed; "Am I affected?", the company's words, service status and sources open on tap. Steps are a tick list: "Do first" shown, the rest folded. The "Latest incidents" list from PRD section 11 was dropped because the company chips are already newest first. One company picked went from about 1,040 words and 7,300 px to about 260 words and 2,750 px at phone width.
+- `ev()` takes `{ country: "NZ" }`; the code becomes the id prefix.
+
 ## Next steps, in order
 1. DONE Dec 12. Public repo created, pushed, Pages publishing from Actions.
 2. DONE Dec 12. All 10 playbook links load (7 only in a real browser: Scamwatch, ATO, OAIC, cyber.gov.au, Services Australia, Passports, ABR). `check-links.js` now lists sites that drop scripted connections for a manual look instead of failing. Open: the ReportCyber link points at the cyber.gov.au home page, not a report page.
 3. DONE Dec 12, NOT YET PUSHED: read in a browser and added to `preview/core.js` (the `READ` block above the NOTICE merge loop). Jerry reviews the diff before it goes live. Queensland Parks first told customers on 11 Nov; our entry is dated 12 Nov (the date is part of the incident id, so it was left alone).
-4. Add `privacy.html`, `og.png`, Umami browser script (website ID needed from Jerry).
-5. Point the nightly sweep at the repo so it opens pull requests.
+4. `preview/privacy.html` and `preview/og.png` DONE Dec 12 (share image is rendered from `preview/og.html`; re-render it if the look changes). Umami browser script still waits on the website ID from Jerry; when it goes in, update the "Visit counting" section of the privacy page first.
+5. Nightly sweep: a Claude scheduled task following `docs/SWEEP.md`, opening one pull request a night.
 6. After launch: connector (5 read-only tools), convert to TypeScript + esbuild so page and connector share code.
 
 ## Known gaps

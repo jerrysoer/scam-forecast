@@ -30,9 +30,12 @@ const HEAVY = new Set(["government_ids", "passport_numbers", "drivers_licences",
   "bank_account_numbers", "credit_cards", "trading_account_numbers", "health_information", "passwords",
   "superannuation_details", "ticket_barcodes", "booking_details", "loyalty_numbers"]);
 
+// Incidents default to Australia. For another country pass { country: "NZ" } in the last argument:
+// the code becomes the id prefix and decides which country's page lists the incident.
 function ev(id, company, date, sector, status, impact, types, o) {
+  const cc = (o && o.country) || "AU";
   return Object.assign({
-    id: "au-" + date + "-" + id, country: "AU", event_type: "breach", company, aliases: [], sector, date,
+    id: cc.toLowerCase() + "-" + date + "-" + id, country: cc, event_type: "breach", company, aliases: [], sector, date,
     date_precision: "day", status, data_impact: impact, published: true, data_types: types,
     data_types_unspecified: false, sources: [SRC], updated_at: UPDATED
   }, o || {});
@@ -178,7 +181,7 @@ const WHO = {
   "origin-energy": "About 900,000 customers."
 };
 
-for (const e of EVENTS) { const k = e.id.replace(/^au-\d{4}-\d{2}-\d{2}-/, ""); if (WHO[k]) e.who_affected = WHO[k]; }
+for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (WHO[k]) e.who_affected = WHO[k]; }
 const WHO_UNUSED = Object.keys(WHO).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 /* Corrections from company notices read on 11 Dec 2026 (snapshots in research/snapshots). Quotes are verbatim. */
@@ -352,7 +355,7 @@ NOTICE["qld-national-parks"] = Object.assign(NOTICE["qld-national-parks"] || {},
   notification: "The department emailed some customers on 11 November 2026 and published a formal notice on 26 November.",
   data_notes: "Home addresses were possibly included. Booking details cover the reference, park, travel dates, party size, cost and payment status."
 });
-for (const e of EVENTS) { const k = e.id.replace(/^au-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
+for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 const PATTERNS = [
@@ -507,7 +510,7 @@ function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-
 // and give its incidents that country code. The page shows one country at a time.
 const COUNTRIES = {
   AU: { code: "AU", name: "Australia", adjective: "Australian", people: "people in Australia", playbook: PLAYBOOK, links: LINKS, source: SRC,
-    search_placeholder: "Try Woolies, Adina or Accesso", sender_placeholder: "For example, Australia Post", default_selected: ["au-2026-12-04-woolworths"] }
+    search_placeholder: "Search, for example Woolies or Adina", sender_placeholder: "For example, Australia Post", default_selected: ["au-2026-12-04-woolworths"] }
 };
 let ACTIVE_COUNTRY = "AU";
 const country = () => COUNTRIES[ACTIVE_COUNTRY];
@@ -691,5 +694,5 @@ function checkMessage(text, sender) {
 }
 
 const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
-  norm, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
+  norm, ev, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
 if (typeof module !== "undefined") module.exports = CORE;
