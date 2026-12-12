@@ -1,0 +1,659 @@
+/* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
+const UPDATED = "2026-12-12";
+const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
+
+const TYPE_LABELS = {
+  names: "Names", usernames: "Usernames or login names", email_addresses: "Email addresses", phone_numbers: "Phone numbers",
+  physical_addresses: "Home or postal addresses", geographic_locations: "Postcode or state", dates_of_birth: "Dates of birth",
+  places_of_birth: "Places of birth", genders: "Gender", passwords: "Passwords", security_questions: "Security questions and answers",
+  credit_cards: "Credit card details", bank_account_numbers: "Bank account details", financial_transactions: "Transfer or transaction history",
+  government_ids: "Government ID numbers", passport_numbers: "Passport details", drivers_licences: "Driver's licence details",
+  ip_addresses: "IP addresses", device_information: "Device information", social_media_profiles: "Social media details",
+  purchase_history: "Purchase history", booking_details: "Booking details", health_information: "Health information",
+  employment_details: "Employment details", salary_details: "Salary or payroll details", loyalty_numbers: "Loyalty membership numbers",
+  ticket_barcodes: "Ticket or pass barcodes", trading_account_numbers: "Trading account numbers", medicare_numbers: "Medicare numbers",
+  tax_file_numbers: "Tax file numbers", superannuation_details: "Superannuation details", abns: "ABNs"
+};
+const HIBP_MAP = {
+  "names": "names", "usernames": "usernames", "email addresses": "email_addresses", "phone numbers": "phone_numbers",
+  "physical addresses": "physical_addresses", "geographic locations": "geographic_locations", "dates of birth": "dates_of_birth",
+  "places of birth": "places_of_birth", "genders": "genders", "passwords": "passwords",
+  "security questions and answers": "security_questions", "credit cards": "credit_cards", "bank account numbers": "bank_account_numbers",
+  "financial transactions": "financial_transactions", "government issued ids": "government_ids", "passport numbers": "passport_numbers",
+  "driver's licenses": "drivers_licences", "ip addresses": "ip_addresses", "device information": "device_information",
+  "social media profiles": "social_media_profiles", "purchases": "purchase_history", "booking details": "booking_details",
+  "personal health data": "health_information", "employers": "employment_details", "occupations": "employment_details",
+  "job titles": "employment_details", "income levels": "salary_details", "earnings": "salary_details",
+  "loyalty program details": "loyalty_numbers", "taxation records": "tax_file_numbers"
+};
+const HEAVY = new Set(["government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "tax_file_numbers",
+  "bank_account_numbers", "credit_cards", "trading_account_numbers", "health_information", "passwords",
+  "superannuation_details", "ticket_barcodes", "booking_details", "loyalty_numbers"]);
+
+function ev(id, company, date, sector, status, impact, types, o) {
+  return Object.assign({
+    id: "au-" + date + "-" + id, country: "AU", event_type: "breach", company, aliases: [], sector, date,
+    date_precision: "day", status, data_impact: impact, published: true, data_types: types,
+    data_types_unspecified: false, sources: [SRC], updated_at: UPDATED
+  }, o || {});
+}
+const C = "confirmed", X = "exposed";
+const EVENTS = [
+  ev("nestle", "Nestlé", "2026-12-11", "food", C, X, [], { aliases: ["Nestle"], data_types_unspecified: true,
+    data_notes: "Staff, partner and some customer data. It is not known whether Australians are affected.",
+    attacker_claims: "Two ransomware groups have claimed responsibility. One says it holds 51GB of data including ID photos and payment logs.",
+    summary: "The Swiss food company confirmed that staff, partner and some customer data was accessed. Its Australian staff were warned to watch for scams." }),
+  ev("boost-juice", "Boost Juice", "2026-12-10", "retail", C, X, ["names", "dates_of_birth", "genders", "email_addresses", "geographic_locations"], {
+    aliases: ["Vibe Rewards", "Vibe", "Boost"], data_notes: "Postcode and state only, not full addresses.",
+    summary: "Details of Vibe Rewards members were accessed through a third-party provider that has not been named." }),
+  ev("bunnings", "Bunnings", "2026-12-10", "retail", C, X, ["names", "email_addresses", "phone_numbers"], {
+    aliases: ["Bunnings Warehouse"], affected_count_text: "Up to 70,000 customers", data_notes: "Phone numbers for some customers only.",
+    summary: "Names, emails and some phone numbers of up to 70,000 customers were taken." }),
+  ev("nab", "National Australia Bank", "2026-12-09", "finance", C, "none_reported", [], { aliases: ["NAB"],
+    summary: "A cyber incident disrupted NAB's systems and left customers unable to use the website or apps. No data theft has been reported." }),
+  ev("megaport", "Megaport", "2026-12-09", "technology", C, X, [], { data_types_unspecified: true,
+    data_notes: "The company describes it as limited customer information.",
+    notes: "Some users have reported cryptocurrency losses after the incident. These are reports, not confirmed findings.",
+    summary: "Five servers at the cloud infrastructure company were compromised and limited customer information was accessed." }),
+  ev("mcphersons", "McPherson's Limited", "2026-12-09", "retail", C, "none_reported", [], {
+    aliases: ["McPhersons", "Manicare", "Swisspers", "Lady Jayne", "Dr LeWinn's", "Maseur"],
+    summary: "A cyber attack stopped the health and beauty supplier from fulfilling new orders. No data theft has been reported." }),
+  ev("4wd-supacentre", "4WD Supacentre", "2026-12-09", "retail", C, X, ["names", "credit_cards", "email_addresses", "phone_numbers"], {
+    aliases: ["4WD Supa Centre", "Supacentre"],
+    summary: "Customer names, credit card details, emails and phone numbers were taken." }),
+  ev("tfe-hotels", "TFE Hotels", "2026-12-07", "travel", C, X, ["names", "email_addresses", "phone_numbers", "booking_details"], {
+    aliases: ["Adina", "Vibe Hotels", "Vibe", "Travelodge", "Hotel Kurrajong"], data_notes: "Booking details are stay dates and booking references.",
+    summary: "Guest details for Adina, Vibe, Travelodge and Hotel Kurrajong stays were taken, including stay dates and booking references." }),
+  ev("estia-health", "Estia Health", "2026-12-07", "health", C, "unknown", [], { aliases: ["Estia"],
+    attacker_claims: "An extortion group claims to hold 15,000 sensitive files and says it will publish them by 14 December.",
+    summary: "The aged-care provider confirmed it was hacked. It has not yet said what data was involved." }),
+  ev("doordash", "DoorDash", "2026-12-07", "food delivery", C, X, ["names", "email_addresses", "physical_addresses", "phone_numbers"], {
+    incident_start: "2026-10-22", affected_count_text: "About 274 million accounts worldwide", hibp_breach_id: "DoorDash2026",
+    summary: "A global breach exposed names, emails, addresses and phone numbers of DoorDash accounts." }),
+  ev("woolworths", "Woolworths", "2026-12-04", "retail", C, X, ["names", "email_addresses", "dates_of_birth", "phone_numbers", "loyalty_numbers"], {
+    aliases: ["Woolies", "Everyday Rewards"],
+    summary: "Customer details were taken, including birthdays and Everyday Rewards membership numbers." }),
+  ev("australia-post", "Australia Post", "2026-12-04", "postal", C, X, ["names", "physical_addresses", "email_addresses", "phone_numbers", "dates_of_birth", "salary_details", "superannuation_details"], {
+    aliases: ["AusPost", "Aus Post"], data_notes: "Covers customers and employees. Salary and super data relates to employees. Phone numbers are inferred from 'contact details' in the source.",
+    summary: "Customer and employee details were taken. For employees this includes salary and superannuation data." }),
+  ev("cabrini-health", "Cabrini Health", "2026-12-03", "health", C, X, ["health_information"], { aliases: ["Cabrini"],
+    data_notes: "Limited patient information was potentially taken, along with business data.",
+    summary: "Hackers got into an administrative staff account and may have taken business data and limited patient information." }),
+  ev("crown-resorts", "Crown Resorts", "2026-12-03", "hospitality", C, X, ["names", "physical_addresses", "phone_numbers", "loyalty_numbers", "drivers_licences"], {
+    aliases: ["Crown", "Crown Rewards", "Crown Casino"], data_notes: "Driver's licence details for some guests only.",
+    summary: "Guest names, addresses, phone numbers and Crown Rewards numbers were accessed, plus driver's licence details for some guests." }),
+  ev("dan-murphys", "Dan Murphy's", "2026-12-02", "retail", C, X, [], { aliases: ["Dan Murphys", "Dans"], data_types_unspecified: true,
+    data_notes: "Personal information of some loyalty club members.",
+    summary: "Personal information belonging to some loyalty club members was taken. The company has not listed which details." }),
+  ev("monash-ivf", "Monash IVF", "2026-12-01", "health", C, X, ["names", "email_addresses", "phone_numbers", "dates_of_birth", "government_ids", "medicare_numbers", "bank_account_numbers"], {
+    data_notes: "The source says 'government IDs' and 'bank/financial details' without more detail. Email and phone are inferred from 'contact details'.",
+    summary: "Patient details were taken, including government IDs, Medicare numbers and financial details." }),
+  ev("regis-healthcare", "Regis Healthcare", "2026-12-01", "health", C, X, [], { aliases: ["Regis", "Regis Aged Care"], data_types_unspecified: true,
+    data_notes: "The company says limited employee, resident and visitor data was accessed.",
+    claimed_data_types: ["employment_details", "salary_details", "health_information"],
+    attacker_claims: "An extortion group claims to have published thousands of employee IDs, payroll details and residents' mobility records.",
+    summary: "The aged-care provider said limited employee, resident and visitor data was accessed." }),
+  ev("lorna-jane", "Lorna Jane", "2026-11-30", "retail", C, X, ["names", "email_addresses", "phone_numbers", "purchase_history"], {
+    data_notes: "Accessed through an external provider. Email and phone are inferred from 'contact details'.",
+    summary: "Customer names, contact details and online purchase history were accessed through an external provider." }),
+  ev("kinatico", "Kinatico", "2026-11-27", "employment screening", C, X, ["names", "genders", "dates_of_birth", "places_of_birth", "physical_addresses", "government_ids", "employment_details"], {
+    aliases: ["CVCheck"], affected_count_text: "Up to 320 people", data_notes: "Government ID means passport or driver's licence numbers.",
+    summary: "Identity and employer details of up to 320 people were accessed, including passport or driver's licence numbers." }),
+  ev("flight-centre", "Flight Centre", "2026-11-26", "travel", C, X, ["booking_details", "passport_numbers", "health_information"], {
+    data_notes: "Passport details and health or mobility details for some customers only.",
+    summary: "Booking records were taken, along with some passport details and some customer health and mobility details." }),
+  ev("peninsula-energy", "Peninsula Energy", "2026-11-25", "energy", C, "none_reported", [], {
+    summary: "Operating system software at the company's US-based Lance project was breached. No personal data theft has been reported." }),
+  ev("village-roadshow", "Village Roadshow Theme Parks", "2026-11-22", "entertainment", C, X, ["names", "genders", "email_addresses", "phone_numbers", "ticket_barcodes"], {
+    aliases: ["Village Roadshow", "Movie World", "Sea World", "Wet n Wild"], via_vendor: "Accesso", data_notes: "Some ticket barcodes.",
+    summary: "Customer details and some ticket barcodes were taken through ticketing provider Accesso." }),
+  ev("bell-financial", "Bell Financial", "2026-11-20", "finance", C, X, ["names", "trading_account_numbers", "tax_file_numbers", "physical_addresses", "phone_numbers"], {
+    aliases: ["Bell Financial Group", "Bell Potter", "Bell Direct"],
+    summary: "Names, trading account numbers, tax file numbers, addresses and phone numbers were accessed." }),
+  ev("coles", "Coles", "2026-11-16", "retail", C, "none", [], { aliases: ["Flybuys"],
+    summary: "Coles reported an incident and said no personal data was stolen." }),
+  ev("sea-life", "Sea Life Aquariums", "2026-11-14", "entertainment", C, X, ["names", "dates_of_birth", "physical_addresses", "phone_numbers", "email_addresses", "ticket_barcodes"], {
+    aliases: ["Sea Life", "SEA LIFE Sydney", "SEA LIFE Melbourne"], via_vendor: "Accesso",
+    summary: "Annual pass holders' details and pass barcodes were taken through ticketing platform Accesso." }),
+  ev("vcaa", "Victorian Curriculum and Assessment Authority", "2026-11-12", "education", C, "none_reported", [], { aliases: ["VCAA"],
+    summary: "The authority's website was hacked. It denies claims that exam papers were stolen." }),
+  ev("qld-national-parks", "Queensland National Parks", "2026-11-12", "travel", C, X, ["names", "physical_addresses", "email_addresses", "phone_numbers", "booking_details"], {
+    aliases: ["Queensland Parks", "QLD National Parks", "QPWS"], via_vendor: "Bookeasy",
+    observed_scams: "Scammers are reported to be sending fake WhatsApp messages and emails that ask campers to confirm payment details.",
+    summary: "Camping booking details were taken in a breach of third-party booking platform Bookeasy." }),
+  ev("tca-accountants", "TCA Accountants", "2026-11-11", "finance", "claimed", "unknown", [], {
+    claimed_data_types: ["tax_file_numbers", "bank_account_numbers", "abns"],
+    attacker_claims: "A ransomware group claims to hold 60GB of the Darwin firm's data. Unconfirmed reports say it includes tax file numbers, bank details, ABNs and tax records.",
+    summary: "A ransomware group claims to have taken data from the Darwin accounting firm. The reports are unconfirmed." }),
+  ev("cabcharge", "Cabcharge", "2026-11-03", "transport", C, X, [], { aliases: ["13cabs"], data_types_unspecified: true,
+    data_notes: "Some personal information dated before November 2022, accessed through a third-party system.",
+    summary: "Some personal information from before November 2022 was accessed through a third-party system." }),
+  ev("who-gives-a-crap", "Who Gives a Crap", "2026-10-25", "retail", C, X, ["names", "email_addresses", "physical_addresses", "phone_numbers", "purchase_history"], {
+    date_precision: "month", date_label: "Late October 2026", data_notes: "Purchase history means total spend with the company.",
+    summary: "Customer names, emails, mailing addresses, phone numbers and total spend were exposed." }),
+  ev("quest", "Quest Apartment Hotels", "2026-10-26", "travel", C, X, ["booking_details", "names", "physical_addresses", "email_addresses", "phone_numbers", "dates_of_birth"], {
+    aliases: ["Quest", "Quest Apartments"], data_notes: "Also guest preferences. Email and phone are inferred from 'contact details'.",
+    summary: "Booking details and guest information were taken, including addresses and birth dates." }),
+  ev("snowys", "Snowys Camping Goods", "2026-11-16", "retail", C, X, ["names", "email_addresses", "phone_numbers", "usernames", "passwords"], {
+    aliases: ["Snowys", "Snowys Outdoors"], incident_start: "2026-10-05", incident_end: "2026-11-16",
+    data_notes: "Malicious code on the website captured details entered between 5 October and 16 November. The data may have included these items.",
+    summary: "Malicious code on the retailer's website captured personal details, possibly including login details and passwords." }),
+  ev("ofx", "OFX", "2026-09-25", "finance", C, X, ["names", "usernames", "email_addresses", "phone_numbers", "dates_of_birth", "employment_details", "security_questions", "financial_transactions", "social_media_profiles", "ip_addresses", "device_information"], {
+    date_precision: "month", date_label: "Late September 2026",
+    data_notes: "The source says 'login details'. It does not say whether passwords were included. Some job applicants' information was also accessed.",
+    summary: "A wide range of customer details was accessed at the money transfer firm, including security question answers and transfer histories." }),
+  ev("origin-energy", "Origin Energy", "2026-07-05", "energy", C, X, ["government_ids"], {
+    date_precision: "month", date_label: "Early July 2026", data_types_unspecified: true, affected_count_text: "About 900,000 people",
+    data_notes: "Some ID numbers and government concession numbers, plus other customer information that has not been itemised.",
+    summary: "Customer information for about 900,000 people was exposed, including some ID numbers and government concession numbers." })
+];
+
+/* Who was affected, as stated in the source. notification and notice_link stay empty until company notices are added. */
+const WHO = {
+  "nestle": "Staff, partners and some customers. It is not known whether Australians are included.",
+  "boost-juice": "Vibe Rewards members.",
+  "bunnings": "Up to 70,000 customers.",
+  "megaport": "A limited number of customers.",
+  "4wd-supacentre": "Customers.",
+  "tfe-hotels": "Guests of Adina, Vibe, Travelodge and Hotel Kurrajong (Canberra).",
+  "doordash": "DoorDash account holders worldwide.",
+  "woolworths": "Customers, including Everyday Rewards members.",
+  "australia-post": "Customers and employees.",
+  "cabrini-health": "A limited number of patients.",
+  "crown-resorts": "Guests and Crown Rewards members.",
+  "dan-murphys": "Some loyalty club members.",
+  "monash-ivf": "Patients.",
+  "regis-healthcare": "Employees, residents and visitors.",
+  "lorna-jane": "Customers who shopped online.",
+  "kinatico": "Up to 320 people.",
+  "flight-centre": "Customers with bookings.",
+  "village-roadshow": "Customers who bought tickets.",
+  "sea-life": "Annual pass holders.",
+  "qld-national-parks": "People who booked camping through the parks booking service.",
+  "cabcharge": "People whose information dates from before November 2022.",
+  "who-gives-a-crap": "Customers.",
+  "quest": "Guests.",
+  "snowys": "People who entered details on the website between 5 October and 16 November 2026.",
+  "ofx": "Customers, and some other people who dealt with the firm, including job applicants.",
+  "origin-energy": "About 900,000 customers."
+};
+
+for (const e of EVENTS) { const k = e.id.replace(/^au-\d{4}-\d{2}-\d{2}-/, ""); if (WHO[k]) e.who_affected = WHO[k]; }
+const WHO_UNUSED = Object.keys(WHO).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
+
+/* Corrections from company notices read on 11 Dec 2026 (snapshots in research/snapshots). Quotes are verbatim. */
+const NL = (label, url) => ({ label, url, official: true, verified_at: "2026-12-11" });
+const NOTICE = {
+  "woolworths": {
+    notice_link: NL("Woolworths Group cyber incident updates", "https://woolworthsgroup.com.au/au/en/cyber-incident.html"),
+    notification: "Woolworths says its incident page is the best place for current information. Its support line is 1300 906 598.",
+    contact_rule: { text: "Woolworths says the main risk is phishing emails, texts or scam calls pretending to be Woolworths or Everyday Rewards.", quote: "We will never call or send you a message asking for your password or banking details." },
+    quotes: ["We have identified potential unauthorised activity by cyber criminals across additional systems and as a precaution we have isolated the impacted systems."],
+    service_impact: { as_of: "2026-12-12", items: [
+      ["Shopping in store", true], ["Earning Everyday Rewards points by scanning your card", true],
+      ["Spending Everyday Rewards dollars in store, including Bank for Christmas", true],
+      ["Online shopping and delivery (Woolworths, Big W, Milkrun)", false],
+      ["Woolworths Group gift cards, including Wish, Big W, Dan Murphy's and BWS", false]],
+      note: "Woolworths says most refunds for undelivered orders have been processed. If yours has not, it says to call 1300 906 598." },
+    data_types: ["names", "dates_of_birth", "physical_addresses", "email_addresses", "phone_numbers", "loyalty_numbers"],
+    data_notes: "The list of what was taken is as reported by ABC News on 11 December. Woolworths' incident page does not currently list it.",
+    notes: "Woolworths is investigating a further attack after the first incident announced on 4 December, and shut its online retail operations as a precaution."
+  },
+  "tfe-hotels": {
+    notice_link: NL("TFE Hotels important notice", "https://www.tfehotels.com/en/important-notice/"),
+    not_exposed: ["credit_cards", "bank_account_numbers", "government_ids"], incident_start: "2026-12-07",
+    notification: "TFE says it is contacting and supporting those impacted, including guests.",
+    contact_rule: { text: "If you get a payment request you were not expecting, TFE says to contact your hotel directly using the phone number on its official website before paying." },
+    quotes: ["The information accessed may include guest names, contact details, stay dates and/or booking references.", "Importantly, credit card or bank account details and identification documents were not involved, and TFE's internal systems were not affected."],
+    data_notes: "Held on a third-party platform that supports TFE's guest web app. The company says the details 'may include' these items.",
+    who_affected: "A subset of guests. TFE has not said how many or at which hotels."
+  },
+  "ofx": {
+    notice_link: NL("OFX cybersecurity incident page", "https://www.ofx.com/en-au/security/incident/"),
+    notification: "OFX says it has been directly contacting affected clients and individuals.",
+    quotes: ["The investigation confirmed the databases supporting OFX's client platforms were not accessed.", "OFX has not identified any unauthorised access to client accounts or funds."]
+  },
+  "regis-healthcare": {
+    notice_link: NL("Regis Healthcare response to cyber incident", "https://www.regis.com.au/cyber-incident/"),
+    notification: "Regis says it is contacting people whose personal data has been publicly released.",
+    quotes: ["In addition to attempting to disrupt the Company's operations, the party also copied some data from the Company's IT system and released certain personal data publicly."],
+    data_notes: "Regis confirms some personal data was copied and released publicly. It has not listed which details.",
+    who_affected: "Residents, clients and employees. Regis has not said how many.",
+    summary: "The aged-care provider says an overseas third party copied some data from its IT system and released certain personal data publicly."
+  },
+  "kinatico": {
+    notice_link: NL("Kinatico ASX release, 27 November 2026", "https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf"),
+    data_types: ["names", "genders", "dates_of_birth", "places_of_birth", "physical_addresses", "government_ids", "employment_details", "email_addresses", "phone_numbers"],
+    not_exposed: ["credit_cards", "bank_account_numbers"],
+    notification: "Kinatico says it will contact affected individuals directly.",
+    quotes: ["There was no access to scanned identity documentation, customer credit cards, payment, or bank details."],
+    data_notes: "Passport or driver's licence numbers were accessed for 19 people only. For 288 people the data was names, email addresses, location or mobile number.",
+    who_affected: "320 people who used its legacy Cited platform: 13 with personal details, 19 with those plus passport or licence numbers, 288 with names and contact details."
+  },
+  "australia-post": {
+    date: "2026-12-08", incident_start: "2026-12-04",
+    data_types: ["names", "physical_addresses", "email_addresses"],
+    extra_groups: [{ label: "Current and former staff only", types: ["phone_numbers", "dates_of_birth", "salary_details", "superannuation_details"] }],
+    not_exposed: ["bank_account_numbers", "credit_cards", "tax_file_numbers", "passport_numbers", "drivers_licences"],
+    notification: "Australia Post says it is contacting impacted people by email or mail where possible, and that you can contact it to find out whether your information was accessed.",
+    quotes: ["Customer data \u201cwas limited to name, address and email only\u201d.", "Importantly, we can confirm there was no data relating to banking or credit card details or identification documents such as tax file numbers, passports or driver's licences."],
+    quote_source: { label: "Australia Post statement, as quoted by Cyber Daily", url: "https://www.cyberdaily.au/security/14551-australia-post-discloses-cyber-attack-employee-customer-data-compromised", official: false, verified_at: "2026-12-11" },
+    data_notes: "The forecast below is for customers. Staff had more taken, shown separately.",
+    affected_count_text: "Reported as about 5 million customers and 335,000 current and former staff",
+    who_affected: "Customers, and current and former staff.",
+    summary: "Australia Post found unauthorised access to customer and staff data on 4 December and disclosed it on 8 December. Customer data was limited to name, address and email."
+  }
+};
+const ABC_LATEST = { label: "ABC News, 11 December 2026", url: "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496", official: false, verified_at: "2026-12-12" };
+const PRESS = (label, url) => ({ label, url, official: false, verified_at: "2026-12-12" });
+EVENTS.push(ev("attorney-generals-department", "Attorney-General's Department", "2026-12-11", "government", C, X,
+  ["names", "genders", "email_addresses", "phone_numbers", "physical_addresses", "dates_of_birth"], { aliases: ["AGD", "Family Dispute Resolution register", "FDR register"],
+  summary: "The federal department says an unauthorised party accessed personal information on its register of family dispute resolution practitioners." }));
+EVENTS.push(ev("queensland-department-of-justice", "Queensland Department of Justice", "2026-12-10", "government", C, X, [], { aliases: ["Qld Department of Justice", "Office of Liquor and Gaming Regulation", "Queensland courts"], data_types_unspecified: true,
+  summary: "About 11,200 documents were accessed after staff were targeted by a caller posing as IT support, the Queensland Government says." }));
+EVENTS.push(ev("regional-australia-bank", "Regional Australia Bank", "2026-12-09", "finance", C, X,
+  ["names", "email_addresses", "phone_numbers", "bank_account_numbers", "financial_transactions"], { aliases: ["RAB"],
+  summary: "The bank says some banking information may be involved, including contact, account and past transaction details. It is still working out which members are affected." }));
+Object.assign(NOTICE, {
+  "regional-australia-bank": {
+    quote_source: Object.assign({}, ABC_LATEST, { label: "Regional Australia Bank statement, as quoted by ABC News" }),
+    not_exposed: ["credit_cards", "passwords"],
+    quotes: ["Our investigation has identified, to date, that some banking information may be involved, including contact, account, and historical transaction details.", "There is no evidence to suggest that card numbers, PINs or passwords have been compromised."],
+    who_affected: "Members of the bank. It has not yet said which members or how many.",
+    notification: "The bank has alerted its customers and says it is still establishing which members may be affected.",
+    data_notes: "The bank says these details 'may be involved'. It says its core, internet and mobile banking systems were not compromised."
+  },
+  "bell-financial": {
+    data_notes: "This list comes from one news report. The company's statement that we have read says only that some clients' data may have been accessed."
+  },
+  "attorney-generals-department": {
+    quote_source: PRESS("Attorney-General's Department statement, as quoted by iTnews", "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"),
+    quotes: ["Based on the current investigation, personal and contact details of registered practitioners, including full name (including pseudonyms if applicable), gender, email address, phone number, residential address, and date of birth, may have been accessed."],
+    who_affected: "Registered family dispute resolution practitioners. The department says the register holds no client information or financial records.",
+    notification: "The department says it is notifying practitioners it can confirm were affected, and all potentially affected individuals.",
+    data_notes: "The department says these details 'may have been accessed'."
+  },
+  "queensland-department-of-justice": {
+    quote_source: PRESS("ABC News, 11 December 2026", "https://www.abc.net.au/news/2026-12-11/qld-department-of-justice-cyber-attack/107487414"),
+    who_affected: "People named in the documents. The government has not said how many people that is.",
+    notification: "The Queensland Government has not yet said how people will be told. It says working through the documents will take time.",
+    data_notes: "ABC News reports the documents include judgments from closed and children's courts, and some security guard licences with photos. The minister said most documents relate to the Office of Liquor and Gaming Regulation and much of the information was already public."
+  },
+  "bunnings": {
+    quote_source: ABC_LATEST, affected_count_text: "About 70,000 customer and supplier records",
+    quotes: ["Initial investigations indicate about 70,000 Bunnings customer and supplier records have been accessed, including names, email addresses and, in some instances, phone numbers."],
+    who_affected: "Customers and suppliers.", data_notes: "Phone numbers were included 'in some instances'. Company statement as quoted by ABC News."
+  },
+  "dan-murphys": {
+    quote_source: PRESS("Dan Murphy's statement, as quoted by Cyber Daily", "https://www.cyberdaily.au/security/14535"),
+    not_exposed: ["credit_cards", "passwords"], incident_start: "2026-12-02",
+    quotes: ["Our investigation indicates less than 0.5 per cent of our My Dan's customers may have had personal information accessed. We can confirm no payment details or passwords were compromised."],
+    who_affected: "Fewer than 0.5 per cent of My Dan's members.", affected_count_text: "Less than 0.5 per cent of My Dan's members",
+    notification: "Cyber Daily reports that affected customers have been notified."
+  },
+  "monash-ivf": {
+    notice_link: Object.assign(NL("Monash IVF statement", "https://monashivf.com/statement-from-monash-ivf/"), { verified_at: "2026-12-12" }),
+    data_types: ["names", "email_addresses", "phone_numbers", "dates_of_birth", "health_information", "bank_account_numbers", "government_ids", "medicare_numbers"],
+    quotes: ["Our investigations indicate that some individuals' personal and sensitive information, including health and treatment information, was accessed and copied without authorisation."],
+    contact_rule: { text: "Monash IVF says to stay alert to unexpected emails, calls or messages claiming to be from it.", quote: "Monash IVF will not ask for your password or payment details when contacting you about this incident." },
+    notification: "Monash IVF began contacting patients on 5 December 2026. It is contacting a first group of 53 people whose financial information was affected, and says others will be contacted directly as details are confirmed.",
+    data_notes: "As at 8 December, Monash IVF had confirmed health and treatment information and, for a first group of 53 people, bank account details and a small number of credit card details. It is still investigating identity information, so the ID and Medicare items here are as first reported, not yet confirmed by the company.",
+    who_affected: "Patients, and people who sent enquiries through its website. The company says what was taken varies from person to person."
+  },
+  "quest": {
+    quote_source: PRESS("Information Age (ACS)", "https://ia.acs.org.au/article/2026/quest-breach-included-thousands-of-credit-card-cvvs.html"),
+    data_types: ["names", "physical_addresses", "email_addresses", "phone_numbers", "booking_details", "dates_of_birth", "passport_numbers", "drivers_licences", "credit_cards"],
+    affected_count_text: "1,991,613 customers",
+    data_notes: "Reported figures: 104,268 people had a passport or driver licence number affected, 46,727 credit card numbers were taken with their security codes, and a further 297,739 card numbers without. Some cards had expired.",
+    who_affected: "Guests. Most had contact details taken; a smaller group had ID or card numbers taken."
+  },
+  "origin-energy": {
+    quote_source: PRESS("Information Age (ACS)", "https://ia.acs.org.au/article/2026/origin-energy-reveals-full-bank-account-numbers-exposed.html"),
+    data_types: ["government_ids", "bank_account_numbers"], affected_count_text: "About 900,000 current and former customers",
+    data_notes: "Reported figures: full bank account numbers for about 60 customers, an ID document number for about 100, and government concession numbers for about 15,000. Some customers also had the last four digits of a card or last three of a bank account accessed. No scanned ID documents were affected.",
+    who_affected: "Current and former customers. Only small groups had bank or ID numbers taken."
+  },
+  "coles": {
+    data_impact: "none_reported", quote_source: PRESS("Coles statement, as quoted by Cyber Daily", "https://www.cyberdaily.au/security/14446"),
+    quotes: ["Based on the findings of our investigation to date, we have not identified any evidence that customer, team or supplier data has been compromised or removed from Coles' systems."]
+  }
+});
+Object.assign(NOTICE["australia-post"], {
+  notice_link: Object.assign(NL("Australia Post statement", "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident"), { verified_at: "2026-12-12" }), quote_source: null,
+  quotes: ["In relation to the customer data, this was limited to name, address and email only.", "Importantly, the data did not include any banking or credit card details or any identification documents such as tax file numbers, passports or driver\u2019s licences."],
+  contact_rule: { text: "Australia Post urges customers to stay extra vigilant for scams.", quote: "Australia Post will never contact you seeking your personal banking details." },
+  notification: "Australia Post says it has started advising impacted customers and current and former team members.",
+  affected_count_text: "About 5 million customers and 335,000 current and former team members"
+});
+for (const e of EVENTS) { const k = e.id.replace(/^au-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
+const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
+
+const PATTERNS = [
+  { id: "points-expiring", name: "Fake 'points expiring' messages", triggered_by: ["loyalty_numbers", "email_addresses", "phone_numbers"], requires_all: ["loyalty_numbers"], channel: "sms", severity: 2, sectors: ["retail", "hospitality"],
+    description: "A text or email says your rewards points are about to expire and links to a copy of the loyalty site that collects your login or card details.",
+    red_flags: ["A deadline of hours or days to keep your points", "A link in the message, not a prompt to open the app", "Asks for card details to 'redeem' or 'verify'"],
+    example_lure_summary: "A short message using the loyalty program's name, quoting a points balance and a same-day expiry, with a link.",
+    keywords: ["points", "rewards", "reward", "expire", "expiring", "redeem"] },
+  { id: "impersonation-call", name: "Calls from someone who already knows your details", triggered_by: ["names", "dates_of_birth", "phone_numbers"], requires_all: ["names", "dates_of_birth", "phone_numbers"], channel: "call", severity: 3,
+    description: "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+    red_flags: ["They 'verify' you by reading your own details back", "Pressure to act during the call", "Asks you to move money to a 'safe account' or read out a code"],
+    example_lure_summary: "A phone call from a 'security team' that recites the victim's name and birth date before describing an urgent problem.",
+    keywords: ["security team", "fraud team", "safe account", "call us", "call back"] },
+  { id: "otp-theft", name: "One-time code theft", triggered_by: ["phone_numbers", "email_addresses"], channel: "sms", severity: 3,
+    description: "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+    red_flags: ["A code arrives that you did not request", "Anyone asking you to read out or forward a code", "A follow-up call or text straight after the code arrives"],
+    example_lure_summary: "A message or call claiming a verification code was sent 'by mistake' and asking the victim to pass it on.",
+    keywords: ["code", "otp", "one-time", "one time", "verification", "verify"] },
+  { id: "fake-compensation", name: "Fake breach compensation or refunds", triggered_by: ["email_addresses", "names"], channel: "email", severity: 2, generic: true,
+    description: "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+    red_flags: ["Offers money you did not apply for", "Asks for bank or card details to 'pay you'", "Charges a fee to release the payment"],
+    example_lure_summary: "An email styled as the breached company's apology, offering a payment that requires a claim form with bank details.",
+    keywords: ["compensation", "refund", "claim", "eligible", "settlement", "payout"] },
+  { id: "booking-change", name: "Booking 'confirm your payment' scams", triggered_by: ["booking_details"], channel: "messaging_app", severity: 3, sectors: ["travel"],
+    description: "A message quotes your real booking dates or reference and says the payment failed or must be confirmed, with a link to a fake payment page.",
+    red_flags: ["Quotes real booking details to seem genuine", "Says the booking will be cancelled unless you pay again", "Arrives by WhatsApp, SMS or a personal email address"],
+    example_lure_summary: "A message citing a genuine booking reference and warning that the reservation will lapse unless card details are re-entered.",
+    keywords: ["booking", "reservation", "check-in", "itinerary", "stay", "confirm payment", "payment details"] },
+  { id: "parcel-redirect", name: "Fake parcel and delivery messages", triggered_by: ["physical_addresses", "phone_numbers"], channel: "sms", severity: 2, sectors: ["postal", "retail", "food delivery"],
+    description: "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+    red_flags: ["A small fee to release or redeliver a parcel", "A link that is not the carrier's own site", "You were not expecting a delivery"],
+    example_lure_summary: "A text naming a carrier, claiming a failed delivery to the victim's suburb and asking for a small card payment.",
+    keywords: ["parcel", "delivery", "package", "redelivery", "courier", "tracking"] },
+  { id: "travel-document", name: "Fake visa, passport or border messages", triggered_by: ["passport_numbers"], channel: "email", severity: 2, sectors: ["travel", "government"],
+    description: "A message or website poses as a passport office, visa service or border agency. It says there is a problem with your passport or travel permission and asks for a fee or a copy of your documents.",
+    red_flags: ["Asks you to pay a fee or fine through a link", "Asks for a photo of your passport or a selfie holding it", "A website that charges for a visa or travel permit you did not start applying for"],
+    example_lure_summary: "A notice quoting part of a real passport number, saying the passport has been flagged and must be re-verified by uploading documents and paying a fee.",
+    keywords: ["passport", "visa", "immigration", "border", "travel authority", "eta", "customs"] },
+  { id: "identity-takeover", name: "Identity takeover using your ID numbers", triggered_by: ["government_ids", "passport_numbers", "drivers_licences", "medicare_numbers"], channel: "mail", severity: 3,
+    description: "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+    red_flags: ["Letters or emails about accounts or loans you did not apply for", "Your phone suddenly loses service", "Credit checks you do not recognise"],
+    example_lure_summary: "Often no message at all: the first sign is a welcome letter, a debt notice or a phone that stops working.",
+    keywords: ["identity", "verify your identity", "licence", "license", "passport", "medicare"] },
+  { id: "tax-refund", name: "Tax office and refund impersonation", triggered_by: ["tax_file_numbers", "abns"], channel: "email", severity: 3, sectors: ["finance"],
+    description: "A message poses as the tax office, quoting your tax file number or ABN, and offers a refund or threatens a penalty to get your bank or myGov login details.",
+    red_flags: ["A refund or debt you were not expecting", "A link to log in to myGov", "Threats of arrest or immediate penalties"],
+    example_lure_summary: "An email or text in tax office styling that quotes part of the victim's TFN and links to a fake login page.",
+    keywords: ["ato", "tax", "mygov", "tfn", "refund", "bas"] },
+  { id: "investment-scam", name: "Investment and trading account scams", triggered_by: ["trading_account_numbers", "financial_transactions"], channel: "call", severity: 3, sectors: ["finance"],
+    description: "A caller posing as your broker or transfer provider quotes your account number or recent transactions, then asks you to approve a transfer or move funds.",
+    red_flags: ["Quotes your account number or a recent trade", "Asks you to approve a transaction you did not start", "Pushes an 'urgent' opportunity or account move"],
+    example_lure_summary: "A call from an 'account manager' who cites a genuine account number and recommends moving funds to a new platform.",
+    keywords: ["trading", "broker", "portfolio", "investment", "shares", "transfer"] },
+  { id: "card-fraud", name: "Card fraud and fake bank fraud-team calls", triggered_by: ["credit_cards", "bank_account_numbers"], channel: "call", severity: 3,
+    description: "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+    red_flags: ["Small test charges you do not recognise", "A 'bank' caller asking for your full card number, PIN or a code", "Being told to move money to protect it"],
+    example_lure_summary: "A call describing a suspicious transaction on the victim's real card and asking them to confirm details to block it.",
+    keywords: ["card", "transaction", "fraud", "suspicious payment", "bank", "account suspended"] },
+  { id: "credential-stuffing", name: "Logins tried on your other accounts", triggered_by: ["passwords", "security_questions", "usernames"], channel: "email", severity: 3,
+    description: "Stolen logins, passwords or security answers are tried on other sites, especially email, banking and shopping accounts where you reused them.",
+    red_flags: ["Password reset emails you did not request", "Login alerts from unfamiliar places", "Being locked out of an account"],
+    example_lure_summary: "Usually silent. The signs are unexpected reset emails or new-device login alerts.",
+    keywords: ["password", "reset", "login", "sign in", "locked"] },
+  { id: "health-impersonation", name: "Clinic and health provider impersonation", triggered_by: ["health_information"], channel: "call", severity: 3, sectors: ["health"],
+    description: "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+    red_flags: ["Mentions private health details to gain trust", "Asks for payment for a test, refund or overdue bill", "Threatens to share your information"],
+    example_lure_summary: "A call referring to a real appointment or treatment and asking for card details to settle an invoice.",
+    keywords: ["clinic", "appointment", "patient", "medical", "health fund", "invoice"] },
+  { id: "payroll-redirect", name: "Super and payroll redirection", triggered_by: ["salary_details", "superannuation_details", "employment_details"], channel: "email", severity: 3,
+    description: "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+    red_flags: ["An email from 'HR' or 'payroll' asking you to confirm bank details", "Notices of changes to your super account you did not make", "A payslip or super statement with unfamiliar details"],
+    example_lure_summary: "An email to staff, styled as the payroll team, asking them to re-confirm their bank account before the next pay run.",
+    keywords: ["payroll", "salary", "super", "superannuation", "hr", "payslip"] },
+  { id: "ticket-reissue", name: "Fake ticket and pass reissue offers", triggered_by: ["ticket_barcodes"], channel: "email", severity: 2, sectors: ["entertainment"],
+    description: "Copied barcodes are resold or used before you arrive, and follow-up messages offer to 'reissue' your pass through a fake site that takes your payment or login.",
+    red_flags: ["Your pass is refused as already used", "A reissue offer that asks for payment", "Tickets or passes offered cheaply on social media"],
+    example_lure_summary: "An email saying annual passes must be re-validated after the breach, linking to a look-alike login page.",
+    keywords: ["ticket", "pass", "barcode", "reissue", "annual pass", "entry"] },
+  { id: "tech-support", name: "Remote-access 'tech support' follow-ups", triggered_by: ["device_information", "ip_addresses"], channel: "call", severity: 3,
+    description: "A caller says your device was compromised in the breach, names your device or internet provider, and asks you to install software that gives them control of it.",
+    red_flags: ["Unexpected call about a problem with your device", "Asks you to install remote-access software", "Asks you to log in to banking while they are connected"],
+    example_lure_summary: "A call from a 'security technician' who names the victim's device type and offers to clean it remotely.",
+    keywords: ["remote", "anydesk", "teamviewer", "technician", "virus", "device"] },
+  { id: "company-phishing", name: "Phishing that uses the company's name", triggered_by: [], channel: "email", severity: 2, generic: true, any: true,
+    description: "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+    red_flags: ["Refers to the breach and asks you to 'secure your account' via a link", "Sender address or number is not the company's usual one", "Asks for details the company already has"],
+    example_lure_summary: "A message styled as the company's breach notice that asks recipients to verify their account on a look-alike site.",
+    keywords: ["secure your account", "verify your account", "update your details", "confirm your details", "breach"] }
+];
+const CHANNEL_LABELS = { sms: "Text message", email: "Email", call: "Phone call", social: "Social media", mail: "Letters and accounts", messaging_app: "WhatsApp or SMS" };
+
+const L = (label, url) => ({ label, url, official: true, verify_status: "unverified" });
+const LINKS = {
+  scamwatch: L("Scamwatch", "https://www.scamwatch.gov.au/"),
+  cyber: L("cyber.gov.au", "https://www.cyber.gov.au/"),
+  idcare: L("IDCARE", "https://www.idcare.org/"),
+  sa: L("Services Australia", "https://www.servicesaustralia.gov.au/"),
+  ato: L("Australian Taxation Office", "https://www.ato.gov.au/"),
+  passports: L("Australian Passport Office", "https://www.passports.gov.au/"),
+  moneysmart: L("Moneysmart", "https://moneysmart.gov.au/"),
+  oaic: L("Office of the Australian Information Commissioner", "https://www.oaic.gov.au/"),
+  abr: L("Australian Business Register", "https://www.abr.gov.au/"),
+  hibp: L("Have I Been Pwned", "https://haveibeenpwned.com/")
+};
+const S = (id, priority, text, link) => ({ id, priority, text, link: link ? LINKS[link] : undefined });
+const PLAYBOOK = {
+  country: "AU",
+  general_steps: [
+    S("g-notice", 1, "Read the company's own notice and follow its instructions. It will say what applies to you."),
+    S("g-suspect", 1, "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."),
+    S("g-mfa", 2, "Turn on multi-factor authentication for your email and banking.", "cyber"),
+    S("g-report", 3, "Report any scam attempt you receive.", "scamwatch")
+  ],
+  by_data_type: {
+    passwords: [S("pw-change", 1, "Change your password with this company, and on every other account where you used the same one.", "cyber")],
+    usernames: [S("pw-change", 1, "Change your password with this company, and on every other account where you used the same one.", "cyber")],
+    security_questions: [S("sq-change", 1, "Change your security questions here and anywhere else you used the same answers.")],
+    credit_cards: [S("card-bank", 1, "Call your bank using the number on your card. Ask for a replacement card and check recent transactions.")],
+    bank_account_numbers: [S("bank-watch", 1, "Tell your bank your account details were exposed and ask what extra protection it can add. Check for debits you do not recognise.")],
+    financial_transactions: [S("fin-review", 2, "Review recent activity with the provider and be wary of callers who quote your transactions.")],
+    trading_account_numbers: [S("trade-contact", 1, "Contact your broker through its official site. Turn on multi-factor authentication and review recent account activity.")],
+    drivers_licences: [
+      S("dl-state", 1, "Contact your state or territory licensing authority about replacing your licence. The rules differ in each state.", "idcare"),
+      S("credit-report", 2, "Get a free copy of your credit report and consider a temporary credit ban.", "moneysmart")],
+    passport_numbers: [
+      S("pp-office", 1, "Check the Australian Passport Office guidance on whether you need to replace your passport.", "passports"),
+      S("credit-report", 2, "Get a free copy of your credit report and consider a temporary credit ban.", "moneysmart")],
+    government_ids: [
+      S("gid-ask", 1, "Ask the company which of your ID documents was exposed, then get advice on replacing it.", "idcare"),
+      S("credit-report", 2, "Get a free copy of your credit report and consider a temporary credit ban.", "moneysmart")],
+    medicare_numbers: [S("mc-replace", 1, "Ask Services Australia about replacing your Medicare card.", "sa")],
+    tax_file_numbers: [S("tfn-ato", 1, "Contact the ATO and tell it your tax file number was exposed. It can add protection to your tax record.", "ato")],
+    abns: [S("abn-check", 2, "Check that your ABN details are still correct.", "abr")],
+    superannuation_details: [S("super-fund", 1, "Contact your super fund, check your account and turn on any extra security it offers.")],
+    salary_details: [S("payroll-verify", 2, "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything.")],
+    employment_details: [S("payroll-verify", 2, "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything.")],
+    health_information: [S("health-direct", 2, "If someone contacts you about your health details, hang up and call your clinic on its published number.", "oaic")],
+    booking_details: [S("booking-app", 1, "Ignore messages asking you to confirm or repeat a payment for a booking. Check the booking in the company's official app or site.")],
+    loyalty_numbers: [S("loyalty-pw", 2, "Change your loyalty account password and check your points balance in the official app.")],
+    ticket_barcodes: [S("ticket-reissue", 2, "Ask the venue through its official site to cancel and reissue your tickets or passes.")],
+    phone_numbers: [S("phone-codes", 1, "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers.")],
+    email_addresses: [S("email-hibp", 3, "Check whether your email address appears in other known breaches.", "hibp")],
+    physical_addresses: [S("addr-parcel", 3, "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app.")],
+    dates_of_birth: [S("dob-pin", 2, "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account.")]
+  },
+  report_channels: [LINKS.scamwatch, L("ReportCyber", "https://www.cyber.gov.au/"), LINKS.idcare]
+};
+
+/* ---------- logic ---------- */
+function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+const published = () => EVENTS.filter(e => e.published).slice().sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));
+function terms(e) { return [e.company].concat(e.aliases || []).map(norm).filter(Boolean); }
+
+function matchCompany(query) {
+  const q = norm(query);
+  if (!q) return { kind: "none", events: [] };
+  const evs = published();
+  const vendor = evs.filter(e => e.via_vendor && norm(e.via_vendor) === q);
+  if (vendor.length) return { kind: "vendor", events: vendor };
+  const exact = evs.filter(e => terms(e).includes(q));
+  if (exact.length === 1) return { kind: "match", events: exact };
+  if (exact.length > 1) return { kind: "ambiguous", events: exact };
+  const partial = evs.filter(e => terms(e).some(t => t.includes(q) || (q.length > 3 && q.includes(t))) || (e.via_vendor && norm(e.via_vendor).includes(q)));
+  if (partial.length === 1) return { kind: "match", events: partial };
+  if (partial.length > 1) return { kind: "ambiguous", events: partial };
+  return { kind: "none", events: [] };
+}
+function searchEvents(query) {
+  const q = norm(query);
+  if (!q) return published();
+  return published().filter(e => terms(e).some(t => t.includes(q)) || (e.via_vendor && norm(e.via_vendor).includes(q)));
+}
+
+function scorePattern(p, types, sector) {
+  if (p.any) return { score: p.severity, matched: [] };
+  if (p.requires_all && !p.requires_all.every(t => types.has(t))) return null;
+  const matched = p.triggered_by.filter(t => types.has(t));
+  if (!matched.length) return null;
+  let w = matched.reduce((n, t) => n + (HEAVY.has(t) ? 2 : 1), 0);
+  let score = p.severity * w * (p.sectors && sector && p.sectors.includes(sector) ? 1.25 : 1);
+  return { score, matched };
+}
+function rank(list) {
+  return list.sort((a, b) => b.score - a.score || b.pattern.severity - a.pattern.severity ||
+    a.pattern.triggered_by.length - b.pattern.triggered_by.length || a.pattern.id.localeCompare(b.pattern.id));
+}
+function forecastTypes(confirmed, claimed, sector) {
+  const c = new Set(confirmed), all = new Set(confirmed.concat(claimed || []));
+  const out = [], seen = new Set();
+  for (const p of PATTERNS) {
+    const r = scorePattern(p, c, sector);
+    if (r) { out.push({ pattern: p, score: r.score, matched: r.matched, basis: p.any ? "generic" : "confirmed" }); seen.add(p.id); }
+  }
+  const claimedOut = [];
+  for (const p of PATTERNS) {
+    if (seen.has(p.id) || p.any) continue;
+    const r = scorePattern(p, all, sector);
+    if (r) claimedOut.push({ pattern: p, score: r.score, matched: r.matched, basis: "claimed" });
+  }
+  return rank(out).concat(rank(claimedOut));
+}
+function forecastEvent(e) {
+  const generic = () => PATTERNS.filter(p => p.generic).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
+  const onlyCompany = () => PATTERNS.filter(p => p.any).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
+  if (e.data_impact === "none" || e.data_impact === "none_reported")
+    return { note: "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.", items: onlyCompany() };
+  if (e.data_impact === "not_known_taken") {
+    const r = forecastTypes(e.data_types, [], e.sector);
+    return { note: "This data was left exposed and has since been secured. There is no evidence it was taken, so treat these as precautions.", items: r };
+  }
+  const claimed = e.claimed_data_types || [];
+  if (!e.data_types.length) {
+    const cl = forecastTypes([], claimed, e.sector).filter(i => i.basis === "claimed");
+    const note = e.data_impact === "unknown"
+      ? "The company has not yet said what data was involved. These are the scams that follow most breaches."
+      : "The company has not said exactly what was taken. These are the scams that follow most breaches.";
+    return { note, items: rank(generic()).concat(cl) };
+  }
+  const items = forecastTypes(e.data_types, claimed, e.sector);
+  return { note: e.data_types_unspecified ? "Some of the exposed information has not been itemised, so this forecast may be incomplete." : "", items };
+}
+const CUSTOM_GROUPS = [
+  ["Contact details", ["names", "email_addresses", "phone_numbers", "physical_addresses", "dates_of_birth"]],
+  ["Logins", ["passwords", "usernames", "security_questions"]],
+  ["Money", ["credit_cards", "bank_account_numbers", "financial_transactions", "tax_file_numbers", "superannuation_details", "salary_details"]],
+  ["Identity documents", ["passport_numbers", "drivers_licences", "medicare_numbers", "government_ids"]],
+  ["Other", ["health_information", "booking_details", "loyalty_numbers", "purchase_history", "employment_details"]]
+];
+function customForecast(types) {
+  const keys = mapDataTypes(types).keys;
+  if (!keys.length) return null;
+  const e = { id: "custom", company: "your notice", sector: null, status: "confirmed", data_impact: "exposed", data_types: keys, claimed_data_types: [] };
+  return { event: e, forecast: forecastEvent(e), steps: stepsFor([e]), tier: tierOf(e) };
+}
+function mapDataTypes(input) {
+  const keys = [], unmapped = [];
+  for (const raw of input || []) {
+    const k = String(raw).trim();
+    if (TYPE_LABELS[k]) keys.push(k);
+    else if (HIBP_MAP[k.toLowerCase()]) keys.push(HIBP_MAP[k.toLowerCase()]);
+    else unmapped.push(k);
+  }
+  return { keys: Array.from(new Set(keys)), unmapped };
+}
+function stepsFor(events) {
+  const by = new Map();
+  const add = (s, why, precaution) => {
+    const cur = by.get(s.id);
+    if (!cur) by.set(s.id, { step: s, why: new Set(why ? [why] : []), precaution });
+    else { if (why) cur.why.add(why); cur.precaution = cur.precaution && precaution; }
+  };
+  let any = false;
+  for (const e of events) {
+    for (const t of e.data_types) for (const s of PLAYBOOK.by_data_type[t] || []) { add(s, e.company, false); any = true; }
+    for (const t of e.claimed_data_types || []) for (const s of PLAYBOOK.by_data_type[t] || []) { add(s, e.company, true); any = true; }
+  }
+  for (const s of PLAYBOOK.general_steps) add(s, "", false);
+  return Array.from(by.values()).sort((a, b) => a.step.priority - b.step.priority || (a.precaution - b.precaution) || a.step.id.localeCompare(b.step.id));
+}
+
+const FIN_ID = ["credit_cards", "bank_account_numbers", "government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "tax_file_numbers", "trading_account_numbers"];
+const TIERS = {
+  fin: { label: "IDs, cards or bank details", rank: 4 },
+  health: { label: "Health information", rank: 3 },
+  personal: { label: "Personal details", rank: 2 },
+  limited: { label: "Details not specified", rank: 1 },
+  none: { label: "No data exposure reported", rank: 0 }
+};
+function tierOf(e) {
+  if (e.data_impact === "none" || e.data_impact === "none_reported") return "none";
+  if (e.data_types.some(t => FIN_ID.includes(t))) return "fin";
+  if (e.data_types.includes("health_information")) return "health";
+  if (e.data_types.length) return "personal";
+  return "limited";
+}
+function combinedExposure(events) {
+  const exposed = events.filter(e => e.data_types.length || (e.claimed_data_types || []).length);
+  const by = new Map(), claimedBy = new Map();
+  for (const e of exposed) {
+    for (const t of e.data_types) by.set(t, (by.get(t) || []).concat(e.company));
+    for (const t of e.claimed_data_types || []) if (!e.data_types.includes(t)) claimedBy.set(t, (claimedBy.get(t) || []).concat(e.company));
+  }
+  for (const t of by.keys()) claimedBy.delete(t);
+  const order = t => (FIN_ID.includes(t) ? 0 : t === "health_information" ? 1 : HEAVY.has(t) ? 2 : 3);
+  const types = Array.from(by, ([type, companies]) => ({ type, companies })).sort((a, b) => order(a.type) - order(b.type) || b.companies.length - a.companies.length || a.type.localeCompare(b.type));
+  const claimed = Array.from(claimedBy, ([type, companies]) => ({ type, companies }));
+  const single = new Set();
+  for (const e of events) for (const i of forecastEvent(e).items) if (i.basis === "confirmed") single.add(i.pattern.id);
+  const items = forecastTypes(Array.from(by.keys()), Array.from(claimedBy.keys()), null).filter(i => i.basis !== "generic")
+    .map(i => Object.assign({}, i, { isNew: i.basis === "confirmed" && !single.has(i.pattern.id) }));
+  const contributing = exposed.map(e => e.company), without = events.filter(e => !exposed.includes(e)).map(e => e.company);
+  return { types, claimed, items, newItems: items.filter(i => i.isNew), contributing, without };
+}
+
+const MAX_MESSAGE = 5000;
+const SIGNAL_RULES = [
+  { id: "urgency", label: "Pushes you to act quickly", re: /\b(urgent|urgently|immediately|asap|within \d+ ?(hours?|hrs?|days?|minutes?)|expir(e|es|ed|ing)|suspend(ed)?|final (notice|warning|reminder)|last chance|act now|today only|will be (cancelled|canceled|closed|locked|deactivated)|locked)\b/i },
+  { id: "link", label: "Contains a link", re: /(https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|info|xyz|top|co|au|ly|me|io|app|link|click|site|online|shop)(\/\S*)?(?=\s|$|[.,!?])/i },
+  { id: "credentials", label: "Asks for a code, password or PIN", re: /\b(verification code|security code|one[- ]time (code|password|pin)|otp|passcode|password|pin\b|share (the|your) code|enter (the|your) code)/i },
+  { id: "payment", label: "Asks for payment or card or bank details", re: /\b(card (details|number)|credit card|bank (details|account)|account (details|number)|payment (details|method|failed|declined|required)|pay (a|the|now)|fee|outstanding (balance|amount)|invoice)\b/i },
+  { id: "confirm", label: "Asks you to confirm or update your details", re: /\b(confirm|update|verify|validate|re-?enter|re-?confirm)\b[^.!?\n]{0,40}\b(details|account|identity|information|address|payment|booking|membership)\b/i },
+  { id: "reward", label: "Offers a refund, reward or compensation", re: /\b(refund|compensation|reward|rewards|points|prize|gift card|voucher|you (have|ve) won|eligible (for|to))\b/i }
+];
+function checkMessage(text, sender) {
+  const raw = String(text || "");
+  if (raw.length > MAX_MESSAGE) return { error: "That message is over 5,000 characters. Paste only the suspicious part." };
+  if (!raw.trim()) return { error: "Paste the message text first." };
+  const signals = SIGNAL_RULES.filter(r => r.re.test(raw)).map(r => ({ id: r.id, label: r.label }));
+  const hay = " " + norm(raw + " " + (sender || "")) + " ";
+  const related = published().filter(e => terms(e).some(t => hay.includes(" " + t + " ")));
+  if (related.length) signals.push({ id: "brand", label: "Names a company in a recent incident: " + related.map(e => e.company).join(", ") });
+  const lower = " " + norm(raw) + " ";
+  const relatedPatternIds = new Set();
+  for (const e of related) for (const i of forecastEvent(e).items) relatedPatternIds.add(i.pattern.id);
+  const matched = PATTERNS.map(p => ({ p, hits: p.keywords.filter(k => lower.includes(" " + norm(k) + " ") || lower.includes(norm(k) + "s ")).length }))
+    .filter(x => x.hits >= 2 || (x.hits >= 1 && relatedPatternIds.has(x.p.id)))
+    .sort((a, b) => (relatedPatternIds.has(b.p.id) - relatedPatternIds.has(a.p.id)) || b.hits - a.hits)
+    .slice(0, 3).map(x => x.p);
+  const n = signals.length;
+  const verdict = n === 0
+    ? "No common scam signals were detected. That does not mean the message is genuine."
+    : "This message has " + n + " signal" + (n === 1 ? "" : "s") + " common in scams.";
+  return {
+    signal_count: n, verdict, risk_signals: signals, matched_patterns: matched, related_events: related,
+    advice: ["Do not tap links in the message.", "Contact the company through its official app or website, not through details in the message.", "Report it to Scamwatch."]
+  };
+}
+
+const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
+  norm, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
+if (typeof module !== "undefined") module.exports = CORE;

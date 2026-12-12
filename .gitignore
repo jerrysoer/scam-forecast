@@ -1,0 +1,8 @@
+# Built output and screenshots
+preview/index.html
+preview/shots/
+dist/
+node_modules/
+# Saved copies of other sites' pages: research only, not ours to republish
+research/snapshots/
+research/snapshots2/
