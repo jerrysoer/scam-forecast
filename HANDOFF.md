@@ -18,6 +18,8 @@ A free, mobile-first page that tells Australians, after a company they use is br
 - Updates: a nightly sweep proposes changes as pull requests; Jerry approves; Actions publishes. Nothing about a named company goes live unreviewed.
 - Positioning: "Trackers tell you what happened. Scam Forecast tells you what happens next."
 
+- Countries (Dec 12): the page is one country at a time. `COUNTRIES` in `preview/core.js` holds each country's name, playbook, links, source and placeholders; incidents carry a country code and only the active country's are listed. The header reads "Scam Forecast Australia". To add a country: add its entry and playbook, tag its incidents, then turn the country word in the header into a switcher (not built; one country needs none).
+
 ## Next steps, in order
 1. DONE Dec 12. Public repo created, pushed, Pages publishing from Actions.
 2. DONE Dec 12. All 10 playbook links load (7 only in a real browser: Scamwatch, ATO, OAIC, cyber.gov.au, Services Australia, Passports, ABR). `check-links.js` now lists sites that drop scripted connections for a manual look instead of failing. Open: the ReportCyber link points at the cyber.gov.au home page, not a report page.

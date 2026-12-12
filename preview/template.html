@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scam Forecast</title>
+<title>Scam Forecast: Australia</title>
 <meta name="claude:search" content="Scam Forecast is a test build of a breach-aftermath checker for Australians. Pick a company you use from a list of recent data breaches to see what was taken, which scams are likely to follow, and what to do today. You can also paste a suspicious message to see its scam signals. Mobile-first tool with company chips, result cards and a checklist; also called a data breach scam checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,6 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand svg { flex: none; }
 h1 { font-size: 30px; font-weight: 800; line-height: 1.1; }
+/* The country is part of the name. With a second country this word becomes the switcher. */
+.edition { color: var(--accent); white-space: nowrap; }
 .lede { font-size: 17px; max-width: 34em; }
 #meta-line { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .test-note { background: var(--warn-soft); color: var(--ink); border-left: 4px solid var(--warn); padding: 10px 12px; border-radius: 6px; font-size: 14px; }
@@ -182,17 +184,17 @@ footer strong { color: var(--ink); }
 <header class="top">
   <div class="brand">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M9 21a5 5 0 0 1 1.2-9.9A6.5 6.5 0 0 1 22.8 12 4.6 4.6 0 0 1 24 21z" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 17l-2.5 4h3.5l-2 4" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1>Scam Forecast</h1>
+    <h1>Scam Forecast <span class="edition" id="country-name">Australia</span></h1>
   </div>
   <p class="lede">Which scams to expect after a company you use gets breached, and what to do about it today.</p>
   <p id="meta-line"></p>
-  <p class="test-note"><strong>Test build.</strong> Seven incidents have been checked against the company's own notice and nine more against a news report quoting the company. The rest come from one news source. The steps under "Do this today" link to agency home pages and have not been verified.</p>
+  <p class="test-note"><strong>Test build.</strong> Ten incidents have been checked against the company's own notice and seven more against a news report quoting the company. The rest come from one news source. The steps under "Do this today" link to agency home pages, not to specific guidance pages.</p>
 </header>
 
 <main>
   <section aria-labelledby="pick-h">
     <h2 id="pick-h">Which of these do you use?</h2>
-    <p class="sub">Pick one or more. Nothing you select leaves this page.</p>
+    <p class="sub"><span id="pick-scope">Recent breaches affecting people in Australia.</span> Pick one or more. Nothing you select leaves this page.</p>
     <form id="search-form" role="search">
       <label for="brand-search">Search by company, brand or loyalty program</label>
       <input type="search" id="brand-search" autocomplete="off" placeholder="Try Woolies, Adina or Accesso">

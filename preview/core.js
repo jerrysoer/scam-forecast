@@ -503,7 +503,16 @@ const PLAYBOOK = {
 
 /* ---------- logic ---------- */
 function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
-const published = () => EVENTS.filter(e => e.published).slice().sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));
+// One entry per country. To add a country: add an entry here with its own playbook, links and source,
+// and give its incidents that country code. The page shows one country at a time.
+const COUNTRIES = {
+  AU: { code: "AU", name: "Australia", adjective: "Australian", people: "people in Australia", playbook: PLAYBOOK, links: LINKS, source: SRC,
+    search_placeholder: "Try Woolies, Adina or Accesso", sender_placeholder: "For example, Australia Post", default_selected: ["au-2026-12-04-woolworths"] }
+};
+let ACTIVE_COUNTRY = "AU";
+const country = () => COUNTRIES[ACTIVE_COUNTRY];
+const setCountry = code => { if (!COUNTRIES[code]) throw new Error("Unknown country: " + code); ACTIVE_COUNTRY = code; return country(); };
+const published = () => EVENTS.filter(e => e.published && e.country === ACTIVE_COUNTRY).slice().sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));
 function terms(e) { return [e.company].concat(e.aliases || []).map(norm).filter(Boolean); }
 
 function matchCompany(query) {
@@ -606,10 +615,10 @@ function stepsFor(events) {
   };
   let any = false;
   for (const e of events) {
-    for (const t of e.data_types) for (const s of PLAYBOOK.by_data_type[t] || []) { add(s, e.company, false); any = true; }
-    for (const t of e.claimed_data_types || []) for (const s of PLAYBOOK.by_data_type[t] || []) { add(s, e.company, true); any = true; }
+    for (const t of e.data_types) for (const s of country().playbook.by_data_type[t] || []) { add(s, e.company, false); any = true; }
+    for (const t of e.claimed_data_types || []) for (const s of country().playbook.by_data_type[t] || []) { add(s, e.company, true); any = true; }
   }
-  for (const s of PLAYBOOK.general_steps) add(s, "", false);
+  for (const s of country().playbook.general_steps) add(s, "", false);
   return Array.from(by.values()).sort((a, b) => a.step.priority - b.step.priority || (a.precaution - b.precaution) || a.step.id.localeCompare(b.step.id));
 }
 
@@ -682,5 +691,5 @@ function checkMessage(text, sender) {
 }
 
 const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
-  norm, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
+  norm, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
 if (typeof module !== "undefined") module.exports = CORE;

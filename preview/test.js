@@ -6,6 +6,10 @@ const fc = q => C.forecastEvent(C.matchCompany(q).events[0]);
 const ids = f => f.items.map(i => i.pattern.id);
 
 ok("37 published events", C.published().length === 37, C.published().length);
+ok("country: Australia is active and every listed incident is Australian", C.country().name === "Australia" && C.published().every(e => e.country === "AU"));
+{ const extra = Object.assign({}, C.EVENTS[0], { id: "nz-test", country: "NZ" }); C.EVENTS.push(extra);
+  ok("country: another country's incident is not listed or searchable", C.published().length === 37 && !C.searchEvents("").includes(extra)); C.EVENTS.pop(); }
+{ let threw = false; try { C.setCountry("ZZ"); } catch (e) { threw = true; } ok("country: unknown code is refused", threw && C.country().code === "AU"); }
 ok("ids unique", new Set(C.EVENTS.map(e => e.id)).size === C.EVENTS.length);
 const bad = []; for (const e of C.EVENTS) for (const t of e.data_types.concat(e.claimed_data_types || [])) if (!C.TYPE_LABELS[t]) bad.push(e.id + ":" + t);
 ok("all data types in vocabulary", bad.length === 0, bad);

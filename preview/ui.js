@@ -12,12 +12,18 @@
   const IMPACT = { exposed: ["Data exposed", "im-exposed"], none_reported: ["No data exposure reported", "im-none"], none: ["No data taken", "im-none"], unknown: ["Extent not yet known", "im-unknown"], not_known_taken: ["Exposed, not known to be taken", "im-unknown"] };
   const SEV = { 3: ["High", "sev-3", "Can lead to lost money or identity theft"], 2: ["Medium", "sev-2", "Can lead to stolen logins or card details"], 1: ["Low", "sev-1", "Mostly a nuisance"] };
 
-  let selected = ["au-2026-12-04-woolworths"];
+  let selected = CORE.country().default_selected.slice();
   let showAllChips = false, showAllLatest = false, query = "";
   const CHIP_LIMIT = 12, LATEST_LIMIT = 8;
 
   function renderHeader() {
-    $("meta-line").textContent = "Updated " + fmtDate(CORE.UPDATED) + " · " + CORE.published().length + " incidents tracked";
+    const c = CORE.country();
+    document.title = "Scam Forecast: " + c.name;
+    $("country-name").textContent = c.name;
+    $("pick-scope").textContent = "Recent breaches affecting " + c.people + ".";
+    $("brand-search").placeholder = c.search_placeholder;
+    $("msg-sender").placeholder = c.sender_placeholder;
+    $("meta-line").textContent = "Updated " + fmtDate(CORE.UPDATED) + " · " + CORE.published().length + " incidents tracked in " + c.name;
   }
 
   function renderChips() {
@@ -182,7 +188,7 @@
       '<section class="block forecast"><h4>Scams to expect</h4>' + (r.forecast.note ? '<p class="note">' + esc(r.forecast.note) + "</p>" : "") +
       r.forecast.items.slice(0, 4).map((i, n) => scamItem(i, n === 0)).join("") + "</section>" +
       '<section class="block"><h4>Do this today</h4><ol class="steps-inline">' + r.steps.map(s => stepLi(s)).join("") + "</ol></section>" +
-      '<p class="src">Nothing you tick leaves this page. This works for any breach, in any country; the steps and reporting links are Australian.</p></article>';
+      '<p class="src">Nothing you tick leaves this page. This works for any breach, in any country; the steps and reporting links are ' + esc(CORE.country().adjective) + '.</p></article>';
   }
 
   function renderLatest() {
@@ -238,6 +244,6 @@
   $("check-form").addEventListener("submit", ev => { ev.preventDefault(); renderCheck(CORE.checkMessage($("msg-text").value, $("msg-sender").value)); });
   $("msg-text").addEventListener("input", ev => { $("msg-count").textContent = ev.target.value.length + " / " + CORE.MAX_MESSAGE; });
 
-  $("report-links").innerHTML = CORE.PLAYBOOK.report_channels.map(l => "<li>" + link(l) + "</li>").join("");
+  $("report-links").innerHTML = CORE.country().playbook.report_channels.map(l => "<li>" + link(l) + "</li>").join("");
   renderHeader(); renderChips(); renderResults(); renderLatest(); renderCustom();
 })();
