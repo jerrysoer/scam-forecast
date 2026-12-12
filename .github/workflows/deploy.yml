@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Run tests
         run: node preview/test.js
+      - name: Run evals (a guardrail failure stops the publish; scores below their bar are reported, not blocking)
+        run: node evals/run.js --ci
       - name: Build the page
         run: |
           python3 preview/build.py

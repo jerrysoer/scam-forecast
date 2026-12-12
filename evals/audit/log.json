@@ -1,0 +1,142 @@
+{
+ "rounds": [
+  {
+   "round": "first round: every incident that carries a quote",
+   "date": "2026-12-12",
+   "checked_by": "evals/audit/browser-check.js in a Chrome window",
+   "scope": "Quotes only. Other facts were screened by keyword (see each note) but not read against the source, so they are not scored in this round.",
+   "items": [
+    {
+     "id": "au-2026-12-11-attorney-generals-department",
+     "source": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-10-bunnings",
+     "source": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach",
+     "quotes": [
+      null
+     ],
+     "fields": {},
+     "note": "Page refused the automated browser (HTTP 403); read it by hand."
+    },
+    {
+     "id": "au-2026-12-09-nab",
+     "source": "https://www.nab.com.au/news/nab-updates/service-disruption-update",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-09-regional-australia-bank",
+     "source": "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496",
+     "quotes": [
+      true,
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-04-australia-post",
+     "source": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident",
+     "quotes": [
+      true,
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-07-tfe-hotels",
+     "source": "https://www.tfehotels.com/en/important-notice/",
+     "quotes": [
+      true,
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-04-woolworths",
+     "source": "https://woolworthsgroup.com.au/au/en/cyber-incident.html",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": "Listed data types with no matching word on the page, to read by hand: dates_of_birth, physical_addresses"
+    },
+    {
+     "id": "au-2026-12-02-dan-murphys",
+     "source": "https://www.cyberdaily.au/security/14535",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": "Listed data types with no matching word on the page, to read by hand: credit_cards"
+    },
+    {
+     "id": "au-2026-12-01-monash-ivf",
+     "source": "https://monashivf.com/statement-from-monash-ivf/",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-12-01-regis-healthcare",
+     "source": "https://www.regis.com.au/cyber-incident/",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-11-27-kinatico",
+     "source": "https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf",
+     "quotes": [
+      null
+     ],
+     "fields": {},
+     "note": "Source is a PDF; read it by hand."
+    },
+    {
+     "id": "au-2026-11-16-coles",
+     "source": "https://www.cyberdaily.au/security/14446",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-11-12-qld-national-parks",
+     "source": "https://parks.qld.gov.au/contactus/important-security-update",
+     "quotes": [
+      true
+     ],
+     "fields": {},
+     "note": ""
+    },
+    {
+     "id": "au-2026-09-25-ofx",
+     "source": "https://www.ofx.com/en-au/security/incident/",
+     "quotes": [
+      true,
+      true
+     ],
+     "fields": {},
+     "note": "Listed data types with no matching word on the page, to read by hand: dates_of_birth, security_questions, financial_transactions, ip_addresses"
+    }
+   ]
+  }
+ ]
+}

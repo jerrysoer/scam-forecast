@@ -1,0 +1,748 @@
+{
+  "collected": "2026-12-12",
+  "method_note": "Mix of helper-opened pages and search-result summaries. Scamwatch, ACCC and some news pages returned 403 to helpers. Per-case confidence_note says which.",
+  "cases": [
+    {
+      "id": "optus-2022",
+      "company": "Optus",
+      "sector": "telecommunications",
+      "disclosed": "2022-09",
+      "data_types": [
+        "names",
+        "dates_of_birth",
+        "physical_addresses",
+        "phone_numbers",
+        "email_addresses",
+        "drivers_licences",
+        "passport_numbers",
+        "medicare_numbers"
+      ],
+      "data_types_other": [
+        "birth and marriage certificate details",
+        "some armed forces, defence and police ID numbers"
+      ],
+      "data_source": {
+        "label": "OAIC civil penalty announcement",
+        "url": "https://www.oaic.gov.au/news/media-centre/australian-information-commissioner-takes-civil-penalty-action-against-optus"
+      },
+      "observed_scams": [
+        {
+          "what": "Messages and emails said the recipient would get compensation or a reimbursement because of the breach, then pushed them to click a link or hand over details. Scamwatch said no payouts were being sent.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "fake-compensation",
+          "source": {
+            "label": "Scamwatch: Optus data breach scams",
+            "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/browse-news-and-alerts/optus-data-breach-scams"
+          }
+        },
+        {
+          "what": "Callers told people there was a suspicious purchase or transaction on their online account and blamed the Optus breach as the reason, to get account details or payment.",
+          "channel": "call",
+          "evidence": "reported",
+          "pattern": "impersonation-call",
+          "source": {
+            "label": "Scamwatch: Optus data breach scams",
+            "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/browse-news-and-alerts/optus-data-breach-scams"
+          }
+        },
+        {
+          "what": "Emails with Optus branding claimed the person's details were caught up in the breach and asked them to click a link. An SMS also falsely said Optus was issuing new SIM cards.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "ACMA: scam alert, Optus impersonation scams",
+            "url": "https://acma.gov.au/articles/2022-10/scam-alert-optus-impersonation-scams"
+          }
+        },
+        {
+          "what": "A man texted 93 customers using 10,200 leaked records and demanded $2,000, saying the data would otherwise be used for financial crimes. No payments were made and police arrested him. Extortion sent to victims.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "none",
+          "source": {
+            "label": "AFP: man arrested for alleged data breach SMS scam",
+            "url": "https://afp.gov.au/news-centre/media-release/man-arrested-alleged-data-breach-sms-scam"
+          },
+          "source_verified": "opened by helper (AFP and SBS)"
+        },
+        {
+          "what": "Scammers posed as the hackers and demanded payment into a bank account, threatening to misuse the data otherwise. Extortion, no pattern id.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "none",
+          "source": {
+            "label": "Scamwatch: Optus data breach scams (republished warning)",
+            "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/browse-news-and-alerts/optus-data-breach-scams"
+          }
+        },
+        {
+          "what": "Callers offered to help victims with 'identity rectification' after the breach. The ACCC warned about this approach.",
+          "channel": "call",
+          "evidence": "warned",
+          "pattern": "none",
+          "source": {
+            "label": "ACCC: customers warned to watch out for scams following Optus data breach",
+            "url": "https://www.accc.gov.au/media-release/customers-warned-to-watch-out-for-scams-following-optus-data-breach"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Search-result summaries of the Scamwatch, ACMA, AFP and OAIC pages; I did not open them. Content is consistent across many results. The extortion SMS case was opened and read by a helper (high); everything else is medium. A helper rates the SIM, fake-bill and reimbursement items as warned, not reported; treat the Scamwatch items as warned if strictness matters."
+    },
+    {
+      "id": "medibank-2022",
+      "company": "Medibank / ahm",
+      "sector": "health",
+      "disclosed": "2022-10",
+      "data_types": [
+        "names",
+        "dates_of_birth",
+        "physical_addresses",
+        "phone_numbers",
+        "email_addresses",
+        "medicare_numbers",
+        "health_information",
+        "passport_numbers",
+        "genders"
+      ],
+      "data_types_other": [
+        "visa details for international student customers",
+        "health provider names, numbers and addresses",
+        "claim diagnosis and procedure codes",
+        "Medicare numbers were for ahm customers; passport and visa details were for international students only"
+      ],
+      "data_source": {
+        "label": "Medibank: updating our customers about the cybercrime",
+        "url": "https://www.medibank.com.au/livebetter/newsroom/post/updating-our-customers-about-the-cybercrime"
+      },
+      "observed_scams": [
+        {
+          "what": "Phishing texts, emails and calls pretending to be Medibank or ahm, asking people to verify details or offering a discount or a breach response service.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "IDCARE: current related scam activity (Medibank)",
+            "url": "https://idcare.jotform.com/222961381335961"
+          }
+        },
+        {
+          "what": "A scam themed on myGov said the breach made the person eligible for discounted services, such as a large cut to a phone bill.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "none",
+          "source": {
+            "label": "IDCARE: current related scam activity (Medibank)",
+            "url": "https://idcare.jotform.com/222961381335961"
+          }
+        },
+        {
+          "what": "Criminals threatened victims that their personal information would be published unless they paid. Police asked anyone threatened to report it. Extortion, no pattern id. I could not confirm from what I read that the AFP page describes individual messages actually sent, so this is marked warned.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "none",
+          "source": {
+            "label": "AFP: Operation Guardian expanded to protect stolen information",
+            "url": "https://www.afp.gov.au/news-centre/media-release/operation-guardian-expanded-protect-stolen-information-australians"
+          }
+        },
+        {
+          "what": "A victim reported phishing emails that used her real name after the breach. A single anecdote in news coverage.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "SBS: Elaine's data was stolen in the Medibank hack",
+            "url": "https://www.sbs.com.au/news/article/elaines-data-was-stolen-in-the-medibank-hack-she-says-sorry-isnt-enough/4c7ktafnx"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Data types from a search summary of Medibank's updates plus OAIC material; IDCARE page URL is the odd jotform address the search returned and the page is undated."
+    },
+    {
+      "id": "latitude-2023",
+      "company": "Latitude Financial",
+      "sector": "finance",
+      "disclosed": "2023-03",
+      "data_types": [
+        "names",
+        "dates_of_birth",
+        "email_addresses",
+        "drivers_licences",
+        "passport_numbers"
+      ],
+      "data_types_other": [
+        "scale later raised to roughly 14 million records"
+      ],
+      "data_source": {
+        "label": "ASIC: guidance for consumers impacted by the Latitude data breach",
+        "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/guidance-for-consumers-impacted-by-the-latitude-financial-services-data-breach"
+      },
+      "observed_scams": [
+        {
+          "what": "ASIC told customers to expect scams that use the breach as a hook, including people pretending to be Latitude to extract more details. No specific scam was described as having been seen.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "ASIC: guidance for consumers impacted by the Latitude data breach",
+            "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/guidance-for-consumers-impacted-by-the-latitude-financial-services-data-breach"
+          }
+        },
+        {
+          "what": "With licence and passport numbers taken, ASIC pointed victims to identity theft guidance and IDCARE, implying loans or accounts could be opened in their names.",
+          "channel": "mail",
+          "evidence": "warned",
+          "pattern": "identity-takeover",
+          "source": {
+            "label": "ASIC: guidance for consumers impacted by the Latitude data breach",
+            "url": "https://www.asic.gov.au/about-asic/news-centre/news-items/guidance-for-consumers-impacted-by-the-latitude-financial-services-data-breach"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summary of the ASIC page only. The scam text is close to generic; the channel for both items is my assumption because the page names none."
+    },
+    {
+      "id": "qantas-2025",
+      "company": "Qantas",
+      "sector": "travel",
+      "disclosed": "2025-07",
+      "data_types": [
+        "names",
+        "email_addresses",
+        "phone_numbers",
+        "dates_of_birth",
+        "loyalty_numbers",
+        "physical_addresses",
+        "genders"
+      ],
+      "data_types_other": [
+        "meal preferences for about 10,000 customers"
+      ],
+      "data_source": {
+        "label": "Qantas: information for customers on cyber incident",
+        "url": "https://www.qantas.com/us/en/support/information-for-customers-on-cyber-incident.html"
+      },
+      "observed_scams": [
+        {
+          "what": "Fake emails and texts used Qantas branding and urged people to click a link to claim a refund, a gift, or redeem points about to expire. The link led to a fake site that captured typed details.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "points-expiring",
+          "source": {
+            "label": "Scamwatch: scam alert, Qantas impersonation scam",
+            "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-qantas-impersonation-scam"
+          }
+        },
+        {
+          "what": "Texts said to come from 'Qantas Marketplace' pushed links to redeem points before they lapsed. News coverage reported these alongside reports of leaked name, date of birth and frequent flyer number making the messages look genuine.",
+          "channel": "sms",
+          "evidence": "reported",
+          "pattern": "points-expiring",
+          "source": {
+            "label": "The New Daily: Qantas scams",
+            "url": "https://www.thenewdaily.com.au/finance/consumer/2025/10/13/qantas-scams"
+          }
+        },
+        {
+          "what": "Qantas itself said it saw more reports of people impersonating the airline since the incident, using the attention to get people to click links or share details.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "Qantas: information for customers on cyber incident",
+            "url": "https://www.qantas.com/us/en/support/information-for-customers-on-cyber-incident.html"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Search summaries of the Qantas and Scamwatch pages. Scamwatch alert is dated 2026-02 per the summary, so it may describe campaigns after the breach, not directly caused by it."
+    },
+    {
+      "id": "super-funds-2025",
+      "company": "AustralianSuper, Rest, Insignia and other super funds",
+      "sector": "finance",
+      "disclosed": "2025-04",
+      "data_types": [
+        "usernames",
+        "passwords",
+        "superannuation_details"
+      ],
+      "data_types_other": [
+        "logins came from unrelated earlier breaches; the funds' own systems were reported as not hacked",
+        "AustralianSuper said about 600 accounts were locked and funds were taken from 10"
+      ],
+      "data_source": {
+        "label": "Cyber Daily: AustralianSuper was not hacked, fund responds",
+        "url": "https://www.cyberdaily.au/security/12001-australiansuper-was-not-hacked-fund-responds-to-cyber-incident"
+      },
+      "observed_scams": [
+        {
+          "what": "Criminals logged in to member super accounts using reused emails and passwords from other breaches, and some members had money withdrawn.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "payroll-redirect",
+          "source": {
+            "label": "Cyber Daily: AustralianSuper was not hacked, fund responds",
+            "url": "https://www.cyberdaily.au/security/12001-australiansuper-was-not-hacked-fund-responds-to-cyber-incident"
+          }
+        },
+        {
+          "what": "An expert advised members to distrust texts claiming to be from their super fund after the attacks and to phone the fund directly. This is a warning, not a reported scam.",
+          "channel": "sms",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "University of Melbourne expert comment on super fund attacks",
+            "url": "https://findanexpert.unimelb.edu.au/news/102052-hackers have hit major super funds. a cyber expert explains how to stop it happening again"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Search summaries. The channel on the first item is my assumption. Loss figures vary by outlet; I did not use them. A helper who opened iTnews and Cyber Daily found no money lost at Rest, Insignia or Hostplus and no phishing or payroll redirection reported; only AustralianSuper accounts lost money. The payroll-redirect tag is my loose fit for account takeover."
+    },
+    {
+      "id": "the-iconic-2024",
+      "company": "The Iconic (also reported at Dan Murphy's, Binge, Guzman y Gomez)",
+      "sector": "retail",
+      "disclosed": "2024-01",
+      "data_types": [
+        "usernames",
+        "email_addresses",
+        "passwords",
+        "credit_cards"
+      ],
+      "data_types_other": [
+        "credentials came from unrelated breaches; The Iconic said it was not breached; saved cards on accounts were used for orders"
+      ],
+      "data_source": {
+        "label": "SBS: The Iconic hit by credential stuffing",
+        "url": "https://www.sbs.com.au/news/article/the-iconic-has-been-hit-by-credential-stuffing-what-is-it-and-how-can-you-stay-safe/ssmjcwvwd"
+      },
+      "observed_scams": [
+        {
+          "what": "Criminals logged in to shoppers' accounts using stolen logins and placed orders, some worth up to about $1,000, charged to cards saved on the account. The retailer promised refunds.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "credential-stuffing",
+          "source": {
+            "label": "Cyber Daily: The Iconic promises refunds after credential stuffing",
+            "url": "https://cyberdaily.au/security/10003-the-iconic-promises-refunds-following-credential-stuffing-hacks"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Search summaries only. Not a breach of the retailer, so data_types describe what attackers used. The Dan Murphy's, Binge and Guzman y Gomez mention came from a vendor blog; I did not use it as a source."
+    },
+    {
+      "id": "medisecure-2024",
+      "company": "MediSecure",
+      "sector": "health",
+      "disclosed": "2024-05",
+      "data_types": [
+        "health_information"
+      ],
+      "data_types_other": [
+        "prescription records processed up to November 2023 for about 12.9 million people; I could not confirm the personal fields (names, addresses, Medicare numbers) from what I read"
+      ],
+      "data_source": {
+        "label": "ID Support NSW: MediSecure data breach",
+        "url": "https://www.nsw.gov.au/id-support-nsw/learn/data-breaches/data-breach-announcements/medisecure-data-breach"
+      },
+      "observed_scams": [
+        {
+          "what": "Consumer group CHOICE said some scams claim the recipient was caught in the hack and tell them to take steps or click links.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "none",
+          "source": {
+            "label": "CHOICE: MediSecure data breach",
+            "url": "https://www.choice.com.au/consumers-and-data/protecting-your-data/data-privacy-and-safety/articles/medisecure-data-breach"
+          }
+        },
+        {
+          "what": "Criminals could pose as a victim's health provider and ask for payment, using the prescription data to sound credible. A warning only.",
+          "channel": "call",
+          "evidence": "warned",
+          "pattern": "health-impersonation",
+          "source": {
+            "label": "National Seniors: how the MediSecure hack affects you",
+            "url": "https://nationalseniors.com.au/news/latest-news/how-the-medisecure-hack-affects-you"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search snippet only; the data fields are thin and the first scam item's channel is my guess."
+    },
+    {
+      "id": "genea-2025",
+      "company": "Genea (IVF provider)",
+      "sector": "health",
+      "disclosed": "2025-02",
+      "data_types": [
+        "health_information",
+        "medicare_numbers"
+      ],
+      "data_types_other": [
+        "personal identifiers and medical histories; data was later published online"
+      ],
+      "data_source": {
+        "label": "SBS: Genea hack exposes clients to cybercrime",
+        "url": "https://www.sbs.com.au/news/article/genea-fertility-clinic-hack-exposes-clients-to-cybercrime/k0nn7v77z"
+      },
+      "observed_scams": [
+        {
+          "what": "Experts warned the sensitive data could be used for tailored phishing and for extortion threats to expose a patient's conditions. No specific victim contact was found.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "none",
+          "source": {
+            "label": "SBS: Genea hack exposes clients to cybercrime",
+            "url": "https://www.sbs.com.au/news/article/genea-fertility-clinic-hack-exposes-clients-to-cybercrime/k0nn7v77z"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summary only; no reported scam found."
+    },
+    {
+      "id": "western-sydney-university-2025",
+      "company": "Western Sydney University",
+      "sector": "education",
+      "disclosed": "2025-04",
+      "data_types": [
+        "names",
+        "phone_numbers",
+        "email_addresses"
+      ],
+      "data_types_other": [
+        "student numbers; about 10,000 people notified for the single sign-on access, with later separate incidents"
+      ],
+      "data_source": {
+        "label": "Bitdefender: WSU confirms breach, names, phone numbers, emails",
+        "url": "https://www.bitdefender.com/en-gb/blog/hotforsecurity/western-sydney-university-confirms-breach-hackers-got-student-and-staff-names-phone-numbers-emails"
+      },
+      "observed_scams": [
+        {
+          "what": "In October 2025 students and alumni got emails saying their qualifications or placements had been revoked. Some emails showed the recipient's real student number. The university said the emails used data stolen from it.",
+          "channel": "email",
+          "evidence": "reported",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "NSW IPC: statement on the Western Sydney University email scam",
+            "url": "https://www.ipc.nsw.gov.au/news-events/statements/statement-relating-western-sydney-university-email-scam"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Search summaries of the IPC and university statements. Several WSU incidents are mixed; the data types are from an earlier one and may not match the data used in the October emails."
+    },
+    {
+      "id": "dymocks-2023",
+      "company": "Dymocks",
+      "sector": "retail",
+      "disclosed": "2023-09",
+      "data_types": [
+        "dates_of_birth",
+        "physical_addresses",
+        "email_addresses",
+        "phone_numbers",
+        "genders"
+      ],
+      "data_types_other": [
+        "loyalty membership details; card details and passwords were said not to be included"
+      ],
+      "data_source": {
+        "label": "iTnews: Dymocks discloses breach after data leak",
+        "url": "https://www.itnews.com.au/news/dymocks-discloses-breach-after-dark-web-data-leak-600042"
+      },
+      "observed_scams": [
+        {
+          "what": "Dymocks told customers to be on high alert for phishing that uses the stolen details; BleepingComputer expected emails asking for card or login details. No actual scam was reported.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "BleepingComputer: Dymocks suffers data breach impacting 836k customers",
+            "url": "https://www.bleepingcomputer.com/news/security/dymocks-booksellers-suffers-data-breach-impacting-836k-customers/"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summaries only; the scam is a prediction, not an observed event."
+    },
+    {
+      "id": "nissan-oceania-2023",
+      "company": "Nissan Oceania (Australia and New Zealand)",
+      "sector": "transport",
+      "disclosed": "2024-03",
+      "data_types": [
+        "medicare_numbers",
+        "drivers_licences",
+        "passport_numbers",
+        "tax_file_numbers",
+        "salary_details"
+      ],
+      "data_types_other": [
+        "loan statements",
+        "about 100,000 people affected; roughly 4,000 Medicare cards, 7,500 licences, 220 passports, 1,300 tax file numbers"
+      ],
+      "data_source": {
+        "label": "ID Support NSW: Nissan data breach (read by helper)",
+        "url": "https://www.nsw.gov.au/id-support-nsw/learn/data-breaches/data-breach-announcements/nissan-data-breach"
+      },
+      "observed_scams": [
+        {
+          "what": "Nissan told customers to watch for scam emails and messages, including ones carrying malware. No specific scam was reported.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "TechRadar: Nissan probing possible cyberattack and data breach",
+            "url": "https://techradar.com/pro/security/nissan-probing-possible-cyberattack-and-data-breach"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Data types from a page a helper opened. Scam is a warning only."
+    },
+    {
+      "id": "football-australia-2024",
+      "company": "Football Australia",
+      "sector": "entertainment",
+      "disclosed": "2024-02",
+      "data_types": [],
+      "data_types_other": [
+        "ticket-buyer personal data and player documents in misconfigured cloud storage; exact fields not itemised in what I read"
+      ],
+      "data_source": {
+        "label": "IDCARE: Football Australia incident response",
+        "url": "https://www.idcare.org/support/football-australia-incident-response"
+      },
+      "observed_scams": [
+        {
+          "what": "IDCARE warned that scammers could pretend to be Football Australia, the A-Leagues body or a fan's club after the breach notice went out. No actual scam was reported.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "IDCARE: Football Australia incident response",
+            "url": "https://www.idcare.org/support/football-australia-incident-response"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summary only; a misconfiguration, not an attack, and no data types confirmed."
+    },
+    {
+      "id": "booking-com-hotel-messages-2023",
+      "company": "Booking.com hotel accounts (guest messages)",
+      "sector": "travel",
+      "disclosed": "2024-01",
+      "data_types": [
+        "names",
+        "phone_numbers",
+        "email_addresses",
+        "booking_details"
+      ],
+      "data_types_other": [
+        "RMS Cloud case: guest names, contact and booking details; no card data"
+      ],
+      "data_source": {
+        "label": "University of Adelaide IT alert: Booking.com holiday booking scam",
+        "url": "https://adelaide.edu.au/technology/news/list/2023/12/11/it-security-alert-bookingcom-holiday-booking-scam"
+      },
+      "observed_scams": [
+        {
+          "what": "Criminals took over hotels' partner accounts and messaged guests in the app with a link asking for card details. One Queensland victim lost about $25,000, refunded by the bank. ACCC figures: 363 reports in 2023 against 53 in 2022.",
+          "channel": "messaging_app",
+          "evidence": "reported",
+          "pattern": "booking-change",
+          "source": {
+            "label": "Investing.com (syndicated ACCC story): criminals infiltrate travel website",
+            "url": "https://au.investing.com/news/stock-market-news/criminals-infiltrate-travel-website-as-scams-surge-by-600-says-accc-3100916"
+          }
+        },
+        {
+          "what": "After a separate breach at hotel software firm RMS Cloud, guests got email, SMS and WhatsApp messages quoting their real hotel, dates and reference, saying the booking would be cancelled unless payment was re-confirmed within 24 hours. Links led to a fake booking page. The National Anti-Scam Centre counted 62 cases in 3 days.",
+          "channel": "messaging_app",
+          "evidence": "reported",
+          "pattern": "booking-change",
+          "source": {
+            "label": "The Nightly: travellers targeted after RMS Cloud cyberattack (undated page)",
+            "url": "https://thenightly.com.au/australian-travellers-targeted-in-sophisticated-hotel-booking-scam-after-rms-cloud-cyberattack-c-23086663"
+          }
+        }
+      ],
+      "confidence": "medium",
+      "confidence_note": "Both pages opened by a helper. The ACCC figures come from a syndicated copy. The first scam is hotel-account takeover, not a customer-data breach; the RMS Cloud case is the true breach. The Nightly URL is as given by the helper without its path prefix, so check it."
+    },
+    {
+      "id": "dp-world-australia-2023",
+      "company": "DP World Australia",
+      "sector": "transport",
+      "disclosed": "2023-11",
+      "data_types": [
+        "employment_details"
+      ],
+      "data_types_other": [
+        "personal data of current and former employees; fields not itemised"
+      ],
+      "data_source": {
+        "label": "iTnews: DP World says hackers stole Australian ports employee data",
+        "url": "https://www.itnews.com.au/news/dp-world-says-hackers-stole-australian-ports-employee-data-602888"
+      },
+      "observed_scams": [
+        {
+          "what": "DP World told staff to be wary of calls from unknown numbers asking for personal information and to follow Scamwatch updates. No actual scam was reported.",
+          "channel": "call",
+          "evidence": "warned",
+          "pattern": "impersonation-call",
+          "source": {
+            "label": "DP World Australia: cybersecurity incident",
+            "url": "https://www.dpworld.com/australia/contact-us/cybersecurity-incident"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summary only; data_types is a guess from the 'employee data' wording."
+    },
+    {
+      "id": "hwl-ebsworth-2023",
+      "company": "HWL Ebsworth",
+      "sector": "legal",
+      "disclosed": "2023-04",
+      "data_types": [],
+      "data_types_other": [
+        "client and government agency data held by the law firm; fields vary by agency and are not itemised in what I read"
+      ],
+      "data_source": {
+        "label": "Fair Work Ombudsman: HWL Ebsworth cyber incident",
+        "url": "https://www.fairwork.gov.au/newsroom/news/hwl-ebsworth-cyber-incident"
+      },
+      "observed_scams": [
+        {
+          "what": "The Fair Work Ombudsman and NDIA told affected people to expect email, SMS and phone phishing that refers to the breach. No specific scam was reported.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "NDIA: HWL Ebsworth data breach update",
+            "url": "https://www.ndis.gov.au/news/10832-hwl-ebsworth-data-breach-july-2025-update"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summaries only; generic warning, data types not itemised."
+    },
+    {
+      "id": "vinomofo-2022",
+      "company": "Vinomofo",
+      "sector": "retail",
+      "disclosed": "2022-10",
+      "data_types": [
+        "names",
+        "genders",
+        "dates_of_birth",
+        "physical_addresses",
+        "email_addresses",
+        "phone_numbers"
+      ],
+      "data_types_other": [
+        "no financial data or passwords reportedly taken; about 928,760 people per the later OAIC finding"
+      ],
+      "data_source": {
+        "label": "Inside Retail: Vinomofo admits to a major data breach",
+        "url": "https://insideretail.com.au/digital/security/vinomofo-admits-to-a-major-data-breach-202210"
+      },
+      "observed_scams": [
+        {
+          "what": "Vinomofo told customers to stay alert to more scam activity, especially email, SMS or phone phishing. No specific scam was reported.",
+          "channel": "email",
+          "evidence": "warned",
+          "pattern": "company-phishing",
+          "source": {
+            "label": "iTWire: Vinomofo suffers security breach",
+            "url": "https://itwire.com/business-it-news/security/vinomofo-suffers-security-breach.html"
+          }
+        }
+      ],
+      "confidence": "low",
+      "confidence_note": "Search summaries only; generic warning."
+    }
+  ],
+  "dropped": [
+    {
+      "candidate": "Ticketmaster 2024",
+      "why": "ID Support NSW notice gives data (names, dates of birth, email addresses) and general advice, but I found no scam described for this breach and no Scamwatch or Home Affairs scam warning naming it."
+    },
+    {
+      "candidate": "Ticketek 2024",
+      "why": "Data types confirmed (names, dates of birth, email addresses) but the only scam angle was a minister urging vigilance; no described scam."
+    },
+    {
+      "candidate": "Canva 2019",
+      "why": "Only a vendor (KnowBe4) linked Canva-hosted phishing to the timing and called it suspicious; no authority or victim-targeting report."
+    },
+    {
+      "candidate": "MyDeal / Woolworths 2022",
+      "why": "Only commentators saying phishing was possible; no specific scam found."
+    },
+    {
+      "candidate": "Service NSW 2020",
+      "why": "No reports of scams sent to customers found; the entry point was a phishing attack on staff."
+    },
+    {
+      "candidate": "Australian National University 2018-19",
+      "why": "University said it found no evidence the data was misused."
+    },
+    {
+      "candidate": "Western Sydney University (earlier incidents)",
+      "why": "Merged into western-sydney-university-2025."
+    },
+    {
+      "candidate": "Tangerine 2024",
+      "why": "Only generic higher-risk-of-scams advice; no specific scam described."
+    },
+    {
+      "candidate": "Pareto Phone 2023",
+      "why": "Charities said scammers may sound more legitimate; generic, no specific scam found."
+    },
+    {
+      "candidate": "St Vincent's Health Australia 2023",
+      "why": "Data taken was not confirmed in what I read and no scams reported."
+    },
+    {
+      "candidate": "Coinbase 2025",
+      "why": "No Australian authority warning naming Coinbase. Scamwatch and the AFP describe a police-impersonation scam where the caller claims you were in a crypto data breach, but it is not tied to Coinbase."
+    },
+    {
+      "candidate": "Dan Murphy's / Guzman y Gomez credential stuffing 2024",
+      "why": "Only a vendor blog; folded into the-iconic-2024 note."
+    },
+    {
+      "candidate": "Eastern Health, 23andMe, Pareto-style small vendors, Bunnings/Officeworks via vendor, LastPass",
+      "why": "Not searched; no Australian scam evidence gathered."
+    },
+    {
+      "candidate": "Latitude 2023",
+      "why": "Kept as low-confidence warned-only; a helper who opened the ASIC and NSW pages found only a generic line. Consider excluding."
+    },
+    {
+      "candidate": "Dan Murphy's / Guzman y Gomez / Binge 2024",
+      "why": "Credential stuffing on 15,000+ accounts with fraudulent purchases (Cyber Daily), but no follow-on scam; same as The Iconic."
+    },
+    {
+      "candidate": "Tangerine 2024",
+      "why": "Helper opened the company statement: about 232,000 accounts, generic scam links only."
+    },
+    {
+      "candidate": "St Vincent's Health 2023-12",
+      "why": "Helper found data removed, scope unclear, no scams reported. Disclosed Dec 2023, not 2024-25."
+    }
+  ]
+}

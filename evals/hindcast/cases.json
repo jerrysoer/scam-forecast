@@ -1,0 +1,67 @@
+{
+ "collected": "2026-12-12",
+ "how": "Web research by Claude agents. 'opened' means the page was read; 'snippet' means only a search summary was seen. Scamwatch, ACCC, Medibank and Qantas pages refused automated reading, so several labels rest on reports that quote them. Check a case against its links before relying on it.",
+ "cases": [
+  { "id": "optus-2022", "company": "Optus", "sector": "telecommunications", "disclosed": "2022-09",
+    "data_types": ["names", "dates_of_birth", "phone_numbers", "email_addresses", "drivers_licences", "passport_numbers", "medicare_numbers"],
+    "data_source": { "label": "WA Consumer Protection announcement (opened)", "url": "https://consumerprotection.wa.gov.au/announcements/optus-customers-urged-protect-accounts-and-be-scam-alert" },
+    "confidence": "high for the reported scam, medium for the warnings",
+    "observed_scams": [
+      { "what": "A man texted 93 customers whose records had been published, demanding $2,000 or their details would be used for financial crime. He was arrested. Direct extortion has no scam type in the forecast.", "channel": "sms", "evidence": "reported", "pattern": "none", "source": { "label": "Australian Federal Police media release (opened)", "url": "https://afp.gov.au/news-centre/media-release/man-arrested-alleged-data-breach-sms-scam" } },
+      { "what": "Fake texts in the company's name about a new SIM or a problem with a bill, asking for financial details.", "channel": "sms", "evidence": "warned", "pattern": "company-phishing", "source": { "label": "Yahoo Finance report of a Scamwatch warning (opened)", "url": "https://au.finance.yahoo.com/news/four-optus-scams-to-watch-out-for-010303425.html" } },
+      { "what": "Fake offers of reimbursement for the breach.", "channel": "sms", "evidence": "warned", "pattern": "fake-compensation", "source": { "label": "Yahoo Finance report of a Scamwatch warning (opened)", "url": "https://au.finance.yahoo.com/news/four-optus-scams-to-watch-out-for-010303425.html" } },
+      { "what": "Calls from people posing as trusted organisations and using the stolen details.", "channel": "call", "evidence": "warned", "pattern": "impersonation-call", "source": { "label": "Australian Federal Police media release (opened)", "url": "https://www.afp.gov.au/news-centre/media-release/operation-guardian-expanded-protect-stolen-information-australians" } }
+    ] },
+  { "id": "medibank-2022", "company": "Medibank", "sector": "health", "disclosed": "2022-10",
+    "data_types": ["names", "dates_of_birth", "physical_addresses", "phone_numbers", "email_addresses", "health_information", "medicare_numbers"],
+    "data_source": { "label": "SBS News report (opened); Medicare numbers from a search summary only", "url": "https://www.sbs.com.au/news/article/elaines-data-was-stolen-in-the-medibank-hack-she-says-sorry-isnt-enough/4c7ktafnx" },
+    "confidence": "medium: the reported scam is one person's account",
+    "observed_scams": [
+      { "what": "A customer described receiving phishing emails that used her real name after the breach.", "channel": "email", "evidence": "reported", "pattern": "company-phishing", "source": { "label": "SBS News report (opened)", "url": "https://www.sbs.com.au/news/article/elaines-data-was-stolen-in-the-medibank-hack-she-says-sorry-isnt-enough/4c7ktafnx" } },
+      { "what": "Calls from people posing as trusted organisations and using the stolen details.", "channel": "call", "evidence": "warned", "pattern": "impersonation-call", "source": { "label": "Australian Federal Police media release (opened)", "url": "https://www.afp.gov.au/news-centre/media-release/operation-guardian-expanded-protect-stolen-information-australians" } }
+    ] },
+  { "id": "qantas-2025", "company": "Qantas", "sector": "travel", "disclosed": "2025-07",
+    "data_types": ["names", "email_addresses", "phone_numbers", "dates_of_birth", "loyalty_numbers"],
+    "data_source": { "label": "Qantas customer notice (search summary only; the page refused automated reading)", "url": "https://www.qantas.com/us/en/support/information-for-customers-on-cyber-incident.html" },
+    "confidence": "medium to low: the warning says breach victims may be at greater risk but does not tie each message to the breach",
+    "observed_scams": [
+      { "what": "A rise in emails and texts in the airline's name with a link to claim a refund or gift.", "channel": "email", "evidence": "reported", "pattern": "fake-compensation", "source": { "label": "Unity Bank report of a Scamwatch alert (opened)", "url": "https://www.unitybank.com.au/latest-news/articles/scam-alert-qantas-impersonation-scam/" } },
+      { "what": "Emails and texts in the airline's name saying frequent flyer points were about to expire, with a link to a fake site.", "channel": "sms", "evidence": "reported", "pattern": "points-expiring", "source": { "label": "Unity Bank report of a Scamwatch alert (opened)", "url": "https://www.unitybank.com.au/latest-news/articles/scam-alert-qantas-impersonation-scam/" } }
+    ] },
+  { "id": "rms-cloud", "company": "RMS Cloud (hotel booking software)", "sector": "travel", "disclosed": "2026",
+    "data_types": ["names", "email_addresses", "phone_numbers", "booking_details"],
+    "data_source": { "label": "The Nightly report (opened; the page shows no date)", "url": "https://thenightly.com.au/australia/australian-travellers-targeted-in-sophisticated-hotel-booking-scam-after-rms-cloud-cyberattack-c-23086663" },
+    "confidence": "medium: one news report; date not confirmed",
+    "observed_scams": [
+      { "what": "Guests got emails, texts and WhatsApp messages quoting their real hotel, dates and reservation number, saying the booking would be cancelled unless payment was confirmed again within a day.", "channel": "messaging_app", "evidence": "reported", "pattern": "booking-change", "source": { "label": "The Nightly report (opened)", "url": "https://thenightly.com.au/australia/australian-travellers-targeted-in-sophisticated-hotel-booking-scam-after-rms-cloud-cyberattack-c-23086663" } }
+    ] },
+  { "id": "booking-com-2023", "company": "Booking.com (hotel accounts taken over)", "sector": "travel", "disclosed": "2024-01",
+    "data_types": ["names", "booking_details"],
+    "data_source": { "label": "Investing.com copy of a news report on ACCC figures (opened)", "url": "https://au.investing.com/news/stock-market-news/criminals-infiltrate-travel-website-as-scams-surge-by-600-says-accc-3100916" },
+    "confidence": "high on what happened; this was hotels' accounts being taken over, not a breach of the booking site's own customer data",
+    "observed_scams": [
+      { "what": "Guests with real bookings got messages inside the booking service with a link asking for card details. Reports to Scamwatch rose from 53 in 2022 to 363 in 2023.", "channel": "messaging_app", "evidence": "reported", "pattern": "booking-change", "source": { "label": "Investing.com copy of a news report on ACCC figures (opened)", "url": "https://au.investing.com/news/stock-market-news/criminals-infiltrate-travel-website-as-scams-surge-by-600-says-accc-3100916" } }
+    ] },
+  { "id": "western-sydney-university-2025", "company": "Western Sydney University", "sector": "education", "disclosed": "2025-04",
+    "data_types": ["names", "email_addresses", "dates_of_birth", "tax_file_numbers", "passport_numbers", "drivers_licences", "bank_account_numbers", "health_information", "salary_details"],
+    "data_source": { "label": "University notice, 23 October 2025 (opened)", "url": "https://www.westernsydney.edu.au/news/cyber-details/october-23-2025" },
+    "confidence": "medium on the link to stolen data; this was intimidation, not a request for money",
+    "observed_scams": [
+      { "what": "Students and graduates got official-looking emails, some with their real student number, saying they were permanently excluded and their awards revoked. Nothing was asked of them. Harassment of this kind has no scam type in the forecast.", "channel": "email", "evidence": "reported", "pattern": "none", "source": { "label": "Information Age report (opened)", "url": "https://ia.acs.org.au/article/2025/fake-emails-spark-cybersecurity-fears-at-western-sydney-uni.html" } }
+    ] },
+  { "id": "medisecure-2024", "company": "MediSecure", "sector": "health", "disclosed": "2024-05",
+    "data_types": ["names", "dates_of_birth", "phone_numbers", "physical_addresses", "email_addresses", "health_information", "medicare_numbers"],
+    "data_source": { "label": "ID Support NSW announcement (opened)", "url": "https://www.nsw.gov.au/departments-and-agencies/id-support-nsw/learn/data-breaches/data-breach-announcements/medisecure-data-breach" },
+    "confidence": "medium on the data; warnings only, no scam reported as seen",
+    "observed_scams": [
+      { "what": "Calls or messages from someone posing as a medical or financial provider and asking for payment or bank details.", "channel": "call", "evidence": "warned", "pattern": "health-impersonation", "source": { "label": "ID Support NSW announcement (opened)", "url": "https://www.nsw.gov.au/departments-and-agencies/id-support-nsw/learn/data-breaches/data-breach-announcements/medisecure-data-breach" } },
+      { "what": "Messages saying you were caught up in the breach, with a link to check.", "channel": "email", "evidence": "warned", "pattern": "company-phishing", "source": { "label": "The Conversation (opened)", "url": "https://theconversation.com/we-still-dont-know-the-extent-of-the-medisecure-breach-but-watch-out-for-these-potential-scams-230402" } }
+    ] }
+ ],
+ "dropped": [
+  { "candidate": "Latitude Financial 2023, Ticketek 2024, Tangerine 2024, Vinomofo 2022, MyDeal 2022, Dymocks 2023, HWL Ebsworth 2023, Nissan 2024, Football Australia 2024", "why": "Only a general 'watch for scams' line was found; no source describes a scam that was actually seen." },
+  { "candidate": "Genea 2025, Service NSW 2020, ANU 2019, Canva 2019, Pareto Phone 2023, DP World 2023, St Vincent's 2023", "why": "No report of scams against the people affected was found." },
+  { "candidate": "Super funds April 2025, The Iconic 2024, Dan Murphy's and Guzman y Gomez 2024", "why": "These were logins reused from other breaches leading to fraud on the account, not a breach followed by scams." },
+  { "candidate": "Ticketmaster 2024, Coinbase 2025, 23andMe", "why": "No Australian authority warning about follow-on scams was found." }
+ ]
+}

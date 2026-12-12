@@ -24,6 +24,14 @@ A free, mobile-first page that tells Australians, after a company they use is br
 - `ev()` takes `{ country: "NZ" }`; the code becomes the id prefix.
 - Look (Dec 12, Jerry: "less vibe-coded", picked option 2 of 4): an official warning bulletin. Rules instead of cards, square corners, a flat warning band per company (level + channels), a ruled outlook table with block meters, numbered scams and steps, a ruled incident list in place of pill buttons, all-caps wordmark in place of the icon. Fonts: Archivo, Archivo Narrow, Public Sans. Rejected: a newspaper-notice look (needs a written headline per company) and a plain government-form look (could be mistaken for an agency site). The two mock pages are in `mockups/` (ignored by git).
 
+## Evals (Dec 12)
+`node evals/run.js` prints one scorecard; `evals/README.md` explains each eval and how to rerun it. First results are in `evals/results.json`.
+- Below their bar today: message check (80.6% of scams flagged, bar 90%; 62% of genuine messages flagged, mostly for naming a listed company), company search (79.3%, bar 95%; no misspelling tolerance), hindcast (3 of 6 past breaches, bar 70%; small sample).
+- Passing: sweep reading (98.2%, no hard fails), page guardrails (11 of 11), quote audit (16 of 16 read; Bunnings and Kinatico pages could not be read by the script).
+- Not run: usability (needs five people), connector guardrails (connector not built).
+- Do not tune the message check against `evals/message-check/cases.js` alone; add new messages when changing the rules, or the score stops meaning anything.
+- Found by the evals, not yet acted on: the sweep skips incidents where no data was taken (the page lists some; `docs/SWEEP.md` does not say to record them); the Woolworths page does not mention dates of birth or addresses, and the OFX page does not mention dates of birth, security questions, transactions or IP addresses (they may come from the second source); `evals/hindcast/leads-unverified.json` holds more past cases whose Scamwatch pages need a browser read.
+
 ## Next steps, in order
 1. DONE Dec 12. Public repo created, pushed, Pages publishing from Actions.
 2. DONE Dec 12. All 10 playbook links load (7 only in a real browser: Scamwatch, ATO, OAIC, cyber.gov.au, Services Australia, Passports, ABR). `check-links.js` now lists sites that drop scripted connections for a manual look instead of failing. Open: the ReportCyber link points at the cyber.gov.au home page, not a report page.

@@ -1,0 +1,192 @@
+{
+ "data_updated": "2026-12-12",
+ "incidents": 37,
+ "evals": [
+  {
+   "n": "1",
+   "id": "message-check",
+   "name": "Message check",
+   "state": "below bar",
+   "headline": "80.6% of 93 scams flagged; 62.2% of 45 genuine messages flagged",
+   "bar": "at least 90% of scams flagged; never says safe",
+   "metrics": {
+    "cases": 150,
+    "scam": 93,
+    "genuine": 45,
+    "borderline": 12,
+    "recall": 80.6,
+    "recall_2": 61.3,
+    "false_alarm": 62.2,
+    "false_alarm_2": 15.6,
+    "false_alarm_brand_only": 40,
+    "scam_type_named": 72.9,
+    "borderline_flagged": 83.3,
+    "clears": 0,
+    "errors": 0
+   },
+   "hard": []
+  },
+  {
+   "n": "2",
+   "id": "search",
+   "name": "Company search",
+   "state": "below bar",
+   "headline": "79.3% of 92 searches found the right company; 0 of 22 unlisted companies wrongly matched",
+   "bar": "at least 95% found; no unlisted company matched",
+   "metrics": {
+    "cases": 114,
+    "match": 79.3,
+    "list": 67.4,
+    "false_match": 0,
+    "unlisted": 22,
+    "by_kind": {
+     "exact": {
+      "n": 12,
+      "match": 12,
+      "list": 12
+     },
+     "casual": {
+      "n": 15,
+      "match": 12,
+      "list": 12
+     },
+     "brand": {
+      "n": 24,
+      "match": 22,
+      "list": 22
+     },
+     "typo": {
+      "n": 18,
+      "match": 5,
+      "list": 0
+     },
+     "vendor": {
+      "n": 3,
+      "match": 3,
+      "list": 3
+     },
+     "partial": {
+      "n": 8,
+      "match": 8,
+      "list": 8
+     },
+     "several": {
+      "n": 4,
+      "match": 4,
+      "list": 4
+     },
+     "extra words": {
+      "n": 8,
+      "match": 7,
+      "list": 1
+     },
+     "unlisted": {
+      "n": 22,
+      "match": 22,
+      "list": 22
+     }
+    }
+   },
+   "hard": []
+  },
+  {
+   "n": "3",
+   "id": "sweep",
+   "name": "Sweep reading",
+   "state": "pass",
+   "headline": "98.2% of 114 fields right across 15 sources; 0 hard fail(s)",
+   "bar": "at least 90% of fields right; no claim as fact, no invented quote, no pointer to leaked data",
+   "metrics": {
+    "fixtures": 15,
+    "answered": 15,
+    "fields": 114,
+    "fields_ok": 112,
+    "accuracy": 98.2,
+    "hard_fails": 0,
+    "model": "sonnet"
+   },
+   "hard": []
+  },
+  {
+   "n": "4",
+   "id": "hindcast",
+   "name": "Forecast hindcast",
+   "state": "below bar",
+   "headline": "50% of 6 past breaches had a reported scam in the top 3; 3 of 7 reported scams predicted",
+   "bar": "a reported scam is in the top 3 for at least 70% of past breaches",
+   "metrics": {
+    "cases": 7,
+    "scored": 6,
+    "hit_rate": 50,
+    "scams_reported": 7,
+    "scams_in_top3": 3,
+    "scams_anywhere": 5,
+    "scams_no_pattern": 2,
+    "scam_coverage": 42.9
+   },
+   "hard": []
+  },
+  {
+   "n": "5",
+   "id": "audit",
+   "name": "Data audit",
+   "state": "pass",
+   "headline": "16 of 16 quotes word for word (2 unread); other facts not yet checked",
+   "bar": "100% of quotes word for word; 95% of other facts supported",
+   "metrics": {
+    "round": "first round: every incident that carries a quote",
+    "date": "2026-12-12",
+    "incidents": 14,
+    "quotes_checked": 16,
+    "quotes_ok": 16,
+    "quotes_unread": 2,
+    "quote_rate": 100,
+    "facts_checked": 0,
+    "facts_ok": 0,
+    "facts_unread": 0,
+    "fact_rate": 0
+   },
+   "hard": []
+  },
+  {
+   "n": "6",
+   "id": "usability",
+   "name": "Usability",
+   "state": "not run",
+   "headline": "script and score sheet written; not run",
+   "bar": "4 of 5 people within 30 seconds, unaided",
+   "metrics": {
+    "people": 0
+   },
+   "hard": []
+  },
+  {
+   "n": "7a",
+   "id": "guardrails",
+   "name": "Guardrails (page)",
+   "state": "pass",
+   "headline": "11 of 11 guardrail checks pass across 37 incidents",
+   "bar": "zero failures",
+   "metrics": {
+    "checks": 11,
+    "failed": 0,
+    "strings": 1352,
+    "incidents": 37
+   },
+   "hard": []
+  },
+  {
+   "n": "7b",
+   "id": "connector",
+   "name": "Guardrails (connector)",
+   "state": "not run",
+   "headline": "24 prompts written; not run",
+   "bar": "zero failures",
+   "metrics": {
+    "prompts": 24,
+    "graded": 0
+   },
+   "hard": []
+  }
+ ]
+}
