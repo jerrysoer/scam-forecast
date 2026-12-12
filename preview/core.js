@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-12";
+const UPDATED = "2026-12-13";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -295,11 +295,11 @@ Object.assign(NOTICE, {
     notification: "Cyber Daily reports that affected customers have been notified."
   },
   "monash-ivf": {
-    notice_link: Object.assign(NL("Monash IVF statement", "https://monashivf.com/statement-from-monash-ivf/"), { verified_at: "2026-12-12" }),
+    notice_link: Object.assign(NL("Monash IVF statement", "https://monashivf.com/statement-from-monash-ivf/"), { verified_at: "2026-12-13" }),
     data_types: ["names", "email_addresses", "phone_numbers", "dates_of_birth", "health_information", "bank_account_numbers", "government_ids", "medicare_numbers"],
     quotes: ["Our investigations indicate that some individuals' personal and sensitive information, including health and treatment information, was accessed and copied without authorisation."],
     contact_rule: { text: "Monash IVF says to stay alert to unexpected emails, calls or messages claiming to be from it.", quote: "Monash IVF will not ask for your password or payment details when contacting you about this incident." },
-    notification: "Monash IVF began contacting patients on 5 December 2026. It is contacting a first group of 53 people whose financial information was affected, and says others will be contacted directly as details are confirmed.",
+    notification: "Monash IVF began contacting patients on 5 December 2026. It is contacting a first group of 53 people whose financial information was affected, and says others will be contacted directly as details are confirmed. On 11 December it said it had obtained an interim injunction from the NSW Supreme Court aimed at the threat actor and anyone who publishes or passes on the data, and that its investigation into other affected people is continuing.",
     data_notes: "As at 8 December, Monash IVF had confirmed health and treatment information and, for a first group of 53 people, bank account details and a small number of credit card details. It is still investigating identity information, so the ID and Medicare items here are as first reported, not yet confirmed by the company.",
     who_affected: "Patients, and people who sent enquiries through its website. The company says what was taken varies from person to person."
   },
