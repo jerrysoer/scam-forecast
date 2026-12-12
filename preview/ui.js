@@ -303,5 +303,13 @@
   $("check-form").addEventListener("submit", ev => { ev.preventDefault(); renderCheck(CORE.checkMessage($("msg-text").value, $("msg-sender").value)); });
   $("msg-text").addEventListener("input", setCount);
 
+  // Theme: follows the device until the button is used; kept for this visit only (nothing is stored).
+  const themeBtn = $("theme-toggle"), sysDark = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : sysDark.matches; };
+  const paintTheme = () => { const to = isDark() ? "Light" : "Dark"; themeBtn.textContent = to; themeBtn.setAttribute("aria-label", "Switch to " + to.toLowerCase() + " mode"); };
+  themeBtn.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; paintTheme(); });
+  sysDark.addEventListener("change", paintTheme);
+  paintTheme();
+
   renderHeader(); renderChips(); renderResults(); renderCustom();
 })();

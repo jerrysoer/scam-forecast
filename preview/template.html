@@ -48,6 +48,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .mast { padding: 22px 0 10px; border-bottom: 4px solid var(--ink); }
 h1 { font: 900 34px/0.95 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+.mast-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+/* Switches for this visit only: the page stores nothing, so a reload follows the device setting again. */
+.theme { flex: none; min-height: 40px; min-width: 52px; padding: 0 10px; border: 1.5px solid var(--ink); font: 600 14px/1 var(--label); white-space: nowrap; transition: background-color 160ms ease-out, color 160ms ease-out; }
+@media (hover: hover) { .theme:hover { background: var(--ink); color: var(--paper); } }
 .tagline { font: 600 17px/1.2 var(--label); margin-top: 6px; }
 #meta-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--ink); font: 500 14px/1.3 var(--label); font-variant-numeric: tabular-nums; }
 
@@ -200,7 +204,7 @@ footer strong { color: var(--ink); }
 <body>
 <div class="mast-wrap">
 <header class="mast">
-  <h1>Scam Forecast</h1>
+  <div class="mast-row"><h1>Scam Forecast</h1><button type="button" class="theme" id="theme-toggle" aria-label="Switch to dark mode">Dark</button></div>
   <p class="tagline"><span id="country-name">Australia</span> · after a data breach, the scams to expect</p>
 </header>
 <p id="meta-line"></p>
