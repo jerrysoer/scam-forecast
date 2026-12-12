@@ -9,7 +9,8 @@ A free, mobile-first page that tells Australians, after a company they use is br
 - `preview/` is the working product: 37 incidents, 17 scam patterns, tests pass (`node preview/test.js`).
 - Build: `python3 preview/build.py` writes `preview/index.html` (single file).
 - Private preview: https://claude.ai/artifact/EqDiVvUMhBwNwxAiRZher4
-- 7 incidents checked against the company's own notice, 9 against a news report quoting the company. The rest come from one news list (The Nightly) and are unverified.
+- Live: https://jerrysoer.github.io/scam-forecast/ (repo `jerrysoer/scam-forecast`, public, Pages source set to GitHub Actions).
+- 10 incidents checked against the company's own notice, 9 against a news report quoting the company. The rest come from one news list (The Nightly) and are unverified.
 
 ## Decisions made
 - Hosting: GitHub Pages for the page, built and published by GitHub Actions (`.github/workflows/deploy.yml`). Repo must be public.
@@ -18,9 +19,9 @@ A free, mobile-first page that tells Australians, after a company they use is br
 - Positioning: "Trackers tell you what happened. Scam Forecast tells you what happens next."
 
 ## Next steps, in order
-1. Create public repo `jerrysoer/scam-forecast`, push this folder, set Settings → Pages → Source → GitHub Actions.
-2. Verify every playbook link in `LINKS` (`preview/core.js`); they point to agency home pages and are marked unverified. Run `node preview/check-links.js`.
-3. Read the three notices that block automated access: Bunnings, Queensland Parks, NAB.
+1. DONE Dec 12. Public repo created, pushed, Pages publishing from Actions.
+2. DONE Dec 12. All 10 playbook links load (7 only in a real browser: Scamwatch, ATO, OAIC, cyber.gov.au, Services Australia, Passports, ABR). `check-links.js` now lists sites that drop scripted connections for a manual look instead of failing. Open: the ReportCyber link points at the cyber.gov.au home page, not a report page.
+3. DONE Dec 12, NOT YET PUSHED: read in a browser and added to `preview/core.js` (the `READ` block above the NOTICE merge loop). Jerry reviews the diff before it goes live. Queensland Parks first told customers on 11 Nov; our entry is dated 12 Nov (the date is part of the incident id, so it was left alone).
 4. Add `privacy.html`, `og.png`, Umami browser script (website ID needed from Jerry).
 5. Point the nightly sweep at the repo so it opens pull requests.
 6. After launch: connector (5 read-only tools), convert to TypeScript + esbuild so page and connector share code.

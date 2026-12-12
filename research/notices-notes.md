@@ -61,3 +61,8 @@ New incidents not on our list: 4Cyte Pathology (2027 Dataleaks; 8 AU healthcare 
 ABC daily briefing (abc.net.au/news, "What you need to know today about the hacks"), Cyber Daily (first reporter most often), iTnews, Information Age (ia.acs.org.au), SmartCompany running list, The Nightly list, ASX price-sensitive announcements containing "cyber", HIBP latest breach, cybersecurityhunter.com/breach-tracker (quality unknown).
 
 ## Tally of 34: OFFICIAL 11 (Woolworths, TFE, Regis, OFX, QLD Parks, Kinatico, Megaport, Peninsula, Coles, Bell, NAB) · PRESS-quoting-company 17 · NONE 6 (Boost, Bunnings, McPherson's, Cabrini, Crown, Cabcharge)
+
+## Read in a browser, 12 Dec 2026 (sites refuse scripts)
+- Bunnings: bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach (10 Dec). Names, emails, phones in some cases; about 70,000 customer and supplier records, AU and NZ; no passwords, dates of birth, cards or transactions; found 9 Dec.
+- NAB: nab.com.au/news/nab-updates/service-disruption-update (9 Dec). DDoS from about 4.45pm AEDT; no evidence accounts or data compromised. The old news.nab.com.au address is a 404.
+- QLD Parks: parks.qld.gov.au/contactus/important-security-update (notice dated 26 Nov; customers emailed 11 Nov). Access between 28 Oct and 1 Nov; contact and booking details, possibly home addresses; no ID documents; no card access identified; fake invoices and WhatsApp messages reported.

@@ -325,6 +325,33 @@ Object.assign(NOTICE["australia-post"], {
   notification: "Australia Post says it has started advising impacted customers and current and former team members.",
   affected_count_text: "About 5 million customers and 335,000 current and former team members"
 });
+// Read in a browser on 12 Dec 2026: these three sites refuse scripted access.
+const READ = (label, url) => Object.assign(NL(label, url), { verified_at: "2026-12-12" });
+NOTICE["bunnings"] = Object.assign(NOTICE["bunnings"] || {}, {
+  notice_link: READ("Bunnings notice", "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach"), quote_source: null,
+  not_exposed: ["passwords", "dates_of_birth", "credit_cards", "financial_transactions"],
+  quotes: ["The information accessed was limited to names, email addresses and telephone numbers. Importantly, no passwords, dates of birth, credit card details or transaction information were accessed."],
+  affected_count_text: "About 70,000 customer and supplier records in Australia and New Zealand",
+  summary: "Names, email addresses and some phone numbers in about 70,000 customer and supplier records were accessed.",
+  who_affected: "Customers and suppliers in Australia and New Zealand with accounts on Bunnings websites, the Retail and PowerPass app or some supplier systems.",
+  notification: "Bunnings says it is contacting affected customers and suppliers directly, and is also contacting people who were not affected.",
+  data_notes: "Phone numbers were included in some cases only. Bunnings says it has no evidence the information has been misused."
+});
+NOTICE["nab"] = Object.assign(NOTICE["nab"] || {}, {
+  notice_link: READ("NAB statement", "https://www.nab.com.au/news/nab-updates/service-disruption-update"),
+  quotes: ["This is not a cyber hack to steal data or information, and there is no evidence that customer accounts or data were compromised as a result of this incident."],
+  summary: "NAB says an attack that flooded its online services with traffic disrupted internet and app banking from about 4.45pm AEDT on 9 December. It says no customer accounts or data were compromised."
+});
+NOTICE["qld-national-parks"] = Object.assign(NOTICE["qld-national-parks"] || {}, {
+  notice_link: READ("Queensland Parks notice", "https://parks.qld.gov.au/contactus/important-security-update"),
+  not_exposed: ["credit_cards", "government_ids", "passport_numbers", "drivers_licences"], incident_start: "2026-10-28",
+  quotes: ["Bookeasy has advised that they have not identified any access to credit card or other payment card details."],
+  contact_rule: { text: "The department says it never asks for payment or bank details by email or text message.", quote: "We never contact customers through WhatsApp, and our emails always come from a @detsi.qld.gov.au address." },
+  observed_scams: "The department says some customers have received fake invoices and scam emails, text messages and WhatsApp messages that refer to their real bookings and ask for payment.",
+  who_affected: "People who made a booking in the 12 months before 11 November 2026, or who hold a booking in the 12 months after it.",
+  notification: "The department emailed some customers on 11 November 2026 and published a formal notice on 26 November.",
+  data_notes: "Home addresses were possibly included. Booking details cover the reference, park, travel dates, party size, cost and payment status."
+});
 for (const e of EVENTS) { const k = e.id.replace(/^au-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
@@ -417,7 +444,7 @@ const PATTERNS = [
 ];
 const CHANNEL_LABELS = { sms: "Text message", email: "Email", call: "Phone call", social: "Social media", mail: "Letters and accounts", messaging_app: "WhatsApp or SMS" };
 
-const L = (label, url) => ({ label, url, official: true, verify_status: "unverified" });
+const L = (label, url) => ({ label, url, official: true, verify_status: "verified", verified_at: "2026-12-12" });
 const LINKS = {
   scamwatch: L("Scamwatch", "https://www.scamwatch.gov.au/"),
   cyber: L("cyber.gov.au", "https://www.cyber.gov.au/"),
