@@ -5,54 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy: Scam Forecast</title>
 <meta name="description" content="What Scam Forecast collects about you: nothing. What your browser still shares with the hosts of this page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2124'/%3E%3Crect x='6' y='18' width='5' height='8' fill='%23f4f1e8'/%3E%3Crect x='13.5' y='12' width='5' height='14' fill='%23d99a00'/%3E%3Crect x='21' y='6' width='5' height='20' fill='%23e0392c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #f2f4f7; --surface: #ffffff; --ink: #15212d; --muted: #55616e; --line: #d3d9e0;
-  --accent: #2a3fc4; --accent-soft: #e6e9fb; --on-accent: #ffffff;
-  --crit: #b3261e; --crit-soft: #fbe9e7; --warn: #8a5200; --warn-soft: #fbefd6; --ok: #1d6b45; --ok-soft: #e1f2e8; --neutral-soft: #e8ecf0; --health: #6a3fb5; --health-soft: #efe8fa;
-  --display: "Archivo", "Arial Narrow", Arial, sans-serif; --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r: 10px;
+  --paper: #f4f1e8; --surface: #fdfbf5; --ink: #1b2124; --mid: #5a6165; --hair: #c9c4b6;
+  --high: #c2261a; --med: #d99a00; --med-ink: #7a5600; --low: #8a9094; --ok: #2d6a4a;
+  --band-ink: #fdfbf5; --med-band-ink: #1b2124;
+  --display: "Archivo", "Arial Black", sans-serif; --label: "Archivo Narrow", "Arial Narrow", sans-serif; --body: "Public Sans", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #0e141a; --surface: #172029; --ink: #e7ecf1; --muted: #9ba8b5; --line: #2a3641;
-    --accent: #9aa9ff; --accent-soft: #1f2750; --on-accent: #0e141a;
-    --crit: #ff8f85; --crit-soft: #3a1b19; --warn: #f0b955; --warn-soft: #382a10; --ok: #74d3a0; --ok-soft: #14301f; --neutral-soft: #222d37; --health: #c3a6ff; --health-soft: #2b2145;
-  }
+  :root:not([data-theme="light"]) { color-scheme: dark;
+    --paper: #14181a; --surface: #1d2326; --ink: #ece8dc; --mid: #a3a89f; --hair: #3b4347;
+    --high: #ff7a6e; --med: #e6b233; --med-ink: #e6b233; --low: #7d8488; --ok: #7fcfa3; --band-ink: #14181a; --med-band-ink: #14181a; }
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #0e141a; --surface: #172029; --ink: #e7ecf1; --muted: #9ba8b5; --line: #2a3641;
-  --accent: #9aa9ff; --accent-soft: #1f2750; --on-accent: #0e141a;
-  --crit: #ff8f85; --crit-soft: #3a1b19; --warn: #f0b955; --warn-soft: #382a10; --ok: #74d3a0; --ok-soft: #14301f; --neutral-soft: #222d37; --health: #c3a6ff; --health-soft: #2b2145;
-}
+:root[data-theme="dark"] { color-scheme: dark;
+  --paper: #14181a; --surface: #1d2326; --ink: #ece8dc; --mid: #a3a89f; --hair: #3b4347;
+  --high: #ff7a6e; --med: #e6b233; --med-ink: #e6b233; --low: #7d8488; --ok: #7fcfa3; --band-ink: #14181a; --med-band-ink: #14181a; }
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 var(--body); }
-main { max-width: 620px; margin: 0 auto; padding: 28px 16px 64px; }
+main { max-width: 640px; margin: 0 auto; padding: 0 16px 64px; }
 h1, h2, p, ul { margin: 0; }
-h1, h2 { font-family: var(--display); letter-spacing: -0.01em; text-wrap: balance; }
-a { color: var(--accent); text-underline-offset: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 19px/1.1 var(--display); min-height: 44px; }
-h1 { font-size: 30px; font-weight: 800; line-height: 1.1; margin: 28px 0 10px; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.brand { display: block; padding: 22px 0 10px; border-bottom: 4px solid var(--ink); color: var(--ink); text-decoration: none; font: 900 22px/1 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+h1 { font: 900 34px/1 var(--display); letter-spacing: -0.02em; margin: 26px 0 10px; }
 .lede { font-size: 18px; max-width: 30em; }
-.none { margin: 24px 0 8px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 8px; }
-.none li { background: var(--ok-soft); color: var(--ok); border-radius: 8px; padding: 12px 14px; font-weight: 700; font-size: 15px; }
-h2 { font-size: 20px; font-weight: 700; margin: 32px 0 8px; }
+.none { margin: 22px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--hair); }
+.none li { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 12px; font: 700 15px/1.2 var(--label); }
+h2 { font: 700 21px/1.15 var(--label); margin: 32px 0 8px; padding-top: 12px; border-top: 1px solid var(--ink); }
 section p + p { margin-top: 10px; }
-.who { padding: 0; margin: 12px 0; list-style: none; border-top: 1px solid var(--line); }
-.who li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.who strong { font-size: 15px; }
-.meta { color: var(--muted); font-size: 14px; margin-top: 40px; }
-@media (max-width: 420px) { h1 { font-size: 26px; } .who li { grid-template-columns: 1fr; gap: 2px; } }
+.who { padding: 0; margin: 12px 0; list-style: none; border-top: 1px solid var(--hair); }
+.who li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.who strong { font: 700 15px/1.5 var(--label); }
+.meta { color: var(--mid); font: 500 14px/1.4 var(--label); margin-top: 40px; }
+@media (max-width: 420px) { h1 { font-size: 30px; } .who li { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 </head>
 <body>
 <main>
-  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="var(--accent)"/><path d="M9 21a5 5 0 0 1 1.2-9.9A6.5 6.5 0 0 1 22.8 12 4.6 4.6 0 0 1 24 21z" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 17l-2.5 4h3.5l-2 4" fill="none" stroke="var(--on-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scam Forecast</a>
+  <a class="brand" href="./">Scam Forecast</a>
   <h1>Privacy</h1>
   <p class="lede">Scam Forecast collects nothing about you. Everything runs in your browser.</p>
 
@@ -71,7 +65,7 @@ section p + p { margin-top: 10px; }
     <p>Loading any web page tells its hosts your IP address and browser type. For this page that means two companies:</p>
     <ul class="who">
       <li><strong>GitHub</strong><span>Hosts the page. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</span></li>
-      <li><strong>Google Fonts</strong><span>Serves the two typefaces. See the <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts privacy notes</a>.</span></li>
+      <li><strong>Google Fonts</strong><span>Serves the typefaces. See the <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts privacy notes</a>.</span></li>
     </ul>
     <p>We do not receive that information from either of them.</p>
   </section>

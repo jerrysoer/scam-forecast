@@ -22,6 +22,7 @@ A free, mobile-first page that tells Australians, after a company they use is br
 
 - Page layout (Dec 12, Jerry: too wordy): three tabs (Company, Message, Not listed) instead of five stacked sections. Each company card leads with a risk strip (worst expected risk per channel), what was taken and the scams, all collapsed; "Am I affected?", the company's words, service status and sources open on tap. Steps are a tick list: "Do first" shown, the rest folded. The "Latest incidents" list from PRD section 11 was dropped because the company chips are already newest first. One company picked went from about 1,040 words and 7,300 px to about 260 words and 2,750 px at phone width.
 - `ev()` takes `{ country: "NZ" }`; the code becomes the id prefix.
+- Look (Dec 12, Jerry: "less vibe-coded", picked option 2 of 4): an official warning bulletin. Rules instead of cards, square corners, a flat warning band per company (level + channels), a ruled outlook table with block meters, numbered scams and steps, a ruled incident list in place of pill buttons, all-caps wordmark in place of the icon. Fonts: Archivo, Archivo Narrow, Public Sans. Rejected: a newspaper-notice look (needs a written headline per company) and a plain government-form look (could be mistaken for an agency site). The two mock pages are in `mockups/` (ignored by git).
 
 ## Next steps, in order
 1. DONE Dec 12. Public repo created, pushed, Pages publishing from Actions.

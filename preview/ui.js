@@ -17,7 +17,11 @@
 
   let selected = CORE.country().default_selected.slice();
   let showAllChips = false, query = "";
-  const CHIP_LIMIT = 8;
+  const CHIP_LIMIT = 6;
+  const TIER_SHORT = { fin: "IDs, cards, bank", health: "Health", personal: "Personal", limited: "Not specified", none: "None reported" };
+  const NOUN = { sms: "texts", call: "calls", email: "emails", mail: "letters", social: "social media messages", messaging_app: "WhatsApp messages" };
+  const shortDate = e => (e.date_precision === "month" ? e.date_label : fmtDate(e.date)).replace(/ \d{4}$/, "");
+  const joinList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
   const done = new Set();      // ticked steps, kept in memory only
   const customSel = new Set();
 
@@ -28,7 +32,7 @@
     $("pick-scope").textContent = "Recent breaches in " + c.name + ". Pick any.";
     $("brand-search").placeholder = c.search_placeholder;
     $("msg-sender").placeholder = c.sender_placeholder;
-    $("meta-line").textContent = "Updated " + fmtDate(CORE.UPDATED) + " · " + CORE.published().length + " incidents";
+    $("meta-line").innerHTML = "<span>Issued " + fmtDate(CORE.UPDATED) + "</span><span>" + CORE.published().length + " incidents on record</span>";
     $("report-links").innerHTML = c.playbook.report_channels.map(link).join("");
   }
 
@@ -53,43 +57,52 @@
     // keep selected chips visible even when collapsed
     const extra = (query || showAllChips) ? [] : selected.map(byId).filter(e => e && !shown.includes(e));
     $("chips").innerHTML = shown.concat(extra).map(e => {
-      const on = selected.includes(e.id);
-      return '<button type="button" class="chip" aria-pressed="' + on + '" data-id="' + esc(e.id) + '">' +
-        '<span class="chip-dot t-' + CORE.tierOf(e) + '" aria-hidden="true"></span>' + esc(e.company) + "</button>";
+      const on = selected.includes(e.id), tier = CORE.tierOf(e);
+      return '<li><button type="button" class="pick" aria-pressed="' + on + '" data-id="' + esc(e.id) + '"><span class="box" aria-hidden="true">' + (on ? "\u2713" : "") +
+        '</span><span class="dt">' + esc(shortDate(e)) + '</span><span class="nm">' + esc(e.company) + '</span><span class="lv t-' + tier + '">' + TIER_SHORT[tier] + "</span></button></li>";
     }).join("");
     const more = $("chips-more");
     if (query || list.length <= CHIP_LIMIT) more.hidden = true;
-    else { more.hidden = false; more.textContent = showAllChips ? "Show fewer" : "Show all " + list.length; }
+    else { more.hidden = false; more.textContent = showAllChips ? "Show fewer" : "All " + list.length + " incidents"; }
   }
 
   const typeTags = (types, cls) => '<ul class="tags">' + types.map(t => '<li class="tag ' + (cls || "") + '">' + esc(CORE.TYPE_LABELS[t]) + "</li>").join("") + "</ul>";
   const row = (label, body) => '<div class="row"><p class="row-label">' + label + "</p><div>" + body + "</div></div>";
   const more = (title, body, cls) => body ? '<details class="more ' + (cls || "") + '"><summary>' + title + '</summary><div class="more-body">' + body + "</div></details>" : "";
 
+  const typeText = types => esc(types.map(t => CORE.TYPE_LABELS[t]).join(" \u00b7 "));
+  const tr = (label, body) => '<tr><th scope="row">' + label + "</th><td>" + body + "</td></tr>";
+
   // Worst expected risk per channel, across the scams shown.
-  function outlook(items) {
+  function channelLevels(items) {
     const by = {};
     for (const i of items) by[i.pattern.channel] = Math.max(by[i.pattern.channel] || 0, i.pattern.severity);
-    const chans = Object.keys(by).sort((a, b) => by[b] - by[a]);
-    if (!chans.length) return "";
-    return '<ul class="outlook" aria-label="Scam risk by channel">' + chans.map(c =>
-      '<li class="ol sev-' + by[c] + '"><span class="ol-ch">' + esc(CORE.CHANNEL_LABELS[c]) + '</span><span class="ol-lv">' + SEV[by[c]][0] +
-      '</span><span class="ol-bar" aria-hidden="true"><i></i><i></i><i></i></span></li>').join("") + "</ul>";
+    return Object.keys(by).sort((a, b) => by[b] - by[a]).map(c => [c, by[c]]);
+  }
+  const outlookRows = items => channelLevels(items).map(c => tr(esc(CORE.CHANNEL_LABELS[c[0]]),
+    '<span class="scale s' + c[1] + '" aria-hidden="true"><i></i><i></i><i></i></span><span class="word">' + SEV[c[1]][0] + "</span>")).join("");
+
+  // The warning band: the highest level, and the channels it comes through.
+  function band(items) {
+    const lv = channelLevels(items);
+    if (!lv.length) return '<div class="band b0"><strong>No forecast</strong><span>Nothing to base one on yet</span></div>';
+    const top = lv[0][1], chans = lv.filter(c => c[1] === top).map(c => NOUN[c[0]]);
+    const claimed = items.filter(i => i.pattern.severity === top).every(i => i.basis === "claimed");
+    return '<div class="band b' + top + '"><strong>' + SEV[top][0] + " risk</strong><span>Scam " + esc(joinList(chans)) + (claimed ? " possible" : " likely") + "</span></div>";
   }
 
-  function scamItem(i) {
+  function scamItem(i, n) {
     const p = i.pattern, s = SEV[p.severity];
-    const basis = i.basis === "claimed" ? '<span class="basis">Based on unconfirmed claims</span>' : "";
-    const fresh = i.isNew ? '<span class="fresh">Only from the combination</span>' : "";
-    return '<details class="scam ' + s[1] + '"><summary>' +
-      '<span class="scam-name">' + esc(p.name) + "</span>" +
-      '<span class="scam-meta"><span class="sev ' + s[1] + '" title="' + esc(s[2]) + '">' + s[0] + " risk</span>" +
-      '<span class="chan">' + esc(CORE.CHANNEL_LABELS[p.channel]) + "</span>" + basis + fresh + "</span></summary>" +
-      '<div class="scam-body"><p>' + esc(p.description) + "</p>" +
+    const basis = i.basis === "claimed" ? " \u00b7 based on unconfirmed claims" : "";
+    const fresh = i.isNew ? " \u00b7 only from the combination" : "";
+    return '<details class="scam"><summary><span class="n">' + n + '</span><span class="t">' + esc(p.name) +
+      "<small>" + esc(CORE.CHANNEL_LABELS[p.channel]) + basis + fresh + '</small></span><span class="lvtag ' + s[1] + '" title="' + esc(s[2]) + '">' + s[0] + "</span></summary>" +
+      '<div class="body"><p>' + esc(p.description) + "</p>" +
       '<p class="label">Red flags</p><ul class="flags">' + p.red_flags.map(f => "<li>" + esc(f) + "</li>").join("") + "</ul>" +
       '<p class="label">What it tends to look like</p><p class="lure">' + esc(p.example_lure_summary) + "</p></div></details>";
   }
-  const scamList = (items, n) => '<div class="scams">' + items.slice(0, n).map(scamItem).join("") + "</div>";
+  // Highest level first; the forecast order breaks ties.
+  const scamList = (items, n) => '<div class="scams">' + items.slice(0, n).map((i, k) => [i, k]).sort((a, b) => b[0].pattern.severity - a[0].pattern.severity || a[1] - b[1]).map(x => x[0]).map((i, k) => scamItem(i, k + 1)).join("") + "</div>";
 
   function affectedBody(e) {
     if (e.data_impact === "none") return "<p>The company says no personal data was taken, so there is nothing to check.</p>";
@@ -124,38 +137,37 @@
   }
 
   function eventCard(e) {
-    const st = STATUS[e.status], im = IMPACT[e.data_impact], f = CORE.forecastEvent(e), shown = f.items.slice(0, 3);
-    let h = '<article class="card" aria-labelledby="h-' + esc(e.id) + '">';
-    h += '<header class="card-head"><div><h3 id="h-' + esc(e.id) + '">' + esc(e.company) + "</h3>" +
-      '<p class="when">Reported ' + esc(evDate(e)) + (e.via_vendor ? " · via " + esc(e.via_vendor) : "") + (e.affected_count_text ? " · " + esc(e.affected_count_text) : "") + "</p></div>" +
+    const st = STATUS[e.status], f = CORE.forecastEvent(e), shown = f.items.slice(0, 3);
+    let h = '<article class="warn" aria-labelledby="h-' + esc(e.id) + '">' + band(shown);
+    h += '<header class="co"><h3 id="h-' + esc(e.id) + '">' + esc(e.company) + "</h3>" +
       '<button type="button" class="remove" data-remove="' + esc(e.id) + '" aria-label="Remove ' + esc(e.company) + '">Remove</button></header>';
-    const tier = CORE.tierOf(e), tierLabel = tier === "none" ? im[0] : (e.data_impact === "unknown" ? "Extent not yet known" : CORE.TIERS[tier].label);
-    h += '<p class="badges"><span class="badge ' + st[1] + '">' + st[0] + '</span><span class="badge t-' + tier + '">' + tierLabel + "</span></p>";
-    h += '<p class="summary">' + esc(e.summary) + "</p>";
+    h += '<p class="meta">Reported ' + esc(evDate(e)) + " \u00b7 " + st[0] + (e.via_vendor ? " \u00b7 via " + esc(e.via_vendor) : "") + (e.affected_count_text ? " \u00b7 " + esc(e.affected_count_text) : "") + "</p>";
+    h += '<p class="lead">' + esc(e.summary) + "</p>";
 
-    // Answer first: the risk strip, then what was taken.
-    h += outlook(shown);
+    // Answer first: risk by channel, then what was taken.
     let taken;
-    if (e.data_types.length) taken = typeTags(e.data_types);
-    else if (e.data_impact === "exposed") taken = '<p class="quiet">The company has not listed the specific details.</p>';
-    else if (e.data_impact === "unknown") taken = '<p class="quiet">Not yet stated by the company.</p>';
-    else taken = '<p class="quiet">' + (e.data_impact === "none" ? "The company says no personal data was taken." : "No data exposure has been reported.") + "</p>";
-    h += row("Taken", taken);
-    for (const g of e.extra_groups || []) h += row(esc(g.label), typeTags(g.types));
-    if (e.not_exposed && e.not_exposed.length) h += row("Not taken", typeTags(e.not_exposed, "tag-ok"));
+    if (e.data_types.length) taken = typeText(e.data_types);
+    else if (e.data_impact === "exposed") taken = "The company has not listed the specific details.";
+    else if (e.data_impact === "unknown") taken = "Not yet stated by the company.";
+    else taken = e.data_impact === "none" ? "The company says no personal data was taken." : "No data exposure has been reported.";
+    const rows = outlookRows(shown);
+    h += '<table class="facts">' + (rows ? "<caption>Outlook by channel</caption>" : "") + rows + tr("Taken", taken);
+    for (const g of e.extra_groups || []) h += tr(esc(g.label), typeText(g.types));
+    if (e.not_exposed && e.not_exposed.length) h += tr("Not taken", typeText(e.not_exposed));
+    h += "</table>";
 
     const hasClaims = e.attacker_claims || (e.claimed_data_types && e.claimed_data_types.length);
     if (hasClaims) {
-      h += '<section class="block claims"><h4>Claimed, not confirmed</h4>';
+      h += '<section class="sec claims"><h4>Claimed, not confirmed</h4>';
       if (e.attacker_claims) h += "<p>" + esc(e.attacker_claims) + "</p>";
-      if (e.claimed_data_types && e.claimed_data_types.length) h += typeTags(e.claimed_data_types, "tag-claim");
+      if (e.claimed_data_types && e.claimed_data_types.length) h += '<p class="claimed-types">' + typeText(e.claimed_data_types) + "</p>";
       if (e.notes) h += '<p class="note">' + esc(e.notes) + "</p>";
       h += "</section>";
     }
-    if (e.observed_scams) h += '<section class="block seen"><h4>Already being seen</h4><p>' + esc(e.observed_scams) + "</p></section>";
+    if (e.observed_scams) h += '<section class="sec seen"><h4>Already being seen</h4><p>' + esc(e.observed_scams) + "</p></section>";
 
     if (shown.length || f.note) {
-      h += '<section class="block forecast"><h4>Scams to expect</h4>';
+      h += '<section class="sec"><h4>Scams to expect</h4>';
       if (f.note) h += '<p class="note">' + esc(f.note) + "</p>";
       h += scamList(shown, 3) + "</section>";
     }
@@ -164,7 +176,7 @@
     let src = (e.data_notes ? "<p>" + esc(e.data_notes) + "</p>" : "") + "<p>" + e.sources.map(link).join(", ") + "</p>";
     if (e.hibp_breach_id) src += "<p>This breach is listed by " + HIBP + ", where you can check your email address. Account count and breach date are from Have I Been Pwned.</p>";
     h += '<div class="mores">' + more("Am I affected?", affectedBody(e)) + more("What the company says", companyBody(e, hasClaims), "words") +
-      more("What’s working and what isn’t", serviceBody(e)) + more("Notes and sources", src) + "</div>";
+      more("What\u2019s working and what isn\u2019t", serviceBody(e)) + more("Notes and sources", src) + "</div>";
     return h + "</article>";
   }
 
@@ -188,21 +200,22 @@
     el.hidden = false;
   }
 
-  // Steps: "Do first" on show, the rest folded with a count.
-  function todo(s, multi) {
+  // Steps: "Do first" on show, the rest folded with a count. Numbering runs on through the folds.
+  function todo(s, multi, n) {
     const id = esc(s.step.id);
     const why = multi && s.why && s.why.size ? "<span>" + esc(Array.from(s.why).join(", ")) + "</span>" : "";
-    const pre = s.precaution ? '<span class="basis">Precaution, based on unconfirmed claims</span>' : "";
-    return '<li class="todo"><label><input type="checkbox" data-step="' + id + '"' + (done.has(s.step.id) ? " checked" : "") + "><span>" + esc(s.step.text) +
+    const pre = s.precaution ? "<span>Precaution, based on unconfirmed claims</span>" : "";
+    return '<li class="todo"><label><span class="n">' + n + '</span><input type="checkbox" data-step="' + id + '"' + (done.has(s.step.id) ? " checked" : "") + "><span>" + esc(s.step.text) +
       (s.step.link ? " " + link(s.step.link) : "") + (why || pre ? '<span class="todo-meta">' + why + pre + "</span>" : "") + "</span></label></li>";
   }
   function stepsBlock(steps, multi) {
     const by = { 1: [], 2: [], 3: [] };
     steps.forEach(s => by[s.step.priority].push(s));
-    const list = arr => '<ul class="todo-list">' + arr.map(s => todo(s, multi)).join("") + "</ul>";
+    let n = 0;
+    const list = arr => '<ol class="todo-list">' + arr.map(s => todo(s, multi, ++n)).join("") + "</ol>";
     let h = "";
-    if (by[1].length) h += '<p class="todo-h">' + PR[1] + "</p>" + list(by[1]);
-    for (const p of [2, 3]) if (by[p].length) h += '<details class="more later"><summary>' + PR[p] + " · " + by[p].length + '</summary><div class="more-body">' + list(by[p]) + "</div></details>";
+    if (by[1].length) h += list(by[1]);
+    for (const p of [2, 3]) if (by[p].length) h += '<details class="more later"><summary>' + PR[p] + " \u00b7 " + by[p].length + ' more</summary><div class="more-body">' + list(by[p]) + "</div></details>";
     return h;
   }
 
@@ -225,10 +238,10 @@
     const r = CORE.customForecast(Array.from(customSel)), out = $("custom-out");
     if (!r) { out.innerHTML = ""; return; }
     const shown = r.forecast.items.slice(0, 4);
-    out.innerHTML = '<article class="card"><header class="card-head"><div><h3>Your forecast</h3><p class="when">' + customSel.size + (customSel.size === 1 ? " item" : " items") + " ticked</p></div></header>" +
-      outlook(shown) +
-      '<section class="block forecast"><h4>Scams to expect</h4>' + (r.forecast.note ? '<p class="note">' + esc(r.forecast.note) + "</p>" : "") + scamList(shown, 4) + "</section>" +
-      '<section class="block"><h4>Do this today</h4><div class="steps-in">' + stepsBlock(r.steps, false) + "</div></section>" +
+    out.innerHTML = '<article class="warn">' + band(shown) + '<header class="co"><h3>Your forecast</h3></header><p class="meta">' + customSel.size + (customSel.size === 1 ? " item" : " items") + " ticked</p>" +
+      '<table class="facts"><caption>Outlook by channel</caption>' + outlookRows(shown) + "</table>" +
+      '<section class="sec"><h4>Scams to expect</h4>' + (r.forecast.note ? '<p class="note">' + esc(r.forecast.note) + "</p>" : "") + scamList(shown, 4) + "</section>" +
+      '<section class="sec"><h4>Do this today</h4>' + stepsBlock(r.steps, false) + "</section>" +
       '<p class="src">Works for a breach in any country. The steps and reporting links are ' + esc(CORE.country().adjective) + ".</p></article>";
   }
 

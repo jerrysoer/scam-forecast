@@ -1,27 +1,26 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; background: #f2f4f7; color: #15212d; font-family: "Public Sans", sans-serif; padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between; }
-.brand { display: flex; align-items: center; gap: 22px; font: 800 64px/1 "Archivo", sans-serif; letter-spacing: -0.02em; }
-.brand svg { width: 76px; height: 76px; }
-.brand b { color: #2a3fc4; font-weight: 800; }
-.line { font: 700 44px/1.18 "Archivo", sans-serif; letter-spacing: -0.015em; max-width: 900px; }
-.line span { color: #55616e; }
-.strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.t { background: #ffffff; border-radius: 14px; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 12px; }
-.t small { font: 600 22px/1 "Public Sans", sans-serif; color: #55616e; }
-.t strong { font: 800 36px/1 "Archivo", sans-serif; }
-.bar { display: flex; gap: 6px; } .bar i { flex: 1; height: 12px; border-radius: 4px; background: #d3d9e0; }
-.h strong { color: #b3261e; } .h .bar i { background: #b3261e; }
-.m strong { color: #8a5200; } .m .bar i:nth-child(-n+2) { background: #8a5200; }
-.l strong { color: #55616e; } .l .bar i:first-child { background: #55616e; }
+body { width: 1200px; height: 630px; background: #f4f1e8; color: #1b2124; font-family: "Public Sans", sans-serif; padding: 56px 72px 60px; display: flex; flex-direction: column; }
+h1 { font: 900 92px/0.95 "Archivo", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
+.tag { font: 600 34px/1.2 "Archivo Narrow", sans-serif; margin-top: 12px; padding-bottom: 20px; border-bottom: 8px solid #1b2124; }
+.band { margin-top: 34px; background: #c2261a; color: #fdfbf5; padding: 22px 28px; display: flex; justify-content: space-between; align-items: baseline; }
+.band strong { font: 900 50px/1 "Archivo", sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+.band span { font: 600 32px/1 "Archivo Narrow", sans-serif; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+td, th { text-align: left; padding: 17px 0; border-bottom: 2px solid #c9c4b6; font: 600 30px/1 "Archivo Narrow", sans-serif; }
+th { color: #5a6165; width: 30%; }
+.scale { display: inline-flex; gap: 6px; vertical-align: middle; margin-right: 22px; } .scale i { width: 44px; height: 26px; background: #c9c4b6; }
+.s3 i { background: #c2261a; } .s2 i:nth-child(-n+2) { background: #d99a00; }
+.line { margin-top: auto; font: 600 30px/1.2 "Archivo Narrow", sans-serif; color: #5a6165; }
+.line b { color: #1b2124; font-weight: 700; }
 </style></head><body>
-<div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#2a3fc4"/><path d="M9 21a5 5 0 0 1 1.2-9.9A6.5 6.5 0 0 1 22.8 12 4.6 4.6 0 0 1 24 21z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 17l-2.5 4h3.5l-2 4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scam Forecast <b>Australia</b></span></div>
-<p class="line"><span>Trackers tell you what happened.</span><br>Scam Forecast tells you what happens next.</p>
-<div class="strip">
-  <div class="t h"><small>Text message</small><strong>High</strong><div class="bar"><i></i><i></i><i></i></div></div>
-  <div class="t h"><small>Phone call</small><strong>High</strong><div class="bar"><i></i><i></i><i></i></div></div>
-  <div class="t m"><small>Email</small><strong>Medium</strong><div class="bar"><i></i><i></i><i></i></div></div>
-  <div class="t l"><small>Letters</small><strong>Low</strong><div class="bar"><i></i><i></i><i></i></div></div>
-</div>
+<h1>Scam Forecast</h1>
+<p class="tag">Australia · after a data breach, the scams to expect</p>
+<div class="band"><strong>High risk</strong><span>Scam texts and calls likely</span></div>
+<table>
+<tr><th>Text message</th><td><span class="scale s3"><i></i><i></i><i></i></span>High</td></tr>
+<tr><th>Email</th><td><span class="scale s2"><i></i><i></i><i></i></span>Medium</td></tr>
+</table>
+<p class="line">Trackers tell you what happened. <b>Scam Forecast tells you what happens next.</b></p>
 </body></html>
