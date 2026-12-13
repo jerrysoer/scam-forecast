@@ -212,9 +212,9 @@ const NOTICE = {
     who_affected: "A subset of guests. TFE has not said how many or at which hotels."
   },
   "ofx": {
-    notice_link: NL("OFX cybersecurity incident page", "https://www.ofx.com/en-au/security/incident/"),
+    notice_link: Object.assign(NL("OFX cybersecurity incident page", "https://www.ofx.com/en-au/security/incident/"), { verified_at: "2026-12-13" }),
     notification: "OFX says it has been directly contacting affected clients and individuals.",
-    quotes: ["The investigation confirmed the databases supporting OFX's client platforms were not accessed.", "OFX has not identified any unauthorised access to client accounts or funds."]
+    quotes: ["The investigation confirmed the databases supporting OFX's client platforms were not accessed.", "OFX has not identified any unauthorised access to client accounts or funds.", "The affected files did not contain copies of identity documents."]
   },
   "regis-healthcare": {
     notice_link: NL("Regis Healthcare response to cyber incident", "https://www.regis.com.au/cyber-incident/"),
