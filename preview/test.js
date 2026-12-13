@@ -87,4 +87,10 @@ let h = C.mapDataTypes(["Email addresses", "Phone numbers", "Driver's licenses",
 ok("HIBP mapping", h.keys.join() === "email_addresses,phone_numbers,drivers_licences,government_ids" && h.unmapped.join() === "Astrological signs", h);
 const st = C.stepsFor([C.matchCompany("woolworths").events[0], C.matchCompany("monash ivf").events[0]]);
 ok("steps deduped", new Set(st.map(s => s.step.id)).size === st.length); console.log("  steps:", st.length, st.slice(0, 4).map(s => s.step.id));
+const mc = q => C.matchCompany(q), co = q => mc(q).events.map(e => e.company).join();
+ok("search: one spelling slip still finds the company", co("woolworhts") === "Woolworths" && co("bunings") === "Bunnings" && co("austrlia post") === "Australia Post" && mc("bunings").loose === true);
+ok("search: spacing does not matter", co("door dash") === "DoorDash" && co("flightcentre") === "Flight Centre" && co("13 cabs") === "Cabcharge");
+ok("search: near-miss names of other companies find nothing", ["boots", "optus", "kmart", "telstra", "medibank"].every(q => mc(q).kind === "none"));
+ok("search: filtered list follows the same rule", C.searchEvents("wollworths").map(e => e.company).join() === "Woolworths" && C.searchEvents("boots").length === 0);
+ok("Regis: notice is the December 2026 one, not the 2020 statement", /newsroom-important-message/.test(C.matchCompany("regis").events[0].notice_link.url) && !/released publicly/.test(JSON.stringify(C.matchCompany("regis").events[0])));
 console.log(fail ? fail + " FAILED" : "ALL PASS"); process.exit(fail ? 1 : 0);

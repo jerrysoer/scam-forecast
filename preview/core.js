@@ -217,12 +217,12 @@ const NOTICE = {
     quotes: ["The investigation confirmed the databases supporting OFX's client platforms were not accessed.", "OFX has not identified any unauthorised access to client accounts or funds."]
   },
   "regis-healthcare": {
-    notice_link: NL("Regis Healthcare response to cyber incident", "https://www.regis.com.au/cyber-incident/"),
-    notification: "Regis says it is contacting people whose personal data has been publicly released.",
-    quotes: ["In addition to attempting to disrupt the Company's operations, the party also copied some data from the Company's IT system and released certain personal data publicly."],
-    data_notes: "Regis confirms some personal data was copied and released publicly. It has not listed which details.",
-    who_affected: "Residents, clients and employees. Regis has not said how many.",
-    summary: "The aged-care provider says an overseas third party copied some data from its IT system and released certain personal data publicly."
+    notice_link: Object.assign(NL("Regis Healthcare: Important message about a cyber security incident, 8 December 2026", "https://www.regis.com.au/newsroom-important-message-about-a-cyber-security-incident-affecting-regis-healthcare/"), { verified_at: "2026-12-13" }),
+    notification: "Regis says it will contact affected people directly as its investigation progresses, and will post wider updates on its website.",
+    quotes: ["At this stage, we are aware that some limited employee, resident and visitor data has been impacted.", "Our initial investigation has not found any impact to resident clinical information, identity documents or government identifiers, or bank account details or other financial information."],
+    data_notes: "Regis says some limited employee, resident and visitor data was impacted. It has not listed which details. It says its initial investigation found no impact to resident clinical information, identity documents, government identifiers, bank account details or other financial information.",
+    who_affected: "Employees, residents and visitors. Regis has not said how many.",
+    summary: "The aged-care provider says it is investigating a cyber security incident and that some limited employee, resident and visitor data has been impacted."
   },
   "kinatico": {
     notice_link: NL("Kinatico ASX release, 27 November 2026", "https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf"),
@@ -518,6 +518,24 @@ const setCountry = code => { if (!COUNTRIES[code]) throw new Error("Unknown coun
 const published = () => EVENTS.filter(e => e.published && e.country === ACTIVE_COUNTRY).slice().sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));
 function terms(e) { return [e.company].concat(e.aliases || []).map(norm).filter(Boolean); }
 
+// Spelling slips: one wrong, missing, extra or swapped letter, in a name of six letters or more with the same first letter.
+// Five-letter names are left out on purpose: "boots" is one swap away from "boost".
+function oneSlip(a, b) {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1 || Math.min(la, lb) < 6 || a[0] !== b[0]) return false;
+  let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+const squash = s => s.replace(/ /g, "");
+// Used only when the plain search finds nothing: ignore spaces, then allow one spelling slip.
+function looseEvents(q, evs) {
+  const sq = squash(q);
+  const spaced = evs.filter(e => terms(e).some(t => squash(t) === sq));
+  if (spaced.length) return spaced;
+  return evs.filter(e => terms(e).some(t => oneSlip(squash(t), sq)));
+}
 function matchCompany(query) {
   const q = norm(query);
   if (!q) return { kind: "none", events: [] };
@@ -530,12 +548,17 @@ function matchCompany(query) {
   const partial = evs.filter(e => terms(e).some(t => t.includes(q) || (q.length > 3 && q.includes(t))) || (e.via_vendor && norm(e.via_vendor).includes(q)));
   if (partial.length === 1) return { kind: "match", events: partial };
   if (partial.length > 1) return { kind: "ambiguous", events: partial };
+  const loose = looseEvents(q, evs);
+  if (loose.length === 1) return { kind: "match", events: loose, loose: true };
+  if (loose.length > 1) return { kind: "ambiguous", events: loose, loose: true };
   return { kind: "none", events: [] };
 }
 function searchEvents(query) {
   const q = norm(query);
   if (!q) return published();
-  return published().filter(e => terms(e).some(t => t.includes(q)) || (e.via_vendor && norm(e.via_vendor).includes(q)));
+  const evs = published();
+  const hits = evs.filter(e => terms(e).some(t => t.includes(q) || (q.length > 3 && q.includes(t))) || (e.via_vendor && norm(e.via_vendor).includes(q)));
+  return hits.length ? hits : looseEvents(q, evs);
 }
 
 function scorePattern(p, types, sector) {
