@@ -30,9 +30,9 @@ module.exports = [
   ["accesso", [VR, SL], "vendor"], ["Accesso", [VR, SL], "vendor"], ["bookeasy", [QNP], "vendor"],
   // part of a name, as typed into the search box
   ["wool", ["Woolworths"], "partial"], ["bunn", ["Bunnings"], "partial"], ["monash", ["Monash IVF"], "partial"], ["regis", ["Regis Healthcare"], "partial"],
-  ["tfe", [TFE], "partial"], ["origin", ["Origin Energy"], "partial"], ["crown resort", ["Crown Resorts"], "partial"], ["snowys", [SNOW], "partial"],
+  ["tfe", [TFE], "partial"], ["origin energy", ["Origin Energy"], "partial"], ["crown resort", ["Crown Resorts"], "partial"], ["snowys", [SNOW], "partial"],
   // more than one right answer
-  ["vibe", [TFE, "Boost Juice"], "several"], ["queensland", [QDJ, QNP], "several"], ["rewards", ["Woolworths", "Boost Juice", "Crown Resorts"], "several"],
+  ["vibe", [TFE, "Boost Juice"], "several"], ["queensland", [QDJ, QNP], "several"], ["rewards", ["Woolworths", "Boost Juice", "Crown Resorts", "David Jones"], "several"], ["origin", ["Origin Energy", "1Bill (Origin Energy)"], "several"],
   ["australia bank", [NAB, RAB], "several"],
   // extra words around the name
   ["woolworths rewards", ["Woolworths"], "extra words"], ["bunnings warehouse", ["Bunnings"], "extra words"], ["nab bank", [NAB], "extra words"],

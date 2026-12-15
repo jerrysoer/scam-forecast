@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-14";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -188,18 +188,20 @@ const WHO_UNUSED = Object.keys(WHO).filter(k => !EVENTS.some(e => e.id.endsWith(
 const NL = (label, url) => ({ label, url, official: true, verified_at: "2026-12-11" });
 const NOTICE = {
   "woolworths": {
-    notice_link: NL("Woolworths Group cyber incident updates", "https://woolworthsgroup.com.au/au/en/cyber-incident.html"),
+    notice_link: Object.assign(NL("Woolworths Group cyber incident updates", "https://woolworthsgroup.com.au/au/en/cyber-incident.html"), { verified_at: "2026-12-14" }),
     notification: "Woolworths says its incident page is the best place for current information. Its support line is 1300 906 598.",
     contact_rule: { text: "Woolworths says the main risk is phishing emails, texts or scam calls pretending to be Woolworths or Everyday Rewards.", quote: "We will never call or send you a message asking for your password or banking details." },
-    quotes: ["We have identified potential unauthorised activity by cyber criminals across additional systems and as a precaution we have isolated the impacted systems."],
-    service_impact: { as_of: "2026-12-12", items: [
+    quotes: ["Following criminal cyber attacks, Woolworths Group made the difficult but necessary decision to shut down a number of systems to protect our customers."],
+    service_impact: { as_of: "2026-12-14", items: [
       ["Shopping in store", true], ["Earning Everyday Rewards points by scanning your card", true],
       ["Spending Everyday Rewards dollars in store, including Bank for Christmas", true],
       ["Online shopping and delivery (Woolworths, Big W, Milkrun)", false],
-      ["Woolworths Group gift cards, including Wish, Big W, Dan Murphy's and BWS", false]],
-      note: "Woolworths says most refunds for undelivered orders have been processed. If yours has not, it says to call 1300 906 598." },
+      ["Using Woolworths Group gift cards in store, including Wish, Big W, Dan Murphy's and BWS", true],
+      ["Buying Woolworths Group gift cards in store", true],
+      ["Gift cards bought through the Everyday Rewards app and website", false]],
+      note: "Woolworths says gift cards can be used in store, not online. It says most refunds for undelivered orders have been processed. If yours has not, it says to call 1300 906 598. For online orders paid with a gift card it says it is working on returning the money and no action is needed for now; its number for more information is 1800 000 610." },
     data_types: ["names", "dates_of_birth", "physical_addresses", "email_addresses", "phone_numbers", "loyalty_numbers"],
-    data_notes: "The list of what was taken is as reported by ABC News on 11 December. Woolworths' incident page does not currently list it.",
+    data_notes: "Woolworths' page says its initial investigations showed the compromised data includes first and last names, email addresses, phone numbers, addresses, dates of birth and Everyday Rewards loyalty card numbers.",
     notes: "Woolworths is investigating a further attack after the first incident announced on 4 December, and shut its online retail operations as a precaution."
   },
   "tfe-hotels": {
@@ -257,6 +259,39 @@ EVENTS.push(ev("queensland-department-of-justice", "Queensland Department of Jus
 EVENTS.push(ev("regional-australia-bank", "Regional Australia Bank", "2026-12-09", "finance", C, X,
   ["names", "email_addresses", "phone_numbers", "bank_account_numbers", "financial_transactions"], { aliases: ["RAB"],
   summary: "The bank says some banking information may be involved, including contact, account and past transaction details. It is still working out which members are affected." }));
+EVENTS.push(ev("1bill", "1Bill (Origin Energy)", "2026-12-14", "energy", C, "unknown", [], { aliases: ["1Bill", "Origin 1Bill"], data_types_unspecified: true, sources: [],
+  summary: "Origin Energy says unauthorised access to the customer systems of its 1Bill bill-management subsidiary was found through its own security testing. It has not yet said what data was involved." }));
+EVENTS.push(ev("david-jones", "David Jones", "2026-12-11", "retail", C, X,
+  ["names", "email_addresses", "physical_addresses", "phone_numbers", "dates_of_birth", "purchase_history"], { aliases: ["David Jones Rewards"], sources: [],
+  summary: "The retailer, which is in voluntary administration, says personal information in its customer information system was accessed." }));
+EVENTS.push(ev("virgin-australia", "Virgin Australia", "2026-12-11", "travel", C, X,
+  ["names", "email_addresses", "employment_details"], { aliases: ["Virgin"], sources: [],
+  summary: "Virgin Australia says an unauthorised party accessed information on current and former employees and contractors. It says its own systems and customers were not affected." }));
+Object.assign(NOTICE, {
+  "1bill": {
+    notice_link: Object.assign(NL("Origin Energy ASX release, 14 December 2026: 1Bill investigating cyber security incident", "https://announcements.asx.com.au/asxpdf/20261214/pdf/077szg01ttlq1v.pdf"), { verified_at: "2026-12-14" }),
+    quotes: ["Unauthorised access to 1Bill's customer systems was identified through security testing conducted by Origin.", "Customers who have used 1Bill's services are encouraged to remain alert to potential scams and unusual emails, text messages and calls."],
+    who_affected: "People who have used 1Bill's services. Origin has not said how many.",
+    notification: "Origin says it has notified the Australian Cyber Security Centre and will engage with the Office of the Australian Information Commissioner. It has not said how customers will be told.",
+    data_notes: "Origin says it is still working out the extent of the access and the scope of the data affected. This is a separate incident from the Origin Energy customer data breach earlier this year.",
+    contact_rule: { text: "Origin says customers who have used 1Bill's services should stay alert to potential scams and unusual emails, text messages and calls." }
+  },
+  "david-jones": {
+    quote_source: Object.assign(PRESS("David Jones statement, as quoted by iTnews, 11 December 2026", "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"), { verified_at: "2026-12-14" }),
+    quotes: ["Online or app redemptions of David Jones Rewards vouchers will continue to be accepted as normal."],
+    who_affected: "David Jones customers. The retailer has not said how many.",
+    notification: "iTnews reports that David Jones apologised and said it would contact impacted customers directly.",
+    data_notes: "iTnews reports the retailer says names, email addresses, postal addresses, phone numbers, dates of birth and historical purchase details were accessed, along with data about customers' participation in David Jones Rewards. The report says in-store redemption of email Rewards vouchers is suspended and customers are asked to reset account passwords.",
+    notes: "This is a news report quoting the company. The company's own notice has not been read."
+  },
+  "virgin-australia": {
+    quote_source: Object.assign(PRESS("Virgin Australia statement, as quoted by SBS News, 12 December 2026", "https://www.sbs.com.au/news/article/cyber-attacks-cause-mass-disruption-worldwide-as-more-australian-companies-breached/aqxajbe94"), { verified_at: "2026-12-14" }),
+    quotes: ["Virgin Australia's own systems remain secure, and there has been no impact on our operations and customers"],
+    who_affected: "Current and former employees and contractors. Virgin Australia has not said how many.",
+    data_notes: "SBS reports Virgin Australia says names, work email addresses and job titles were accessed. This is a news report quoting the company; the company's own notice has not been read.",
+    notes: "Customers are not reported as affected. Staff and contractors may still get messages that use their work details."
+  }
+});
 Object.assign(NOTICE, {
   "regional-australia-bank": {
     quote_source: Object.assign({}, ABC_LATEST, { label: "Regional Australia Bank statement, as quoted by ABC News" }),
