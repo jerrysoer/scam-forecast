@@ -5,10 +5,10 @@ const names = r => r.events.map(e => e.company);
 const fc = q => C.forecastEvent(C.matchCompany(q).events[0]);
 const ids = f => f.items.map(i => i.pattern.id);
 
-ok("40 published events", C.published().length === 40, C.published().length);
+ok("59 published events", C.published().length === 59, C.published().length);
 ok("country: Australia is active and every listed incident is Australian", C.country().name === "Australia" && C.published().every(e => e.country === "AU"));
 { const extra = Object.assign({}, C.EVENTS[0], { id: "nz-test", country: "NZ" }); C.EVENTS.push(extra);
-  ok("country: another country's incident is not listed or searchable", C.published().length === 40 && !C.searchEvents("").includes(extra)); C.EVENTS.pop(); }
+  ok("country: another country's incident is not listed or searchable", C.published().length === 59 && !C.searchEvents("").includes(extra)); C.EVENTS.pop(); }
 { const nz = C.ev("test-co", "Test Co", "2026-12-01", "retail", "confirmed", "exposed", ["names"], { country: "NZ" });
   ok("country: ev() takes a country and prefixes the id with it", nz.id === "nz-2026-12-01-test-co" && nz.country === "NZ" && C.ev("x", "X", "2026-12-01", "retail", "confirmed", "exposed", []).id === "au-2026-12-01-x"); }
 { let threw = false; try { C.setCountry("ZZ"); } catch (e) { threw = true; } ok("country: unknown code is refused", threw && C.country().code === "AU"); }
@@ -33,7 +33,7 @@ console.log("  Woolworths top3:", ids(w).slice(0, 3), w.items.slice(0, 5).map(i 
 ok("Bunnings: no points-expiring without loyalty numbers", !ids(fc("bunnings")).includes("points-expiring"), ids(fc("bunnings")));
 ok("Lorna Jane: no points-expiring", !ids(fc("lorna jane")).includes("points-expiring"));
 ok("who_affected keys all matched", C.WHO_UNUSED.length === 0, C.WHO_UNUSED);
-ok("who_affected set on 32 events", C.EVENTS.filter(e => e.who_affected).length === 32, C.EVENTS.filter(e => e.who_affected).length);
+ok("who_affected set on 51 events", C.EVENTS.filter(e => e.who_affected).length === 51, C.EVENTS.filter(e => e.who_affected).length);
 let m = fc("monash ivf"); ok("Monash: identity takeover first", ids(m)[0] === "identity-takeover", ids(m).slice(0, 4));
 let d = fc("dan murphy's"); ok("Dan Murphy's: generic fallback", d.items.every(i => i.basis === "generic") && /not said exactly/.test(d.note), [ids(d), d.note]);
 let r = fc("regis"); const pr = r.items.find(i => i.pattern.id === "payroll-redirect");
@@ -68,7 +68,7 @@ ok("notice keys all matched", C.NOTICE_UNUSED.length === 0, C.NOTICE_UNUSED);
 ok("TFE: 3 not-exposed types and a notice link", E("adina").not_exposed.length === 3 && !!E("adina").notice_link);
 ok("AusPost customers: no impersonation call, staff group kept separate", !ids(fc("australia post")).includes("impersonation-call") && E("auspost").extra_groups[0].types.includes("salary_details"), ids(fc("australia post")));
 ok("Kinatico still top tier", C.tierOf(E("kinatico")) === "fin");
-ok("still 34 published, ids unique", C.published().length === 40 && new Set(C.EVENTS.map(e => e.id)).size === 40);
+ok("still 34 published, ids unique", C.published().length === 59 && new Set(C.EVENTS.map(e => e.id)).size === 59);
 ok("Monash: health scam in forecast, tier fin", ids(fc("monash ivf")).includes("health-impersonation") && C.tierOf(E("monash")) === "fin", ids(fc("monash ivf")));
 ok("Coles: none reported, company phishing only", E("coles").data_impact === "none_reported" && ids(fc("coles")).join() === "company-phishing");
 ok("Quest: card fraud and identity takeover in forecast", ["card-fraud","identity-takeover"].every(i => ids(fc("quest")).includes(i)), ids(fc("quest")));
