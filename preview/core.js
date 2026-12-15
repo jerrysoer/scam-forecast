@@ -191,7 +191,7 @@ const NOTICE = {
     notice_link: Object.assign(NL("Woolworths Group cyber incident updates", "https://woolworthsgroup.com.au/au/en/cyber-incident.html"), { verified_at: "2026-12-14" }),
     notification: "Woolworths says its incident page is the best place for current information. Its support line is 1300 906 598.",
     contact_rule: { text: "Woolworths says the main risk is phishing emails, texts or scam calls pretending to be Woolworths or Everyday Rewards.", quote: "We will never call or send you a message asking for your password or banking details." },
-    quotes: ["We have identified potential unauthorised activity by cyber criminals across additional systems and as a precaution we have isolated the impacted systems."],
+    quotes: ["Following criminal cyber attacks, Woolworths Group made the difficult but necessary decision to shut down a number of systems to protect our customers."],
     service_impact: { as_of: "2026-12-14", items: [
       ["Shopping in store", true], ["Earning Everyday Rewards points by scanning your card", true],
       ["Spending Everyday Rewards dollars in store, including Bank for Christmas", true],
@@ -199,9 +199,9 @@ const NOTICE = {
       ["Using Woolworths Group gift cards in store, including Wish, Big W, Dan Murphy's and BWS", true],
       ["Buying Woolworths Group gift cards in store", true],
       ["Gift cards bought through the Everyday Rewards app and website", false]],
-      note: "Woolworths says gift cards can be used in store, not online. It says most refunds for undelivered orders have been processed. If yours has not, it says to call 1300 906 598. For orders paid with a gift card it says to call 1800 000 610." },
+      note: "Woolworths says gift cards can be used in store, not online. It says most refunds for undelivered orders have been processed. If yours has not, it says to call 1300 906 598. For online orders paid with a gift card it says it is working on returning the money and no action is needed for now; its number for more information is 1800 000 610." },
     data_types: ["names", "dates_of_birth", "physical_addresses", "email_addresses", "phone_numbers", "loyalty_numbers"],
-    data_notes: "The list of what was taken is as reported by ABC News on 11 December. Woolworths' incident page does not currently list it.",
+    data_notes: "Woolworths' page says its initial investigations showed the compromised data includes first and last names, email addresses, phone numbers, addresses, dates of birth and Everyday Rewards loyalty card numbers.",
     notes: "Woolworths is investigating a further attack after the first incident announced on 4 December, and shut its online retail operations as a precaution."
   },
   "tfe-hotels": {
@@ -288,7 +288,7 @@ Object.assign(NOTICE, {
     quote_source: Object.assign(PRESS("Virgin Australia statement, as quoted by SBS News, 12 December 2026", "https://www.sbs.com.au/news/article/cyber-attacks-cause-mass-disruption-worldwide-as-more-australian-companies-breached/aqxajbe94"), { verified_at: "2026-12-14" }),
     quotes: ["Virgin Australia's own systems remain secure, and there has been no impact on our operations and customers"],
     who_affected: "Current and former employees and contractors. Virgin Australia has not said how many.",
-    data_notes: "SBS reports Virgin Australia says names, work email addresses and job titles were accessed. It has not named the third party or said how it was reached. This is a news report quoting the company; the company's own notice has not been read.",
+    data_notes: "SBS reports Virgin Australia says names, work email addresses and job titles were accessed. This is a news report quoting the company; the company's own notice has not been read.",
     notes: "Customers are not reported as affected. Staff and contractors may still get messages that use their work details."
   }
 });
