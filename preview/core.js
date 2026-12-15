@@ -292,6 +292,197 @@ Object.assign(NOTICE, {
     notes: "Customers are not reported as affected. Staff and contractors may still get messages that use their work details."
   }
 });
+/* Catch-up of 14 Dec 2026: incidents disclosed 1 to 14 December that the nightly sweep had missed. Every source was read in a browser on 14 December; quotes are verbatim. */
+const NL14 = (label, url) => Object.assign(NL(label, url), { verified_at: "2026-12-14" });
+const PRESS14 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-14" });
+const U = { data_types_unspecified: true, sources: [] }, S0 = { sources: [] };
+EVENTS.push(
+  ev("mind-australia", "Mind Australia", "2026-12-14", "health", C, "unknown", [], Object.assign({}, U,
+    { summary: "The mental health service says its investigation has confirmed some unauthorised access to its system. It has not yet said what information was involved." })),
+  ev("afg", "AFG (Australian Finance Group)", "2026-12-12", "finance", C, "none_reported", [], Object.assign({}, S0, { aliases: ["AFG", "Australian Finance Group", "BrokerEngine"],
+    summary: "The mortgage aggregator says it found suspicious activity on its BrokerEngine platform for brokers and took it offline. It says it has not found evidence that broker or customer personal data was accessed." })),
+  ev("energy-queensland", "Energy Queensland (Yurika Metering)", "2026-12-12", "energy", C, "unknown", [], Object.assign({}, U, { aliases: ["Yurika", "Yurika Metering", "Energy Queensland"], via_vendor: "InfoDynamics",
+    date_precision: "month", date_label: "December 2026",
+    summary: "Energy Queensland says it is investigating unauthorised access to an externally hosted platform used by Yurika Metering. It has not said what data was involved." })),
+  ev("qrida", "QRIDA", "2026-12-11", "government", C, X, ["names", "physical_addresses", "dates_of_birth", "phone_numbers"], Object.assign({}, S0, { aliases: ["Queensland Rural and Industry Development Authority", "ApplyOnline"],
+    affected_count_text: "12 application profiles",
+    summary: "The Queensland grants and loans authority says information linked to 12 application profiles in its ApplyOnline portal was accessed." })),
+  ev("north-sydney-council", "North Sydney Council", "2026-12-11", "government", C, "none", [], Object.assign({}, S0,
+    { summary: "The council says a cyber incident took its online services down, and that its investigation found residents' personal information was not accessed. The services are back." })),
+  ev("queensland-parliament", "Queensland Parliament", "2026-12-11", "government", C, "none", [], Object.assign({}, S0, { aliases: ["Queensland Parliamentary Service", "Qld Parliament"],
+    date_precision: "month", date_label: "December 2026",
+    summary: "The Queensland Parliamentary Service says attempted attacks on its public website were unsuccessful and no data was compromised. It took the website offline as a precaution." })),
+  ev("university-of-sydney", "University of Sydney", "2026-12-11", "education", C, "none_reported", [], Object.assign({}, S0, { aliases: ["USyd", "Sydney Uni", "Sydney University"],
+    summary: "The university confirmed a cyber incident at its School of Mathematics and Statistics and took servers offline. It says there is no evidence any data was accessed." })),
+  ev("latrobe-community-health", "Latrobe Community Health Service", "2026-12-10", "health", C, X, [], Object.assign({}, U, { aliases: ["LCHS", "Latrobe Community Health"],
+    summary: "The Victorian health service says an external party accessed internal information, and that data about some people who use or work in its services has been published online." })),
+  ev("4cyte-pathology", "4Cyte Pathology", "2026-12-09", "health", C, "unknown", [], Object.assign({}, U, { aliases: ["4Cyte"],
+    claimed_data_types: ["employment_details", "health_information"],
+    attacker_claims: "An extortion group claims to hold staff records and patient and laboratory data. 4Cyte says it is investigating the claims.",
+    summary: "The pathology provider says the incident is limited to a single device and it has no evidence patient test results were accessed. It says records for a limited number of staff may be affected." })),
+  ev("st-vincents-melbourne", "St Vincent's Hospital Melbourne", "2026-12-09", "health", C, X, [], Object.assign({}, U, { aliases: ["St Vincents Hospital Melbourne", "St Vincent's Melbourne", "SVHM"],
+    date_precision: "month", date_label: "December 2026",
+    summary: "The hospital says it is responding to a data breach involving unauthorised access to internal information. It has not said what information or whose." })),
+  ev("ms-plus", "MS Plus", "2026-12-10", "charity", C, "not_known_taken", ["credit_cards"], Object.assign({}, S0, { aliases: ["MS Gong Ride", "Multiple Sclerosis Plus"], via_vendor: "Funraisin",
+    date_precision: "month", date_label: "December 2026", affected_count_text: "17 MS Gong Ride supporters",
+    summary: "The charity says 17 MS Gong Ride supporters may be affected by an incident at Funraisin, the outside platform that runs its donation pages." })),
+  ev("forhealth", "ForHealth", "2026-12-08", "health", C, X, [], Object.assign({}, U, { aliases: ["ForHealth Group"],
+    summary: "The medical centre operator says its initial investigation indicates some personal information was accessed. It has not said what information or whose." })),
+  ev("scanlan-theodore", "Scanlan Theodore", "2026-12-08", "retail", C, X, ["names", "email_addresses", "phone_numbers", "physical_addresses", "purchase_history"], Object.assign({}, S0, { via_vendor: "Triple Whale",
+    summary: "The fashion retailer told customers of its Australian online store that their details may have been exposed in a breach at Triple Whale, a US company that held its customer data." })),
+  ev("petsure", "PetSure", "2026-12-05", "finance", C, X, ["names", "physical_addresses", "email_addresses", "phone_numbers"], Object.assign({}, S0, { aliases: ["Pet Sure"],
+    summary: "The pet insurer says someone accessed cloud storage behind its customer portal, including a very small proportion of the vet documents customers had sent in with claims." })),
+  ev("maytronics", "Maytronics", "2026-12-04", "retail", C, X, ["names", "email_addresses", "phone_numbers", "physical_addresses", "usernames", "passwords", "purchase_history", "device_information"], Object.assign({}, S0, { aliases: ["Dolphin pool cleaners", "MyDolphin", "Maytronics One"],
+    summary: "The pool-cleaner maker says customer contact details, product details, usernames, scrambled passwords and order history were involved." })),
+  ev("albury-wodonga-health", "Albury Wodonga Health", "2026-12-03", "health", C, X, [], Object.assign({}, U, { aliases: ["AWH"],
+    summary: "The health service says it found unauthorised access to internal information, and that data relating to it has since been published online. It is still working out what and whose." })),
+  ev("sparky-direct", "Sparky Direct", "2026-12-03", "retail", C, X, ["names", "email_addresses", "purchase_history", "geographic_locations", "ip_addresses"], Object.assign({}, S0, { via_vendor: "Bazaarvoice",
+    affected_count_text: "About 17,300 customers",
+    summary: "The electrical supplies retailer says first names, email addresses and order details of about 17,300 customers were taken from Bazaarvoice, an outside reviews company. Its own website was not breached." })),
+  ev("chung-wah-community-care", "Chung Wah Community Care", "2026-12-02", "health", C, X, [], Object.assign({}, U, { aliases: ["Chung Wah", "CWCC"],
+    affected_count_text: "About 4,000 personal records",
+    summary: "The Perth community care provider says about 4,000 personal records, which may include client and staff records, were accessed without authorisation." })),
+  ev("murdoch-university", "Murdoch University", "2026-12-02", "education", C, X, [], Object.assign({}, U, { aliases: ["Murdoch Uni", "Murdoch"], via_vendor: "Turnitin",
+    summary: "The university says some Murdoch data was compromised in an incident at Turnitin, the outside assignment-checking service, and that it is waiting on details." }))
+);
+Object.assign(NOTICE, {
+  "mind-australia": {
+    notice_link: NL14("Mind Australia: Notice for service users, cyber security incident (update of 14 December 2026)", "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident"),
+    quotes: ["This investigation has now confirmed that there has been some unauthorised access to our system."],
+    who_affected: "Not yet known. Mind Australia says it is still working out whose information was affected.",
+    notification: "Mind Australia says its first priority is to reach people whose personal information it identifies as affected.",
+    data_notes: "Mind Australia has confirmed unauthorised access to its system. It has not said what information was involved.",
+    attacker_claims: "Mind Australia says a third party has made claims online about information relating to it. Those claims are not confirmed."
+  },
+  "afg": {
+    notice_link: NL14("AFG: Update on the recent AFG cyber incident", "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/"),
+    quotes: ["AFG has identified suspicious activity affecting the platform used by subscribed mortgage brokers to manage loan applications (the BrokerEngine platform).", "The BrokerEngine platform remains offline while our investigation continues, and we expect it to remain offline this week."],
+    who_affected: "Mortgage brokers who use BrokerEngine. AFG says it has not found evidence that broker or customer personal data was accessed.",
+    notification: "AFG says it will post updates on its incident page.",
+    data_notes: "AFG says it became aware of the activity on 12 December 2026 and took the affected system offline. Its investigation is continuing."
+  },
+  "energy-queensland": {
+    notice_link: NL14("Energy Queensland notice on the InfoDynamics website", "https://www.infodynamics.com.au/"),
+    quotes: ["Energy Queensland is investigating a cyber security incident involving unauthorised access to an externally hosted platform used by Yurika Metering.", "Access to the InfoDynamics application has been temporarily suspended as a precaution while our cyber security team investigates the incident."],
+    who_affected: "Not stated. The platform is used by Yurika Metering, part of Energy Queensland.",
+    notification: "Energy Queensland says further updates will follow as the investigation goes on.",
+    data_notes: "Energy Queensland has not said what data was on the platform or whether any was taken. The notice carries no date."
+  },
+  "qrida": {
+    notice_link: NL14("QRIDA notice on its website", "https://www.qrida.qld.gov.au/"),
+    quotes: ["QRIDA identified unauthorised access to the QRIDA ApplyOnline portal on Friday 11 December 2026.", "Initial investigations indicate information linked to 12 application profiles was accessed, including names, addresses, dates of birth and phone numbers."],
+    who_affected: "Applicants linked to 12 application profiles in the ApplyOnline portal.",
+    notification: "QRIDA says it has contacted the affected applicants.",
+    data_notes: "QRIDA says there is currently no evidence of any further access to its systems. The ApplyOnline portal was taken offline."
+  },
+  "north-sydney-council": {
+    notice_link: NL14("North Sydney Council: Important update on Council's eServices outage", "https://www.northsydney.nsw.gov.au/news/article/511/important-update-on-council-s-eservices-outage"),
+    quotes: ["Investigations have found there has been no personal data breach or broader system compromise, meaning residents' personal information has not been accessed."],
+    who_affected: "The council says no residents' personal information was accessed.",
+    data_notes: "The council says the incident on the evening of 9 December was part of a broader global attack that exploits a recently identified software vulnerability, and that the affected server was isolated. It says the online services issue has been resolved."
+  },
+  "queensland-parliament": {
+    notice_link: NL14("Queensland Parliament website notice", "https://www.parliament.qld.gov.au/"),
+    quotes: ["The Queensland Parliamentary Service has recently identified attempted cyberattacks targeting its external website.", "These attempts have been unsuccessful, and no data has been compromised."],
+    who_affected: "The Parliamentary Service says no data was compromised.",
+    data_notes: "The notice carries no date."
+  },
+  "university-of-sydney": {
+    quote_source: PRESS14("University of Sydney statement, as quoted by ABC News, 11 December 2026", "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496"),
+    quotes: ["As a precaution, we have temporarily disconnected a small number of higher-risk networks and servers from the internet while essential security upgrades are undertaken,"],
+    who_affected: "The university says there is no evidence that any data, including personal information, was accessed.",
+    data_notes: "This is a news report quoting the university. The university's own notice has not been read."
+  },
+  "latrobe-community-health": {
+    notice_link: NL14("Latrobe Community Health Service: cyber security incident updates", "https://www.lchs.com.au/updates/"),
+    quotes: ["Latrobe Community Health Service (LCHS) is responding to a cyber security incident involving unauthorised access by an external party to internal LCHS information.", "This monitoring has now identified that data relating to some people who use or work in our services has been published online."],
+    who_affected: "Some people who use or work in its services. It has not said how many.",
+    notification: "The service says it will contact you directly if it confirms your information was involved.",
+    data_notes: "The service has not listed which details were involved. It says its review of the published data has not identified bank account or other financial institution details."
+  },
+  "4cyte-pathology": {
+    quote_source: PRESS14("4Cyte Pathology statement, as quoted by Cyber Daily, 9 December 2026", "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed"),
+    quotes: ["Our current understanding is that the incident is limited to a single device, which has been contained."],
+    who_affected: "A limited number of staff may be affected. 4Cyte says it has no evidence that patient pathology test results were accessed.",
+    notification: "4Cyte says it will notify affected people as required if its investigation finds personal information was impacted.",
+    data_notes: "This is a news report quoting the company. The company's own notice has not been read."
+  },
+  "st-vincents-melbourne": {
+    notice_link: NL14("St Vincent's Health Australia: Data breach at St Vincent's Hospital Melbourne", "https://www.svha.org.au/news/latest/data-breach-at-st-vincent-s-hospital-melbourne"),
+    quotes: ["St Vincent's Hospital Melbourne (SVHM) is responding to a data breach involving unauthorised access to internal information."],
+    who_affected: "Not yet known. The hospital says it is investigating who may be impacted.",
+    notification: "The hospital says it will keep those impacted informed and give further updates.",
+    data_notes: "The hospital has not said what information was accessed. It says it understands this is part of a broader campaign targeting Victorian health services, and that hospital operations are not affected. The notice carries no date."
+  },
+  "ms-plus": {
+    notice_link: NL14("MS Plus: Funraisin incident notice", "https://www.msplus.org.au/funraisin"),
+    quotes: ["Funraisin has not confirmed that supporters' personal or payment information was accessed or misused."],
+    who_affected: "17 MS Gong Ride supporters who donated between 20 and 29 November 2026 or between 3 and 5 December 2026.",
+    notification: "MS Plus says it is contacting each of the 17 supporters directly. Its supporter line is 1300 733 690.",
+    data_notes: "Funraisin's own notice says files on some donation pages were changed so as to capture payment card details and donor information as they were entered. MS Plus says Funraisin has not confirmed that its supporters' information was accessed. The MS Plus notice carries no date."
+  },
+  "forhealth": {
+    notice_link: NL14("ForHealth: Notification of cyber incident", "https://www.forhealth.com.au/notification-of-cyber-incident/"),
+    quotes: ["On 8 December 2026, ForHealth became aware of a cyber security incident.", "The initial investigation has indicated that some personal information has been accessed."],
+    who_affected: "Not stated. ForHealth has not said whose information was accessed or how many people.",
+    notification: "ForHealth says it will keep those impacted informed as more information becomes available.",
+    data_notes: "ForHealth has not listed which details were accessed. It says the incident is contained and its clinics are operating as normal."
+  },
+  "scanlan-theodore": {
+    quote_source: PRESS14("Scanlan Theodore email to customers, as quoted by YourLifeChoices, 8 December 2026", "https://www.yourlifechoices.com.au/technology/fashion-retailer-warns-customer-data-may-have-been-exposed-in-cyber-attack/"),
+    quotes: ["Triple Whale is not able to identify which customers were affected, so we are writing to every customer of our Australian online store."],
+    who_affected: "Customers of the Scanlan Theodore Australian online store.",
+    notification: "The report says the retailer emailed every customer of its Australian online store.",
+    not_exposed: ["passwords", "credit_cards", "bank_account_numbers", "government_ids"],
+    data_notes: "The report says names, email addresses, phone numbers and postal addresses may have been exposed, along with how much customers spent and how many orders they placed. This is a news report quoting the company. The company's own notice has not been read."
+  },
+  "petsure": {
+    notice_link: NL14("PetSure cyber incident (updated 5 December 2026)", "https://www.petsure.com.au/petsure-cyber-incident"),
+    quotes: ["The unauthorised access was confined to a very small proportion of veterinary documentation held within the system, some of which contained customers' personal information."],
+    who_affected: "A limited number of customers whose vet documents were in the storage. PetSure has not said how many.",
+    notification: "PetSure says it has contacted potentially affected customers directly.",
+    data_notes: "PetSure says the information was mainly customer names and contact details (postal address, email address and phone number), and in a very small number of cases other details from documents sent in to start a claim. It says there is no evidence of access to its insurance platforms, policy records or customer portal accounts."
+  },
+  "maytronics": {
+    notice_link: NL14("Maytronics public notice (updated 4 December 2026)", "https://www.maytronics.com.au/public-notice-dec-2026/"),
+    quotes: ["Please note: No credit card or bank account information was involved.", "Username and salted and hashed password (accessed passwords are not in a readable form)"],
+    who_affected: "Maytronics customers. The company has not said how many.",
+    notification: "Maytronics asks customers with a password for the Maytronics One app, the MyDolphin app or another Maytronics platform to change it, and to change it anywhere else they used the same one.",
+    not_exposed: ["credit_cards", "bank_account_numbers"],
+    data_notes: "Maytronics lists name, email address, phone number and physical address; product, serial number, purchase and registration details and the Wi-Fi network name (not the Wi-Fi password); username and scrambled password; and order history."
+  },
+  "albury-wodonga-health": {
+    notice_link: NL14("Albury Wodonga Health: cyber security incident, 11 December update", "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health-december-11-update/"),
+    quotes: ["This online monitoring has now identified that data relating to Albury Wodonga Health has been published online by the unauthorised external party."],
+    who_affected: "Not yet known. The health service says it is investigating what data was involved and whose.",
+    notification: "The health service says it will give information and support to anyone whose personal information is found to be involved.",
+    data_notes: "The health service has not listed which details were involved. It says there is no disruption to patient care and patients should attend appointments as usual."
+  },
+  "sparky-direct": {
+    notice_link: NL14("Sparky Direct security notice", "https://www.sparkydirect.com.au/security-notice"),
+    quotes: ["Sparky Direct's own website and systems were not breached.", "We emailed about 17,300 affected customers, including people who had unsubscribed from our emails, and published this notice."],
+    who_affected: "About 17,300 customers. Sparky Direct says it emailed them on 3 December 2026.",
+    notification: "Sparky Direct says it emailed the affected customers, including people who had unsubscribed.",
+    not_exposed: ["passwords", "credit_cards", "bank_account_numbers", "physical_addresses", "phone_numbers"],
+    data_notes: "Sparky Direct lists email address, first name, order number and order total, and the city, state and part of the IP address the order was placed from. Names here means first names only."
+  },
+  "chung-wah-community-care": {
+    notice_link: NL14("Chung Wah Community Care: Information security incident notice, 2 December 2026", "https://chungwahcc.org.au/en/our-community/latest-news/information-security-incident-notice"),
+    quotes: ["Following an investigation conducted by our external service provider, approximately 4,000 personal records were identified as being involved in the incident."],
+    who_affected: "Clients and staff. About 4,000 personal records were involved.",
+    notification: "Chung Wah Community Care says it is notifying affected clients and has reported the incident to the privacy regulator.",
+    not_exposed: ["medicare_numbers", "passport_numbers", "drivers_licences", "bank_account_numbers"],
+    data_notes: "The notice does not list which details were in the records. It says My Aged Care numbers, Medicare numbers, NDIS numbers, passport details, driver's licence details, banking information, signatures and photographs were not involved. It says the records were accessed by automated programs operated by an external artificial intelligence company."
+  },
+  "murdoch-university": {
+    notice_link: NL14("Murdoch University: Cybersecurity incident, Turnitin (posted 2 December 2026)", "https://www.murdoch.edu.au/mymurdoch/announcements/cybersecurity-incident--turnitin"),
+    quotes: ["We currently understand that some Murdoch data has been compromised and are awaiting further details from Turnitin. Account passwords have not been compromised."],
+    who_affected: "Murdoch students and staff. The university has not said how many.",
+    notification: "The university asks students and staff to watch for phishing emails that mention Turnitin and to report concerns to its IT service desk.",
+    not_exposed: ["passwords"],
+    data_notes: "The university has not said which details were involved. It is waiting on Turnitin."
+  }
+});
 Object.assign(NOTICE, {
   "regional-australia-bank": {
     quote_source: Object.assign({}, ABC_LATEST, { label: "Regional Australia Bank statement, as quoted by ABC News" }),
