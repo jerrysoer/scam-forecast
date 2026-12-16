@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-14";
+const UPDATED = "2026-12-15";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -49,7 +49,7 @@ const EVENTS = [
   ev("boost-juice", "Boost Juice", "2026-12-10", "retail", C, X, ["names", "dates_of_birth", "genders", "email_addresses", "geographic_locations"], {
     aliases: ["Vibe Rewards", "Vibe", "Boost"], data_notes: "Postcode and state only, not full addresses.",
     summary: "Details of Vibe Rewards members were accessed through a third-party provider that has not been named." }),
-  ev("bunnings", "Bunnings", "2026-12-10", "retail", C, X, ["names", "email_addresses", "phone_numbers"], {
+  ev("bunnings", "Bunnings", "2026-12-10", "retail", C, X, ["names", "email_addresses", "phone_numbers", "physical_addresses", "purchase_history"], {
     aliases: ["Bunnings Warehouse"], affected_count_text: "Up to 70,000 customers", data_notes: "Phone numbers for some customers only.",
     summary: "Names, emails and some phone numbers of up to 70,000 customers were taken." }),
   ev("nab", "National Australia Bank", "2026-12-09", "finance", C, "none_reported", [], { aliases: ["NAB"],
@@ -345,6 +345,60 @@ EVENTS.push(
   ev("murdoch-university", "Murdoch University", "2026-12-02", "education", C, X, [], Object.assign({}, U, { aliases: ["Murdoch Uni", "Murdoch"], via_vendor: "Turnitin",
     summary: "The university says some Murdoch data was compromised in an incident at Turnitin, the outside assignment-checking service, and that it is waiting on details." }))
 );
+// Catch-up of 15 Dec 2026: read in a browser that day.
+const NL15 = (label, url) => Object.assign(NL(label, url), { verified_at: "2026-12-15" });
+const PRESS15 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-15" });
+const ABC15 = "https://www.abc.net.au/news/2026-12-15/nsw-tafe-cyber-security-saga-unauthorised-information-accessed/107503112";
+EVENTS.push(
+  ev("acnc", "Australian Charities and Not-for-profits Commission", "2026-12-14", "government", C, X, ["names", "email_addresses"], Object.assign({}, S0, { aliases: ["ACNC", "Charity Portal", "charities commission"],
+    affected_count_text: "352 Charity Portal records",
+    summary: "The charities regulator says the names and email addresses used to log in to its Charity Portal were accessed for 352 records, through an outside service provider." })),
+  ev("austin-health", "Austin Health", "2026-12-15", "health", C, X, [], Object.assign({}, U, { aliases: ["Austin Hospital", "Austin"],
+    date_precision: "month", date_label: "December 2026",
+    summary: "The Melbourne health service says it is responding to an incident involving unauthorised access to internal information. It has not yet said what information or whose." })),
+  ev("tafe-nsw", "TAFE NSW", "2026-12-15", "education", C, X, ["email_addresses", "usernames"], Object.assign({}, S0, { aliases: ["TAFE", "NSW TAFE"],
+    affected_count_text: "About 1,600 students and staff",
+    summary: "The NSW minister for TAFE says the email addresses and user IDs of about 1,600 students and staff were accessed by an outside party, and that there is no evidence so far the data was taken from TAFE systems." })),
+  ev("legal-aid-nsw", "Legal Aid NSW", "2026-12-15", "government", C, "unknown", [], Object.assign({}, U, { aliases: ["Legal Aid", "NSW Legal Aid"],
+    summary: "The NSW Government says a breach at Legal Aid NSW has been declared a major incident. Nobody has yet said what information was involved." })),
+  ev("nsw-police-website", "NSW Police Force (website service provider)", "2026-12-15", "government", C, "unknown", [], Object.assign({}, U, { aliases: ["NSW Police", "New South Wales Police"],
+    summary: "NSW Police says an outside service provider reachable through its website was breached, and that early inquiries indicate the details accessed relate to insurance matters." }))
+);
+Object.assign(NOTICE, {
+  "acnc": {
+    notice_link: NL15("ACNC: Unauthorised access to names and email addresses in 352 ACNC Charity Portal records, 14 December 2026", "https://www.acnc.gov.au/media/news/unauthorised-access-names-and-email-addresses-352-acnc-charity-portal-records"),
+    quotes: ["Investigations have confirmed unauthorised access to log in information from the ACNC Charity Portal covering the period 2 to 5 December 2026 through a third party service provider.", "We can confirm that no other information was accessed, and there has been no evidence identified that this information was copied or altered."],
+    who_affected: "People whose log in details are in 352 Charity Portal records, covering 2 to 5 December 2026.",
+    notification: "The ACNC says it has directly contacted those affected with the steps they should take.",
+    data_notes: "The ACNC lists the first and last name and the email address used to log in. It does not name the outside service provider."
+  },
+  "austin-health": {
+    notice_link: NL15("Austin Health: Cyber security incident", "https://www.austin.org.au/cyber-security-incident/"),
+    quotes: ["Austin Health is responding to a cyber security incident involving unauthorised access to internal information."],
+    who_affected: "Not yet known. Austin Health says it is reviewing the affected files to establish who has been impacted.",
+    notification: "Austin Health says it will contact affected individuals directly as further information becomes available.",
+    data_notes: "Austin Health has not said what information was taken. It says hospital services are not disrupted and patients should attend appointments as usual. The notice carries no date."
+  },
+  "tafe-nsw": {
+    quote_source: PRESS15("NSW minister for TAFE, as quoted by ABC News, 15 December 2026", ABC15),
+    quotes: ["At this stage, there is no evidence that any data has been taken from TAFE NSW systems."],
+    who_affected: "About 1,600 TAFE NSW students and staff.",
+    notification: "ABC News reports that TAFE NSW has notified the individuals affected, and that the system automatically changed their passwords.",
+    data_notes: "This is a news report quoting the minister. TAFE NSW's own notice has not been read. The minister said the information came from the student management system and did not appear to have been downloaded."
+  },
+  "legal-aid-nsw": {
+    quote_source: PRESS15("NSW Government spokesperson, as quoted by ABC News, 15 December 2026", ABC15),
+    quotes: ["a major incident by the NSW Chief Cyber Security Officer"],
+    who_affected: "Not yet known.",
+    data_notes: "This is a news report quoting a NSW Government spokesperson. Legal Aid NSW's own notice has not been read, and nobody has yet said what information was accessed or whose."
+  },
+  "nsw-police-website": {
+    quote_source: PRESS15("NSW Police spokesperson, as quoted by ABC News, 15 December 2026", ABC15),
+    quotes: ["While inquiries are ongoing, initial investigations indicate the details accessed relate to insurance matters,"],
+    who_affected: "Not yet known.",
+    data_notes: "This is a news report quoting a NSW Police spokesperson. Police have not named the service provider or said whose details were accessed."
+  }
+});
 Object.assign(NOTICE, {
   "mind-australia": {
     notice_link: NL14("Mind Australia: Notice for service users, cyber security incident (update of 14 December 2026)", "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident"),
@@ -557,14 +611,14 @@ Object.assign(NOTICE["australia-post"], {
 // Read in a browser on 12 Dec 2026: these three sites refuse scripted access.
 const READ = (label, url) => Object.assign(NL(label, url), { verified_at: "2026-12-12" });
 NOTICE["bunnings"] = Object.assign(NOTICE["bunnings"] || {}, {
-  notice_link: READ("Bunnings notice", "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach"), quote_source: null,
-  not_exposed: ["passwords", "dates_of_birth", "credit_cards", "financial_transactions"],
-  quotes: ["The information accessed was limited to names, email addresses and telephone numbers. Importantly, no passwords, dates of birth, credit card details or transaction information were accessed."],
-  affected_count_text: "About 70,000 customer and supplier records in Australia and New Zealand",
-  summary: "Names, email addresses and some phone numbers in about 70,000 customer and supplier records were accessed.",
-  who_affected: "Customers and suppliers in Australia and New Zealand with accounts on Bunnings websites, the Retail and PowerPass app or some supplier systems.",
-  notification: "Bunnings says it is contacting affected customers and suppliers directly, and is also contacting people who were not affected.",
-  data_notes: "Phone numbers were included in some cases only. Bunnings says it has no evidence the information has been misused."
+  notice_link: Object.assign(NL("Wesfarmers ASX announcement with the Bunnings media release, 14 December 2026", "https://announcements.asx.com.au/asxpdf/20261214/pdf/077tgskq4ffnhr.pdf"), { verified_at: "2026-12-15" }), quote_source: null,
+  not_exposed: ["passwords", "dates_of_birth", "credit_cards"],
+  quotes: ["At this stage, we understand that customer information accessed includes names, addresses, email addresses and telephone numbers, as well as order information. No dates of birth, passwords or credit card details were accessed."],
+  affected_count_text: "About 70,000 records in the first incident. Not yet known for the online order systems",
+  summary: "Bunnings has reported two linked incidents. Names, email addresses and some phone numbers in about 70,000 customer and supplier records were accessed, and then names, addresses, emails, phone numbers and order information from its online order systems.",
+  who_affected: "Customers and suppliers in Australia and New Zealand with Bunnings accounts, and customers who ordered through Bunnings websites, apps or Bunnings Marketplace. Bunnings says it is working to confirm how many customers the second incident affects.",
+  notification: "Bunnings says it is contacting affected customers and suppliers directly, and points customers to its data breach page for updates.",
+  data_notes: "On 10 December Bunnings said about 70,000 customer and supplier records were accessed, limited to names, email addresses and, in some cases, phone numbers. On 14 December it said its investigation had found further access to its online order systems, adding addresses and order information. It says the two incidents involve different systems but appear to share the same root cause, and that stores and online shopping are not disrupted."
 });
 NOTICE["nab"] = Object.assign(NOTICE["nab"] || {}, {
   notice_link: READ("NAB statement", "https://www.nab.com.au/news/nab-updates/service-disruption-update"),
