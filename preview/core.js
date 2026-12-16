@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-15";
+const UPDATED = "2026-12-16";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -635,6 +635,41 @@ NOTICE["qld-national-parks"] = Object.assign(NOTICE["qld-national-parks"] || {},
   notification: "The department emailed some customers on 11 November 2026 and published a formal notice on 26 November.",
   data_notes: "Home addresses were possibly included. Booking details cover the reference, park, travel dates, party size, cost and payment status."
 });
+/* Sweep of 16 Dec 2026 (Sydney). Every source below was read in full on 16 December and is a news report; no company page was read. */
+const PRESS16 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-16" });
+const YOTPO16 = PRESS16("SmartCompany, 16 December 2026: Yotpo breach exposes customer data for Rip Curl, Purebaby, Antler and more", "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/");
+EVENTS.push(
+  ev("kmd-brands", "KMD Brands (Rip Curl, Kathmandu, Oboz)", "2026-12-16", "retail", C, X, ["names", "email_addresses", "physical_addresses"], Object.assign({}, S0, { aliases: ["Rip Curl", "Kathmandu", "Oboz", "KMD"], via_vendor: "Yotpo",
+    summary: "KMD Brands, which owns Rip Curl, Kathmandu and Oboz, has told customers their names, email addresses and postal addresses were exposed in a breach at its review and loyalty provider Yotpo. It says passwords and payment details were not affected." })),
+  ev("purebaby", "Purebaby", "2026-12-16", "retail", C, X, ["names", "email_addresses", "phone_numbers", "purchase_history"], Object.assign({}, S0, { aliases: ["Pure Baby"], via_vendor: "Yotpo",
+    summary: "The baby clothing retailer has told shoppers their names, email addresses, phone numbers and order details were exposed in a breach at its review provider Yotpo." })),
+  ev("antler", "Antler Australia", "2026-12-16", "retail", C, X, ["names", "email_addresses", "phone_numbers"], Object.assign({}, S0, { aliases: ["Antler"], via_vendor: "Yotpo",
+    summary: "The luggage brand's Australian arm has linked a customer data exposure to a breach at its review provider Yotpo, including names, email addresses and phone numbers." })),
+  ev("sportscraft", "Sportscraft", "2026-12-16", "retail", C, X, ["names", "email_addresses", "phone_numbers"], Object.assign({}, S0, { aliases: [], via_vendor: "Yotpo",
+    summary: "The fashion retailer says it has switched off its Yotpo services after a breach at the review provider. Reports say names, email addresses and phone numbers may be involved." })),
+  ev("universal-store", "Universal Store", "2026-12-11", "retail", C, "unknown", [], Object.assign({}, U, { aliases: ["Perfect Stranger", "Thrills", "Worship"],
+    summary: "The ASX-listed retailer told the market that an unauthorised outside party accessed a database holding personal information of customers and employees. It has not said what information, or how many people." }))
+);
+Object.assign(NOTICE, {
+  "kmd-brands": { quote_source: YOTPO16, quotes: [], who_affected: "Customers of KMD Brands labels. The number has not been given.",
+    not_exposed: ["passwords", "credit_cards"], notification: "SmartCompany reports KMD Brands has told customers about the exposure.",
+    data_notes: "This is a news report. SmartCompany says KMD Brands reported names, email addresses and postal addresses and said passwords and payment details were not affected. No KMD Brands notice has been read." },
+  "purebaby": { quote_source: YOTPO16, quotes: [], who_affected: "Purebaby shoppers. The number has not been given.",
+    notification: "SmartCompany reports Purebaby has notified shoppers.",
+    data_notes: "This is a news report. It says Purebaby's notice listed names, email addresses, phone numbers and order details and reportedly did not include financial information. No Purebaby notice has been read." },
+  "antler": { quote_source: YOTPO16, quotes: [], who_affected: "Antler Australia customers. The number has not been given.",
+    data_notes: "This is a news report. It lists names, email addresses and phone numbers for Antler. No Antler notice has been read." },
+  "sportscraft": { quote_source: YOTPO16, quotes: [], who_affected: "Sportscraft customers. The number has not been given.",
+    data_notes: "This is a news report. The data types shown are from The Nightly's list and SmartCompany's reporting, not from a Sportscraft notice, which has not been read." },
+  "universal-store": { quote_source: PRESS16("SmartCompany, 16 December 2026: Universal Store confirms data breach involving customers and employees (reporting its ASX statement)", "https://www.smartcompany.com.au/retail/universal-store-confirms-data-breach-involving-customers-and-employees/"), quotes: [],
+    who_affected: "Customers and employees. Universal Store has not said how many.",
+    notification: "SmartCompany reports the company is contacting affected customers and employees as a precaution and has told the OAIC and the Australian Cyber Security Centre.",
+    incident_start: "2026-12-11",
+    data_notes: "This is a news report on the company's ASX statement; the filing itself has not been read. The company says it became aware on 11 December. It has not said what was in the database or whether data was taken, and SmartCompany says it is unclear whether this is linked to the Yotpo breach. The company says stores and online sites are trading normally." }
+});
+NOTICE["australia-post"] = Object.assign(NOTICE["australia-post"] || {}, { attacker_claims: "A seller has advertised what is said to be the Australia Post customer database for sale, claiming about 6.8 million unique email addresses and more than 3.4 million records with names, emails and phone numbers. These are the seller's claims. The ABC reports Australia Post says it is investigating the claims with authorities, and that it checked sample data in the listing." });
+NOTICE["nsw-police-website"] = Object.assign(NOTICE["nsw-police-website"] || {}, {
+  data_notes: "This is a news report quoting a NSW Police spokesperson. Police have not named the service provider or said whose details were accessed. SmartCompany's 16 December live update reports the NSWPF Community and GunSafe portals were taken offline as a precaution while police work with a technology vendor; it does not say what data was involved." });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
