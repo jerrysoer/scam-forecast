@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-15";
+const UPDATED = "2026-12-17";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -634,6 +634,100 @@ NOTICE["qld-national-parks"] = Object.assign(NOTICE["qld-national-parks"] || {},
   who_affected: "People who made a booking in the 12 months before 11 November 2026, or who hold a booking in the 12 months after it.",
   notification: "The department emailed some customers on 11 November 2026 and published a formal notice on 26 November.",
   data_notes: "Home addresses were possibly included. Booking details cover the reference, park, travel dates, party size, cost and payment status."
+});
+/* Sweep of 17 Dec 2026 (Sydney). Sources were fetched on 17 December. Where a company's own page could not be reached, the source is a news report quoting the company and is labelled so. */
+const PRESS17 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-17" });
+const ABC_YOTPO = "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614";
+const SC_YOTPO = "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/";
+const ABC_NSW16 = "https://www.abc.net.au/news/2026-12-16/nsw-ai-threat-legal-aid-nsw-police-cyber-attack/107505080";
+const YOTPO_RETAILERS = [
+  ["kathmandu", "Kathmandu", ["KMD Brands"], "Kathmandu has told customers their personal details may have been accessed."],
+  ["rip-curl", "Rip Curl", ["KMD Brands"], "Rip Curl is named as affected."],
+  ["lskd", "LSKD", ["Club LSKD", "LKSD"], "LSKD has said some of its customer data was accessed without authorisation."],
+  ["saba", "SABA", ["Saba"], "SABA has emailed affected customers."],
+  ["sportscraft", "Sportscraft", [], "Sportscraft is named as affected."],
+  ["jag", "JAG", [], "JAG is named as affected."],
+  ["decjuba", "Decjuba", [], "Decjuba is named as affected."],
+  ["alpha-h", "Alpha-H", ["Alpha H"], "Alpha-H is named as affected."],
+  ["purebaby", "Purebaby", ["Pure Baby"], "Purebaby is named as affected."],
+  ["antler", "Antler", ["Antler Australia"], "Antler is named as affected."],
+  ["volcom", "Volcom", ["Authentic Brands"], "Volcom is named as affected."]
+];
+for (const [id, company, aliases, line] of YOTPO_RETAILERS) {
+  EVENTS.push(ev(id, company, "2026-12-16", "retail", C, X, ["names", "email_addresses", "phone_numbers", "purchase_history"], {
+    aliases, via_vendor: "Yotpo", sources: [],
+    summary: "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached." }));
+  NOTICE[id] = {
+    quote_source: PRESS17("Yotpo CEO, as quoted by ABC News, 17 December 2026", ABC_YOTPO),
+    quotes: ["Depending on the merchant, it may include shopper names, email addresses, phone numbers, and order and product details."],
+    who_affected: "Shoppers who placed orders with " + company + " through a site that uses Yotpo. " + company + " has not said how many.",
+    not_exposed: ["credit_cards", "bank_account_numbers", "passwords"],
+    data_notes: "This is a news report quoting Yotpo, not a notice from " + company + ". " + line + " The data types are Yotpo's general list and may differ for this retailer. ABC reports Yotpo says no credit card details, bank details or passwords were stolen. Yotpo says it became aware of third-party claims of access on 10 December and that the access was contained as of 14 December."
+  };
+}
+NOTICE["lskd"].quotes = ["As part of this incident, certain LSKD customer data was accessed without authorisation."];
+NOTICE["lskd"].data_notes += " ABC reports LSKD says credit card and banking information, and shipping and billing addresses, were not accessed.";
+EVENTS.push(
+  ev("universal-store", "Universal Store", "2026-12-16", "retail", C, "unknown", [], { aliases: ["Perfect Stranger", "THRILLS", "Worship"], data_types_unspecified: true, sources: [],
+    summary: "The fashion retailer told the ASX that an outside party accessed a database holding personal information of customers and employees. It has not said what information was in it, whether any was taken, or how many people are affected." }),
+  ev("origin-energy-portal", "Origin Energy (online customer portal)", "2026-12-16", "energy", C, X, ["names", "physical_addresses", "phone_numbers"], { aliases: ["Origin Energy", "Origin"], sources: [],
+    summary: "Origin Energy told the market it found unauthorised access to customer information through its online portal. It is a separate incident from the 1Bill one disclosed on 14 December, and the full scope is still being investigated." }),
+  ev("meaa", "Media, Entertainment and Arts Alliance (MEAA)", "2026-12-16", "union", C, X, [], { aliases: ["MEAA", "Media Entertainment and Arts Alliance"], data_types_unspecified: true, sources: [],
+    summary: "The union says a technology provider that connects some of its information systems had a cyber incident, and that this appears to include some member details. It has not said which details or how many members." }),
+  ev("corrective-services-nsw", "Corrective Services NSW", "2026-12-16", "government", C, X, [], { aliases: ["CSNSW", "Just Connect", "NSW Corrective Services"], data_types_unspecified: true, sources: [],
+    affected_count_text: "About 550,000 unique records (not necessarily that many people)",
+    summary: "The NSW Minister for Corrections says someone accessed information about current and former offenders held in Just Connect, the online system for booking visits and appointments. He says no visitor, victim or staff information was compromised." })
+);
+Object.assign(NOTICE, {
+  "universal-store": {
+    quote_source: PRESS17("Universal Store ASX statement, as reported by SmartCompany, 16 December 2026", "https://www.smartcompany.com.au/retail/universal-store-confirms-data-breach-involving-customers-and-employees/"),
+    quotes: ["We sincerely apologise for any concern caused by this incident"],
+    who_affected: "Customers and employees. Universal Store has not said how many.",
+    notification: "SmartCompany reports Universal Store has told the Office of the Australian Information Commissioner and the Australian Cyber Security Centre, and is contacting affected customers and employees as a precaution.",
+    data_notes: "This is a news report on the company's ASX statement. The company's own notice has not been read. It says it became aware on 11 December, and that stores and online shopping are trading normally. SmartCompany says it is not clear whether this is linked to the Yotpo breach."
+  },
+  "origin-energy-portal": {
+    quote_source: PRESS17("Origin Energy statement to the market, as reported by SmartCompany, 16 December 2026", "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-16/"),
+    quotes: [],
+    who_affected: "Origin customers with an online portal account. Origin has not said how many.",
+    contact_rule: { text: "SmartCompany reports Origin urges customers to watch for suspicious emails, texts and calls." },
+    data_notes: "This is a news report; Origin's own ASX filing was not read. SmartCompany reports names, addresses and phone numbers were potentially exposed, that the full scope is still being investigated, and that Origin has secured the affected system. It is separate from the 1Bill incident (14 December) and from the July incident."
+  },
+  "meaa": {
+    quote_source: PRESS17("MEAA email to members, as reported by Cyber Daily, 16 December 2026", "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted"),
+    quotes: ["MEAA is investigating a cyber incident involving a technology provider which connects some information systems used by MEAA,", "this appears to include some member details."],
+    who_affected: "MEAA members. The union has not said how many.",
+    notification: "MEAA emailed members on 16 December. It says it has disabled access to the technology provider's systems.",
+    contact_rule: { text: "MEAA urges members to be wary of unexpected emails or text messages and suspicious links." },
+    data_notes: "This is a news report quoting the union's member email. MEAA says, on the provider's advice, that its membership database, member portals and ongoing payment systems were not affected. It has not named the provider. Cyber Daily's own inference about the cause is not confirmed by MEAA."
+  },
+  "corrective-services-nsw": {
+    quote_source: PRESS17("NSW Minister for Corrections, as reported by Cyber Daily, 17 December 2026", "https://www.cyberdaily.au/security/14608-corrective-services-nsw-visitor-system-impacted-by-data-breach-major-incident-declared"),
+    quotes: ["no visitor, victim or staff information has been compromised as part of this breach."],
+    who_affected: "Current and former offenders, including people since released. Not everyone's record is necessarily a separate person.",
+    notification: "The minister has not said whether those affected have been contacted. Cyber Security NSW has declared a major cyber incident.",
+    data_notes: "This is a news report quoting a ministerial statement of 16 December. The report does not list the data types. It says there is no indication that residential addresses were accessed. The affected system was taken offline and restored with the affected parts disabled."
+  }
+});
+/* Updates to incidents already tracked */
+Object.assign(NOTICE["woolworths"], {
+  notice_link: Object.assign({}, NOTICE["woolworths"].notice_link, { verified_at: "2026-12-17" }),
+  quotes: NOTICE["woolworths"].quotes.concat(["Credit card information was not accessed.", "our online services will not be restored until the new year."]),
+  attacker_claims: "ABC News reports a seller is advertising a dataset it says covers 10.3 million Woolworths customers, and that other people say they have seen exposed Woolworths data. Woolworths says these reports are \"unverified\" but part of its investigation. None of this is confirmed.",
+  notes: "Woolworths is investigating a further attack after the first incident announced on 4 December, and shut its online retail operations as a precaution. In its 16 December letter it says online services will not be restored until the new year. ABC News reports it obtained an interim injunction in the NSW Supreme Court restricting anyone from accessing or sharing the stolen data."
+});
+NOTICE["woolworths"].service_impact = Object.assign({}, NOTICE["woolworths"].service_impact, { as_of: "2026-12-17",
+  note: NOTICE["woolworths"].service_impact.note + " Woolworths says some Woolworths and Big W products can be delivered through DoorDash in the meantime." });
+NOTICE["woolworths"].data_notes += " Woolworths' 16 December letter says it is unable to give more information about the data while its systems are offline and the criminal investigation continues.";
+NOTICE["david-jones"].data_notes += " On 16 December SmartCompany reported David Jones as also named in the Yotpo breach, listing names, email addresses and product purchases, and says it is separate from the earlier breach. David Jones says it has contacted affected customers directly.";
+NOTICE["legal-aid-nsw"] = Object.assign(NOTICE["legal-aid-nsw"], {
+  quote_source: PRESS17("Legal Aid NSW chief executive, as quoted by ABC News, 16 December 2026", ABC_NSW16),
+  quotes: ["a major incident by the NSW Chief Cyber Security Officer", "Unfortunately, it was human error."],
+  data_notes: "This is a news report quoting the chief executive. ABC reports a staff member took a phone call from someone posing as an IT helpdesk worker, who gained remote access, and that documents on Legal Aid NSW computers were accessed. The chief executive could not say what the documents contained or how many there were. Affected people will be contacted."
+});
+NOTICE["nsw-police-website"] = Object.assign(NOTICE["nsw-police-website"], {
+  quote_source: PRESS17("NSW Police, as reported by ABC News, 16 December 2026", ABC_NSW16),
+  data_notes: "This is a news report. ABC reports a third-party provider linked to the force's website was breached and a small number of documents were exported. The NSW Police Community Portal and GunSafe Portal were taken offline, so some online reporting and permit services are unavailable. Police have not said whose details were accessed."
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
