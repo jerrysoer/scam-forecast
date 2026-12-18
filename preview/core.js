@@ -756,17 +756,18 @@ NOTICE["bonds"].data_notes += " ABC reports Bonds has disabled product reviews w
 EVENTS.push(
   ev("klevo-flywallet", "Klevo Group (Fly Wallet)", "2026-12-17", "finance", C, X, [], { aliases: ["Klevo", "FlyWallet", "Fly Wallet", "KLV"], data_types_unspecified: true, sources: [],
     affected_count_text: "About 1,800 Australian users",
-    summary: "Klevo told the ASX of a potential breach at a company that supplies its subsidiary Fly Wallet, which provides white-label virtual Mastercards. About 1,800 Australian users may be affected. It says personal details and card tokens were involved, and that the tokens were replaced." }),
+    summary: "Klevo told the ASX of a potential breach at a company that supplies its subsidiary Fly Wallet, which provides white-label virtual Mastercards. About 1,800 Australian users may be affected. It says contact details and card tokens may have been exposed, and that the tokens were replaced." }),
   ev("surf-life-saving", "Surf Life Saving", "2026-12-15", "sport", C, "none_reported", [], { aliases: ["Surf Life Saving Australia", "SLSA", "Surfguard"], sources: [],
     summary: "The organisation says it detected irregular login activity on its membership and admin website on 15 December and asked members to change their passwords. It says no personal information was accessed." })
 );
 Object.assign(NOTICE, {
   "klevo-flywallet": {
-    quote_source: PRESS18("SmartCompany live update on Klevo Group's ASX warning, 18 December 2026", SC_CRISIS),
-    quotes: [],
-    who_affected: "About 1,800 Australian Fly Wallet users.",
-    not_exposed: ["passwords"],
-    data_notes: "This is a news report on Klevo's ASX announcement of 17 December, not the announcement itself. SmartCompany reports Klevo says personal details and card tokens were exposed, the affected tokens were replaced, and no passwords, card numbers or PINs were disclosed. Klevo calls the breach 'potential' and the supplier has not been named in the report."
+    notice_link: Object.assign(NL("Klevo Group ASX announcement: Notification of potential data breach, 17 December 2026", "https://announcements.asx.com.au/asxpdf/20261217/pdf/077zb8s4fbchtb.pdf"), { verified_at: "2026-12-18" }),
+    quotes: ["No card numbers, PINs, passwords or identity documents were involved, and the systems of Klevo and Fly Wallet were not affected."],
+    who_affected: "About 1,800 Fly Wallet customers in Australia.",
+    notification: "Klevo says affected customers and the relevant regulator have been notified.",
+    not_exposed: ["credit_cards", "passwords", "government_ids"],
+    data_notes: "Klevo says the incident was at a third-party service provider to Fly Wallet and may have exposed contact details and card tokens. It says the affected card tokens have been replaced and card programs operate as normal. It does not name the provider or list which contact details."
   },
   "surf-life-saving": {
     quote_source: PRESS18("Surf Life Saving, as quoted by ABC News, 17 December 2026", ABC_JOBS17),
