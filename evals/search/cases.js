@@ -32,7 +32,7 @@ module.exports = [
   ["wool", ["Woolworths"], "partial"], ["bunn", ["Bunnings"], "partial"], ["monash", ["Monash IVF"], "partial"], ["regis", ["Regis Healthcare"], "partial"],
   ["tfe", [TFE], "partial"], ["origin energy", ["Origin Energy"], "partial"], ["crown resort", ["Crown Resorts"], "partial"], ["snowys", [SNOW], "partial"],
   // more than one right answer
-  ["vibe", [TFE, "Boost Juice"], "several"], ["queensland", [QDJ, QNP, "Queensland Parliament", "QRIDA", "Energy Queensland (Yurika Metering)"], "several"], ["rewards", ["Woolworths", "Boost Juice", "Crown Resorts", "David Jones"], "several"], ["origin", ["Origin Energy", "1Bill (Origin Energy)"], "several"],
+  ["vibe", [TFE, "Boost Juice"], "several"], ["queensland", [QDJ, QNP, "Queensland Parliament", "QRIDA", "Energy Queensland (Yurika Metering)"], "several"], ["rewards", ["Woolworths", "Boost Juice", "Crown Resorts", "David Jones"], "several"], ["origin", ["Origin Energy", "1Bill (Origin Energy)", "Origin Energy (online customer portal)"], "several"],
   ["australia bank", [NAB, RAB], "several"],
   // extra words around the name
   ["woolworths rewards", ["Woolworths"], "extra words"], ["bunnings warehouse", ["Bunnings"], "extra words"], ["nab bank", [NAB], "extra words"],
