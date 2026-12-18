@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-17";
+const UPDATED = "2026-12-18";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -728,6 +728,58 @@ NOTICE["legal-aid-nsw"] = Object.assign(NOTICE["legal-aid-nsw"], {
 });
 NOTICE["nsw-police-website"] = Object.assign(NOTICE["nsw-police-website"], {
   data_notes: "This is a news report quoting a NSW Police spokesperson. On 16 December ABC News reported that a third-party provider linked to the force's website was breached and a small number of documents were exported. The NSW Police Community Portal and GunSafe Portal were taken offline, so some online reporting and permit services are unavailable. Police have not said whose details were accessed."
+});
+/* Sweep 18 December 2026 */
+const PRESS18 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-18" });
+const ABC_JOBS17 = "https://www.abc.net.au/news/2026-12-17/jobs-report-test-asx-woolworths-boss-speaks/107509740";
+const ABC_VIC17 = "https://www.abc.net.au/news/2026-12-17/health-service-hacks-victoria-inevitable-cybersecurity-experts/107509898";
+const SC_CRISIS = "https://www.smartcompany.com.au/information-technology/australia-cyber-crisis-albanese-national-cabinet-latest-updates-woolworths-yotpo-more/";
+for (const [id, company, aliases, line] of [
+  ["bonds", "Bonds", ["Bonds Australia", "Hanes Australasia"], "Bonds says names, email addresses and phone numbers may be involved."],
+  ["billini", "Billini", [], "Billini is named as affected."],
+  ["bras-n-things", "Bras n Things", ["Bras N Things"], "Bras n Things is named as affected."]
+]) {
+  EVENTS.push(ev(id, company, "2026-12-17", "retail", C, X, ["names", "email_addresses", "phone_numbers", "purchase_history"], {
+    aliases, via_vendor: "Yotpo", sources: [],
+    summary: "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached." }));
+  NOTICE[id] = {
+    quote_source: PRESS18("Yotpo CEO, as quoted by ABC News, 17 December 2026", ABC_YOTPO),
+    quotes: ["Depending on the merchant, it may include shopper names, email addresses, phone numbers, and order and product details."],
+    who_affected: "Shoppers who placed orders with " + company + " through a site that uses Yotpo. " + company + " has not said how many.",
+    not_exposed: ["credit_cards", "bank_account_numbers", "passwords"],
+    data_notes: "This is a news report quoting Yotpo, not a notice from " + company + ". " + line + " The data types are Yotpo's general list and may differ for this retailer. ABC reports Yotpo says no credit card details, bank details or passwords were stolen. The date shown is when " + company + " was first named in the reports we read. SmartCompany (18 December) also lists it among retailers that told customers."
+  };
+}
+NOTICE["bonds"].quotes = ["Bonds' internal systems, including its website and payment systems, have not been affected."];
+NOTICE["bonds"].quote_source = PRESS18("Bonds, as quoted by ABC News, 17 December 2026", ABC_YOTPO);
+NOTICE["bonds"].data_notes += " ABC reports Bonds has disabled product reviews while it reviews Yotpo's security.";
+EVENTS.push(
+  ev("klevo-flywallet", "Klevo Group (Fly Wallet)", "2026-12-17", "finance", C, X, [], { aliases: ["Klevo", "FlyWallet", "Fly Wallet", "KLV"], data_types_unspecified: true, sources: [],
+    affected_count_text: "About 1,800 Australian users",
+    summary: "Klevo told the ASX of a potential breach at a company that supplies its subsidiary Fly Wallet, which provides white-label virtual Mastercards. About 1,800 Australian users may be affected. It says personal details and card tokens were involved, and that the tokens were replaced." }),
+  ev("surf-life-saving", "Surf Life Saving", "2026-12-15", "sport", C, "none_reported", [], { aliases: ["Surf Life Saving Australia", "SLSA", "Surfguard"], sources: [],
+    summary: "The organisation says it detected irregular login activity on its membership and admin website on 15 December and asked members to change their passwords. It says no personal information was accessed." })
+);
+Object.assign(NOTICE, {
+  "klevo-flywallet": {
+    quote_source: PRESS18("SmartCompany live update on Klevo Group's ASX warning, 18 December 2026", SC_CRISIS),
+    quotes: [],
+    who_affected: "About 1,800 Australian Fly Wallet users.",
+    not_exposed: ["passwords"],
+    data_notes: "This is a news report on Klevo's ASX announcement of 17 December, not the announcement itself. SmartCompany reports Klevo says personal details and card tokens were exposed, the affected tokens were replaced, and no passwords, card numbers or PINs were disclosed. Klevo calls the breach 'potential' and the supplier has not been named in the report."
+  },
+  "surf-life-saving": {
+    quote_source: PRESS18("Surf Life Saving, as quoted by ABC News, 17 December 2026", ABC_JOBS17),
+    quotes: ["irregular login activity"],
+    who_affected: "Members with a login to the membership and admin website. Surf Life Saving says no personal information was accessed.",
+    notification: "Members were asked to change their passwords.",
+    data_notes: "This is a news report in an ABC live blog quoting the organisation. ABC reports the activity was detected on Tuesday 15 December. The organisation's own notice has not been read."
+  },
+  "cabrini-health": {
+    quote_source: PRESS18("Cabrini Health, as quoted by ABC News, 17 December 2026", ABC_VIC17),
+    quotes: ["We are aware that data associated with this incident has been published online"],
+    data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
+  }
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
