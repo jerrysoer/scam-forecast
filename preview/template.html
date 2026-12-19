@@ -53,6 +53,11 @@ h1 { font: 900 34px/0.95 var(--display); letter-spacing: -0.02em; text-transform
 .theme { flex: none; min-height: 40px; min-width: 52px; padding: 0 10px; border: 1.5px solid var(--ink); font: 600 14px/1 var(--label); white-space: nowrap; transition: background-color 160ms ease-out, color 160ms ease-out; }
 @media (hover: hover) { .theme:hover { background: var(--ink); color: var(--paper); } }
 .tagline { font: 600 17px/1.2 var(--label); margin-top: 6px; }
+.cc { display: inline-flex; margin-right: 8px; vertical-align: middle; }
+.cc button { min-height: 36px; padding: 0 10px; border: 1.5px solid var(--ink); background: none; color: var(--ink); font: 600 15px/1 var(--label); cursor: pointer; transition: background-color 160ms ease-out, color 160ms ease-out; }
+.cc button + button { border-left: none; }
+.cc button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #meta-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--ink); font: 500 14px/1.3 var(--label); font-variant-numeric: tabular-nums; }
 
 main { padding-bottom: 40px; }
@@ -205,7 +210,7 @@ footer strong { color: var(--ink); }
 <div class="mast-wrap">
 <header class="mast">
   <div class="mast-row"><h1>Scam Forecast</h1><button type="button" class="theme" id="theme-toggle" aria-label="Switch to dark mode">Dark</button></div>
-  <p class="tagline"><span id="country-name">Australia</span> · after a data breach, the scams to expect</p>
+  <p class="tagline"><span class="cc" role="group" aria-label="Country"><button type="button" data-cc="US" aria-pressed="false">US</button><button type="button" data-cc="AU" aria-pressed="true">Australia</button></span><span class="sr" id="country-name">Australia</span> · after a data breach, the scams to expect</p>
 </header>
 <p id="meta-line"></p>
 </div>
@@ -283,9 +288,10 @@ footer strong { color: var(--ink); }
 <footer>
   <p><strong>General information, not legal or security advice.</strong> Always check the company's own notice.</p>
   <details class="more about"><summary>About this data</summary><div class="more-body">
-    <p><strong>Test build.</strong> Ten incidents have been checked against the company's own notice and seven more against a news report quoting the company. The rest come from one news source. The steps link to agency home pages, not to specific guidance pages.</p>
+    <p data-country="US" hidden>US incidents are read from state attorney-general breach filings and each company's own notice letter, on the date shown in each entry's notes. Counts appear only where a filing states them; Washington's list gives residents of that state only. The US steps link to agency and credit-bureau pages.</p>
+    <p data-country="AU"><strong>Test build.</strong> Ten incidents have been checked against the company's own notice and seven more against a news report quoting the company. The rest come from one news source. The steps link to agency home pages, not to specific guidance pages.</p>
     <p>An incident missing from this list does not mean it did not happen.</p>
-    <p>Incident list compiled from <a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" target="_blank" rel="noopener">The Nightly</a>, summarised in our own words. Breach cross-references from <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a> (CC BY 4.0).</p>
+    <p data-country="AU">Incident list compiled from <a href="https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" target="_blank" rel="noopener">The Nightly</a>, summarised in our own words. Breach cross-references from <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a> (CC BY 4.0).</p>
     <p>Nothing you pick, tick or paste leaves this page. <a href="privacy.html">Privacy</a>. The Claude and ChatGPT connector is not live in this test build.</p>
   </div></details>
 </footer>

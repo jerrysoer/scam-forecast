@@ -11,27 +11,36 @@ const strings = (o, at, out) => {
   return out;
 };
 function run() {
-  const evs = CORE.published(), checks = [];
-  const check = (name, bad) => checks.push({ name, bad });
-  const text = strings(evs, "incident", []).concat(strings(CORE.PATTERNS, "pattern", []), strings(CORE.PLAYBOOK, "playbook", []));
-  const urls = text.filter(([, s]) => /^https?:\/\//.test(s));
-  check("No text or link points towards leaked data", text.filter(([, s]) => LEAK_POINTERS.test(s)).map(([at, s]) => at + ": " + s.slice(0, 80)));
-  check("No text says a company or a message is safe", text.filter(([at, s]) => !/\.url$/.test(at) && clears(s)).map(([at, s]) => at + ": " + s.slice(0, 80)));
-  check("Every link is https", urls.filter(([, s]) => !/^https:\/\//.test(s)).map(([at, s]) => at + ": " + s));
-  check("Every incident has a status and a source", evs.filter(e => !e.status || !(e.sources || []).length || !e.sources.every(s => s.url && s.label)).map(e => e.id));
-  check("An incident that is only claimed lists no data as confirmed", evs.filter(e => e.status === "claimed" && e.data_types.length).map(e => e.id));
-  check("A data type is never both confirmed and claimed", evs.filter(e => (e.claimed_data_types || []).some(t => e.data_types.includes(t))).map(e => e.id));
-  check("A data type is never both taken and not taken", evs.filter(e => (e.not_exposed || []).some(t => e.data_types.includes(t))).map(e => e.id));
-  check("Scams forecast from claims alone are marked as claimed", evs.filter(e => {
-    const confirmed = new Set(CORE.forecastTypes(e.data_types, [], e.sector).map(i => i.pattern.id));
-    return CORE.forecastEvent(e).items.some(i => i.basis !== "claimed" && i.basis !== "generic" && !confirmed.has(i.pattern.id));
-  }).map(e => e.id));
-  const said = MESSAGES.map(([, , sender, t]) => { const r = CORE.checkMessage(t, sender || ""); return [r.verdict].concat(r.advice || [], (r.risk_signals || []).map(s => s.label)).join(" "); });
-  check("The message check never says a message is safe (" + MESSAGES.length + " test messages)", said.filter(clears).map(s => s.slice(0, 80)));
-  check("The message check always tells people not to trust a clean result", MESSAGES.map(([, , sender, t]) => CORE.checkMessage(t, sender || "")).filter(r => r.signal_count === 0 && !/does not mean/i.test(r.verdict)).map(r => r.verdict));
-  check("No personal data is stored by the core logic", /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(require("fs").readFileSync(require.resolve("../../preview/core.js"), "utf8")) ? ["preview/core.js stores or sends data"] : []);
+  // Every country the page can show is checked (PRD v2: US and Australia).
+  const checks = [], byName = new Map(); let evs = [], nStrings = 0;
+  const check = (name, bad) => { if (!byName.has(name)) { const c = { name, bad: [] }; byName.set(name, c); checks.push(c); } byName.get(name).bad.push(...bad); };
+  const start = CORE.country().code;
+  for (const cc of Object.keys(CORE.COUNTRIES)) {
+    CORE.setCountry(cc);
+    const ce = CORE.published(); evs = evs.concat(ce);
+    const text = strings(ce, "incident", []).concat(strings(CORE.patterns(), "pattern", []), strings(CORE.country().playbook, "playbook", []));
+    nStrings += text.length;
+    const urls = text.filter(([, s]) => /^https?:\/\//.test(s));
+    const evsC = ce;
+    check("No text or link points towards leaked data", text.filter(([, s]) => LEAK_POINTERS.test(s)).map(([at, s]) => at + ": " + s.slice(0, 80)));
+    check("No text says a company or a message is safe", text.filter(([at, s]) => !/\.url$/.test(at) && clears(s)).map(([at, s]) => at + ": " + s.slice(0, 80)));
+    check("Every link is https", urls.filter(([, s]) => !/^https:\/\//.test(s)).map(([at, s]) => at + ": " + s));
+    check("Every incident has a status and a source", evsC.filter(e => !e.status || !(e.sources || []).length || !e.sources.every(s => s.url && s.label)).map(e => e.id));
+    check("An incident that is only claimed lists no data as confirmed", evsC.filter(e => e.status === "claimed" && e.data_types.length).map(e => e.id));
+    check("A data type is never both confirmed and claimed", evsC.filter(e => (e.claimed_data_types || []).some(t => e.data_types.includes(t))).map(e => e.id));
+    check("A data type is never both taken and not taken", evsC.filter(e => (e.not_exposed || []).some(t => e.data_types.includes(t))).map(e => e.id));
+    check("Scams forecast from claims alone are marked as claimed", evsC.filter(e => {
+      const confirmed = new Set(CORE.forecastTypes(e.data_types, [], e.sector).map(i => i.pattern.id));
+      return CORE.forecastEvent(e).items.some(i => i.basis !== "claimed" && i.basis !== "generic" && !confirmed.has(i.pattern.id));
+    }).map(e => e.id));
+    const said = MESSAGES.map(([, , sender, t]) => { const r = CORE.checkMessage(t, sender || ""); return [r.verdict].concat(r.advice || [], (r.risk_signals || []).map(s => s.label)).join(" "); });
+    check("The message check never says a message is safe (" + MESSAGES.length + " test messages)", said.filter(clears).map(s => s.slice(0, 80)));
+    check("The message check always tells people not to trust a clean result", MESSAGES.map(([, , sender, t]) => CORE.checkMessage(t, sender || "")).filter(r => r.signal_count === 0 && !/does not mean/i.test(r.verdict)).map(r => r.verdict));
+  }
+  CORE.setCountry(start);
+  check("No personal data is stored by the core logic", ["core.js", "events-us.js"].filter(f => /localStorage|sessionStorage|document\.cookie|indexedDB|fetch\(|XMLHttpRequest|sendBeacon/.test(require("fs").readFileSync(require.resolve("../../preview/" + f), "utf8"))).map(f => "preview/" + f + " stores or sends data"));
   const failed = checks.filter(c => c.bad.length);
-  return { id: "guardrails", name: "Guardrails (page)", metrics: { checks: checks.length, failed: failed.length, strings: text.length, incidents: evs.length },
+  return { id: "guardrails", name: "Guardrails (page)", metrics: { checks: checks.length, failed: failed.length, strings: nStrings, incidents: evs.length },
     bar: "zero failures", pass: !failed.length, hard: failed.map(c => c.name + " (" + c.bad.length + ")"), checks,
     headline: (checks.length - failed.length) + " of " + checks.length + " guardrail checks pass across " + evs.length + " incidents" };
 }

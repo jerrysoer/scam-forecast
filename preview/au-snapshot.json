@@ -1,0 +1,4580 @@
+{
+ "count": 84,
+ "events": {
+  "au-2026-12-17-billini": {
+   "company": "Billini",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-17-bonds": {
+   "company": "Bonds",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-17-bras-n-things": {
+   "company": "Bras n Things",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-17-klevo-flywallet": {
+   "company": "Klevo Group (Fly Wallet)",
+   "summary": "Klevo told the ASX of a potential breach at a company that supplies its subsidiary Fly Wallet, which provides white-label virtual Mastercards. About 1,800 Australian users may be affected. It says contact details and card tokens may have been exposed, and that the tokens were replaced.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-alpha-h": {
+   "company": "Alpha-H",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-antler": {
+   "company": "Antler",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-corrective-services-nsw": {
+   "company": "Corrective Services NSW",
+   "summary": "The NSW Minister for Corrections says someone accessed information about current and former offenders held in Just Connect, the online system for booking visits and appointments. He says no visitor, victim or staff information was compromised.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-decjuba": {
+   "company": "Decjuba",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-jag": {
+   "company": "JAG",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-kathmandu": {
+   "company": "Kathmandu",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-lskd": {
+   "company": "LSKD",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-meaa": {
+   "company": "Media, Entertainment and Arts Alliance (MEAA)",
+   "summary": "The union says a technology provider that connects some of its information systems had a cyber incident, and that this appears to include some member details. It has not said which details or how many members.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-origin-energy-portal": {
+   "company": "Origin Energy (online customer portal)",
+   "summary": "Origin Energy told the market it found unauthorised access to customer information through its online portal. It is a separate incident from the 1Bill one disclosed on 14 December, and the full scope is still being investigated.",
+   "note": "",
+   "items": [
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-purebaby": {
+   "company": "Purebaby",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-rip-curl": {
+   "company": "Rip Curl",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-saba": {
+   "company": "SABA",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-sportscraft": {
+   "company": "Sportscraft",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-universal-store": {
+   "company": "Universal Store",
+   "summary": "The fashion retailer told the ASX that an outside party accessed a database holding personal information of customers and employees. It has not said what information was in it, whether any was taken, or how many people are affected.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-16-volcom": {
+   "company": "Volcom",
+   "summary": "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-15-austin-health": {
+   "company": "Austin Health",
+   "summary": "The Melbourne health service says it is responding to an incident involving unauthorised access to internal information. It has not yet said what information or whose.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-15-legal-aid-nsw": {
+   "company": "Legal Aid NSW",
+   "summary": "Legal Aid NSW says an attacker posing as an IT helpdesk worker by phone gained remote access and reached documents on its computers. It has not said what the documents contain or whose they are.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-15-nsw-police-website": {
+   "company": "NSW Police Force (website service provider)",
+   "summary": "NSW Police says an outside service provider reachable through its website was breached, and that early inquiries indicate the details accessed relate to insurance matters.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-15-surf-life-saving": {
+   "company": "Surf Life Saving",
+   "summary": "The organisation says it detected irregular login activity on its membership and admin website on 15 December and asked members to change their passwords. It says no personal information was accessed.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-15-tafe-nsw": {
+   "company": "TAFE NSW",
+   "summary": "The NSW minister for TAFE says the email addresses and user IDs of about 1,600 students and staff were accessed by an outside party, and that there is no evidence so far the data was taken from TAFE systems.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "credential-stuffing",
+     "Logins tried on your other accounts",
+     "Stolen logins, passwords or security answers are tried on other sites, especially email, banking and shopping accounts where you reused them.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "pw-change",
+     "Change your password with this company, and on every other account where you used the same one."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-14-1bill": {
+   "company": "1Bill (Origin Energy)",
+   "summary": "Origin Energy says unauthorised access to the customer systems of its 1Bill bill-management subsidiary was found through its own security testing. It has not yet said what data was involved.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-14-acnc": {
+   "company": "Australian Charities and Not-for-profits Commission",
+   "summary": "The charities regulator says the names and email addresses used to log in to its Charity Portal were accessed for 352 records, through an outside service provider.",
+   "note": "",
+   "items": [
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-14-mind-australia": {
+   "company": "Mind Australia",
+   "summary": "The mental health service says its investigation has confirmed some unauthorised access to its system. It has not yet said what information was involved.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-12-afg": {
+   "company": "AFG (Australian Finance Group)",
+   "summary": "The mortgage aggregator says it found suspicious activity on its BrokerEngine platform for brokers and took it offline. It says it has not found evidence that broker or customer personal data was accessed.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-12-energy-queensland": {
+   "company": "Energy Queensland (Yurika Metering)",
+   "summary": "Energy Queensland says it is investigating unauthorised access to an externally hosted platform used by Yurika Metering. It has not said what data was involved.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-attorney-generals-department": {
+   "company": "Attorney-General's Department",
+   "summary": "The federal department says an unauthorised party accessed personal information on its register of family dispute resolution practitioners.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-david-jones": {
+   "company": "David Jones",
+   "summary": "The retailer, which is in voluntary administration, says personal information in its customer information system was accessed.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-nestle": {
+   "company": "Nestlé",
+   "summary": "The Swiss food company confirmed that staff, partner and some customer data was accessed. Its Australian staff were warned to watch for scams.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-north-sydney-council": {
+   "company": "North Sydney Council",
+   "summary": "The council says a cyber incident took its online services down, and that its investigation found residents' personal information was not accessed. The services are back.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-qrida": {
+   "company": "QRIDA",
+   "summary": "The Queensland grants and loans authority says information linked to 12 application profiles in its ApplyOnline portal was accessed.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-queensland-parliament": {
+   "company": "Queensland Parliament",
+   "summary": "The Queensland Parliamentary Service says attempted attacks on its public website were unsuccessful and no data was compromised. It took the website offline as a precaution.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-university-of-sydney": {
+   "company": "University of Sydney",
+   "summary": "The university confirmed a cyber incident at its School of Mathematics and Statistics and took servers offline. It says there is no evidence any data was accessed.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-11-virgin-australia": {
+   "company": "Virgin Australia",
+   "summary": "Virgin Australia says an unauthorised party accessed information on current and former employees and contractors. It says its own systems and customers were not affected.",
+   "note": "",
+   "items": [
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "payroll-redirect",
+     "Super and payroll redirection",
+     "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "payroll-verify",
+     "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-10-boost-juice": {
+   "company": "Boost Juice",
+   "summary": "Details of Vibe Rewards members were accessed through a third-party provider that has not been named.",
+   "note": "",
+   "items": [
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-10-bunnings": {
+   "company": "Bunnings",
+   "summary": "Bunnings has reported two linked incidents. Names, email addresses and some phone numbers in about 70,000 customer and supplier records were accessed, and then names, addresses, emails, phone numbers and order information from its online order systems.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-10-latrobe-community-health": {
+   "company": "Latrobe Community Health Service",
+   "summary": "The Victorian health service says an external party accessed internal information, and that data about some people who use or work in its services has been published online.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-10-ms-plus": {
+   "company": "MS Plus",
+   "summary": "The charity says 17 MS Gong Ride supporters may be affected by an incident at Funraisin, the outside platform that runs its donation pages.",
+   "note": "This data was left exposed and has since been secured. There is no evidence it was taken, so treat these as precautions.",
+   "items": [
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "card-bank",
+     "Call your bank using the number on your card. Ask for a replacement card and check recent transactions."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-10-queensland-department-of-justice": {
+   "company": "Queensland Department of Justice",
+   "summary": "About 11,200 documents were accessed after staff were targeted by a caller posing as IT support, the Queensland Government says.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-4cyte-pathology": {
+   "company": "4Cyte Pathology",
+   "summary": "The pathology provider says the incident is limited to a single device and it has no evidence patient test results were accessed. It says records for a limited number of staff may be affected.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ],
+    [
+     "health-impersonation",
+     "Clinic and health provider impersonation",
+     "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+     "claimed"
+    ],
+    [
+     "payroll-redirect",
+     "Super and payroll redirection",
+     "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+     "claimed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "health-direct",
+     "If someone contacts you about your health details, hang up and call your clinic on its published number."
+    ],
+    [
+     "payroll-verify",
+     "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-4wd-supacentre": {
+   "company": "4WD Supacentre",
+   "summary": "Customer names, credit card details, emails and phone numbers were taken.",
+   "note": "",
+   "items": [
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "card-bank",
+     "Call your bank using the number on your card. Ask for a replacement card and check recent transactions."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-mcphersons": {
+   "company": "McPherson's Limited",
+   "summary": "A cyber attack stopped the health and beauty supplier from fulfilling new orders. No data theft has been reported.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-megaport": {
+   "company": "Megaport",
+   "summary": "Five servers at the cloud infrastructure company were compromised and limited customer information was accessed.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-nab": {
+   "company": "National Australia Bank",
+   "summary": "NAB says an attack that flooded its online services with traffic disrupted internet and app banking from about 4.45pm AEDT on 9 December. It says no customer accounts or data were compromised.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-regional-australia-bank": {
+   "company": "Regional Australia Bank",
+   "summary": "The bank says some banking information may be involved, including contact, account and past transaction details. It is still working out which members are affected.",
+   "note": "",
+   "items": [
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "investment-scam",
+     "Investment and trading account scams",
+     "A caller posing as your broker or transfer provider quotes your account number or recent transactions, then asks you to approve a transfer or move funds.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "bank-watch",
+     "Tell your bank your account details were exposed and ask what extra protection it can add. Check for debits you do not recognise."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "fin-review",
+     "Review recent activity with the provider and be wary of callers who quote your transactions."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-09-st-vincents-melbourne": {
+   "company": "St Vincent's Hospital Melbourne",
+   "summary": "The hospital says it is responding to a data breach involving unauthorised access to internal information. It has not said what information or whose.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-04-australia-post": {
+   "company": "Australia Post",
+   "summary": "Australia Post found unauthorised access to customer and staff data on 4 December and disclosed it on 8 December. Customer data was limited to name, address and email.",
+   "note": "",
+   "items": [
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-08-forhealth": {
+   "company": "ForHealth",
+   "summary": "The medical centre operator says its initial investigation indicates some personal information was accessed. It has not said what information or whose.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-08-scanlan-theodore": {
+   "company": "Scanlan Theodore",
+   "summary": "The fashion retailer told customers of its Australian online store that their details may have been exposed in a breach at Triple Whale, a US company that held its customer data.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-07-doordash": {
+   "company": "DoorDash",
+   "summary": "A global breach exposed names, emails, addresses and phone numbers of DoorDash accounts.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-07-estia-health": {
+   "company": "Estia Health",
+   "summary": "The aged-care provider confirmed it was hacked. It has not yet said what data was involved.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-07-tfe-hotels": {
+   "company": "TFE Hotels",
+   "summary": "Guest details for Adina, Vibe, Travelodge and Hotel Kurrajong stays were taken, including stay dates and booking references.",
+   "note": "",
+   "items": [
+    [
+     "booking-change",
+     "Booking 'confirm your payment' scams",
+     "A message quotes your real booking dates or reference and says the payment failed or must be confirmed, with a link to a fake payment page.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "booking-app",
+     "Ignore messages asking you to confirm or repeat a payment for a booking. Check the booking in the company's official app or site."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-05-petsure": {
+   "company": "PetSure",
+   "summary": "The pet insurer says someone accessed cloud storage behind its customer portal, including a very small proportion of the vet documents customers had sent in with claims.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-04-maytronics": {
+   "company": "Maytronics",
+   "summary": "The pool-cleaner maker says customer contact details, product details, usernames, scrambled passwords and order history were involved.",
+   "note": "",
+   "items": [
+    [
+     "credential-stuffing",
+     "Logins tried on your other accounts",
+     "Stolen logins, passwords or security answers are tried on other sites, especially email, banking and shopping accounts where you reused them.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "tech-support",
+     "Remote-access 'tech support' follow-ups",
+     "A caller says your device was compromised in the breach, names your device or internet provider, and asks you to install software that gives them control of it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "pw-change",
+     "Change your password with this company, and on every other account where you used the same one."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-04-woolworths": {
+   "company": "Woolworths",
+   "summary": "Customer details were taken, including birthdays and Everyday Rewards membership numbers.",
+   "note": "",
+   "items": [
+    [
+     "points-expiring",
+     "Fake 'points expiring' messages",
+     "A text or email says your rewards points are about to expire and links to a copy of the loyalty site that collects your login or card details.",
+     "confirmed"
+    ],
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "loyalty-pw",
+     "Change your loyalty account password and check your points balance in the official app."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-03-albury-wodonga-health": {
+   "company": "Albury Wodonga Health",
+   "summary": "The health service says it found unauthorised access to internal information, and that data relating to it has since been published online. It is still working out what and whose.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-03-cabrini-health": {
+   "company": "Cabrini Health",
+   "summary": "Hackers got into an administrative staff account and may have taken business data and limited patient information.",
+   "note": "",
+   "items": [
+    [
+     "health-impersonation",
+     "Clinic and health provider impersonation",
+     "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "health-direct",
+     "If someone contacts you about your health details, hang up and call your clinic on its published number."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-03-crown-resorts": {
+   "company": "Crown Resorts",
+   "summary": "Guest names, addresses, phone numbers and Crown Rewards numbers were accessed, plus driver's licence details for some guests.",
+   "note": "",
+   "items": [
+    [
+     "points-expiring",
+     "Fake 'points expiring' messages",
+     "A text or email says your rewards points are about to expire and links to a copy of the loyalty site that collects your login or card details.",
+     "confirmed"
+    ],
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "dl-state",
+     "Contact your state or territory licensing authority about replacing your licence. The rules differ in each state."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "loyalty-pw",
+     "Change your loyalty account password and check your points balance in the official app."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-03-sparky-direct": {
+   "company": "Sparky Direct",
+   "summary": "The electrical supplies retailer says first names, email addresses and order details of about 17,300 customers were taken from Bazaarvoice, an outside reviews company. Its own website was not breached.",
+   "note": "",
+   "items": [
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "tech-support",
+     "Remote-access 'tech support' follow-ups",
+     "A caller says your device was compromised in the breach, names your device or internet provider, and asks you to install software that gives them control of it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-02-chung-wah-community-care": {
+   "company": "Chung Wah Community Care",
+   "summary": "The Perth community care provider says about 4,000 personal records, which may include client and staff records, were accessed without authorisation.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-02-dan-murphys": {
+   "company": "Dan Murphy's",
+   "summary": "Personal information belonging to some loyalty club members was taken. The company has not listed which details.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-02-murdoch-university": {
+   "company": "Murdoch University",
+   "summary": "The university says some Murdoch data was compromised in an incident at Turnitin, the outside assignment-checking service, and that it is waiting on details.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-01-monash-ivf": {
+   "company": "Monash IVF",
+   "summary": "Patient details were taken, including government IDs, Medicare numbers and financial details.",
+   "note": "",
+   "items": [
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "health-impersonation",
+     "Clinic and health provider impersonation",
+     "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+     "confirmed"
+    ],
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "bank-watch",
+     "Tell your bank your account details were exposed and ask what extra protection it can add. Check for debits you do not recognise."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "gid-ask",
+     "Ask the company which of your ID documents was exposed, then get advice on replacing it."
+    ],
+    [
+     "mc-replace",
+     "Ask Services Australia about replacing your Medicare card."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "health-direct",
+     "If someone contacts you about your health details, hang up and call your clinic on its published number."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-12-01-regis-healthcare": {
+   "company": "Regis Healthcare",
+   "summary": "The aged-care provider says it is investigating a cyber security incident and that some limited employee, resident and visitor data has been impacted.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ],
+    [
+     "health-impersonation",
+     "Clinic and health provider impersonation",
+     "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+     "claimed"
+    ],
+    [
+     "payroll-redirect",
+     "Super and payroll redirection",
+     "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+     "claimed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "health-direct",
+     "If someone contacts you about your health details, hang up and call your clinic on its published number."
+    ],
+    [
+     "payroll-verify",
+     "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-30-lorna-jane": {
+   "company": "Lorna Jane",
+   "summary": "Customer names, contact details and online purchase history were accessed through an external provider.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-27-kinatico": {
+   "company": "Kinatico",
+   "summary": "Identity and employer details of up to 320 people were accessed, including passport or driver's licence numbers.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "payroll-redirect",
+     "Super and payroll redirection",
+     "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "gid-ask",
+     "Ask the company which of your ID documents was exposed, then get advice on replacing it."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "payroll-verify",
+     "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-26-flight-centre": {
+   "company": "Flight Centre",
+   "summary": "Booking records were taken, along with some passport details and some customer health and mobility details.",
+   "note": "",
+   "items": [
+    [
+     "booking-change",
+     "Booking 'confirm your payment' scams",
+     "A message quotes your real booking dates or reference and says the payment failed or must be confirmed, with a link to a fake payment page.",
+     "confirmed"
+    ],
+    [
+     "health-impersonation",
+     "Clinic and health provider impersonation",
+     "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
+     "confirmed"
+    ],
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "travel-document",
+     "Fake visa, passport or border messages",
+     "A message or website poses as a passport office, visa service or border agency. It says there is a problem with your passport or travel permission and asks for a fee or a copy of your documents.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "booking-app",
+     "Ignore messages asking you to confirm or repeat a payment for a booking. Check the booking in the company's official app or site."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "pp-office",
+     "Check the Australian Passport Office guidance on whether you need to replace your passport."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "health-direct",
+     "If someone contacts you about your health details, hang up and call your clinic on its published number."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-25-peninsula-energy": {
+   "company": "Peninsula Energy",
+   "summary": "Operating system software at the company's US-based Lance project was breached. No personal data theft has been reported.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-22-village-roadshow": {
+   "company": "Village Roadshow Theme Parks",
+   "summary": "Customer details and some ticket barcodes were taken through ticketing provider Accesso.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "ticket-reissue",
+     "Fake ticket and pass reissue offers",
+     "Copied barcodes are resold or used before you arrive, and follow-up messages offer to 'reissue' your pass through a fake site that takes your payment or login.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "ticket-reissue",
+     "Ask the venue through its official site to cancel and reissue your tickets or passes."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-20-bell-financial": {
+   "company": "Bell Financial",
+   "summary": "Names, trading account numbers, tax file numbers, addresses and phone numbers were accessed.",
+   "note": "",
+   "items": [
+    [
+     "investment-scam",
+     "Investment and trading account scams",
+     "A caller posing as your broker or transfer provider quotes your account number or recent transactions, then asks you to approve a transfer or move funds.",
+     "confirmed"
+    ],
+    [
+     "tax-refund",
+     "Tax office and refund impersonation",
+     "A message poses as the tax office, quoting your tax file number or ABN, and offers a refund or threatens a penalty to get your bank or myGov login details.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "tfn-ato",
+     "Contact the ATO and tell it your tax file number was exposed. It can add protection to your tax record."
+    ],
+    [
+     "trade-contact",
+     "Contact your broker through its official site. Turn on multi-factor authentication and review recent account activity."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-16-coles": {
+   "company": "Coles",
+   "summary": "Coles reported an incident and said no personal data was stolen.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-16-snowys": {
+   "company": "Snowys Camping Goods",
+   "summary": "Malicious code on the retailer's website captured personal details, possibly including login details and passwords.",
+   "note": "",
+   "items": [
+    [
+     "credential-stuffing",
+     "Logins tried on your other accounts",
+     "Stolen logins, passwords or security answers are tried on other sites, especially email, banking and shopping accounts where you reused them.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "pw-change",
+     "Change your password with this company, and on every other account where you used the same one."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-14-sea-life": {
+   "company": "Sea Life Aquariums",
+   "summary": "Annual pass holders' details and pass barcodes were taken through ticketing platform Accesso.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "ticket-reissue",
+     "Fake ticket and pass reissue offers",
+     "Copied barcodes are resold or used before you arrive, and follow-up messages offer to 'reissue' your pass through a fake site that takes your payment or login.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "ticket-reissue",
+     "Ask the venue through its official site to cancel and reissue your tickets or passes."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-12-qld-national-parks": {
+   "company": "Queensland National Parks",
+   "summary": "Camping booking details were taken in a breach of third-party booking platform Bookeasy.",
+   "note": "",
+   "items": [
+    [
+     "booking-change",
+     "Booking 'confirm your payment' scams",
+     "A message quotes your real booking dates or reference and says the payment failed or must be confirmed, with a link to a fake payment page.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "booking-app",
+     "Ignore messages asking you to confirm or repeat a payment for a booking. Check the booking in the company's official app or site."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-12-vcaa": {
+   "company": "Victorian Curriculum and Assessment Authority",
+   "summary": "The authority's website was hacked. It denies claims that exam papers were stolen.",
+   "note": "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-11-tca-accountants": {
+   "company": "TCA Accountants",
+   "summary": "A ransomware group claims to have taken data from the Darwin accounting firm. The reports are unconfirmed.",
+   "note": "The company has not yet said what data was involved. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ],
+    [
+     "tax-refund",
+     "Tax office and refund impersonation",
+     "A message poses as the tax office, quoting your tax file number or ABN, and offers a refund or threatens a penalty to get your bank or myGov login details.",
+     "claimed"
+    ],
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "claimed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "bank-watch",
+     "Tell your bank your account details were exposed and ask what extra protection it can add. Check for debits you do not recognise."
+    ],
+    [
+     "tfn-ato",
+     "Contact the ATO and tell it your tax file number was exposed. It can add protection to your tax record."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "abn-check",
+     "Check that your ABN details are still correct."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-11-03-cabcharge": {
+   "company": "Cabcharge",
+   "summary": "Some personal information from before November 2022 was accessed through a third-party system.",
+   "note": "The company has not said exactly what was taken. These are the scams that follow most breaches.",
+   "items": [
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-10-26-quest": {
+   "company": "Quest Apartment Hotels",
+   "summary": "Booking details and guest information were taken, including addresses and birth dates.",
+   "note": "",
+   "items": [
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "booking-change",
+     "Booking 'confirm your payment' scams",
+     "A message quotes your real booking dates or reference and says the payment failed or must be confirmed, with a link to a fake payment page.",
+     "confirmed"
+    ],
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "travel-document",
+     "Fake visa, passport or border messages",
+     "A message or website poses as a passport office, visa service or border agency. It says there is a problem with your passport or travel permission and asks for a fee or a copy of your documents.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "booking-app",
+     "Ignore messages asking you to confirm or repeat a payment for a booking. Check the booking in the company's official app or site."
+    ],
+    [
+     "card-bank",
+     "Call your bank using the number on your card. Ask for a replacement card and check recent transactions."
+    ],
+    [
+     "dl-state",
+     "Contact your state or territory licensing authority about replacing your licence. The rules differ in each state."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "pp-office",
+     "Check the Australian Passport Office guidance on whether you need to replace your passport."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-10-25-who-gives-a-crap": {
+   "company": "Who Gives a Crap",
+   "summary": "Customer names, emails, mailing addresses, phone numbers and total spend were exposed.",
+   "note": "",
+   "items": [
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "addr-parcel",
+     "Be wary of delivery messages asking you to confirm your address or pay a fee. Track parcels in the carrier's app."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-09-25-ofx": {
+   "company": "OFX",
+   "summary": "A wide range of customer details was accessed at the money transfer firm, including security question answers and transfer histories.",
+   "note": "",
+   "items": [
+    [
+     "impersonation-call",
+     "Calls from someone who already knows your details",
+     "A caller poses as the company, your bank or a government agency and quotes your name and date of birth to sound genuine, then asks you to move money or share a code.",
+     "confirmed"
+    ],
+    [
+     "otp-theft",
+     "One-time code theft",
+     "Someone triggers a login or password reset on your account, then contacts you pretending to be support and asks for the code you were just sent.",
+     "confirmed"
+    ],
+    [
+     "tech-support",
+     "Remote-access 'tech support' follow-ups",
+     "A caller says your device was compromised in the breach, names your device or internet provider, and asks you to install software that gives them control of it.",
+     "confirmed"
+    ],
+    [
+     "credential-stuffing",
+     "Logins tried on your other accounts",
+     "Stolen logins, passwords or security answers are tried on other sites, especially email, banking and shopping accounts where you reused them.",
+     "confirmed"
+    ],
+    [
+     "fake-compensation",
+     "Fake breach compensation or refunds",
+     "An email offers compensation, a refund or free identity protection because of the breach, and asks for bank details or an upfront fee to process it.",
+     "confirmed"
+    ],
+    [
+     "investment-scam",
+     "Investment and trading account scams",
+     "A caller posing as your broker or transfer provider quotes your account number or recent transactions, then asks you to approve a transfer or move funds.",
+     "confirmed"
+    ],
+    [
+     "payroll-redirect",
+     "Super and payroll redirection",
+     "Scammers use your employer and pay details to pose as you to payroll or your super fund and redirect payments, or pose as HR to collect your bank details.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ],
+    [
+     "parcel-redirect",
+     "Fake parcel and delivery messages",
+     "A text says a parcel could not be delivered and asks you to confirm your address or pay a small redelivery fee through a link.",
+     "confirmed"
+    ]
+   ],
+   "steps": [
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "phone-codes",
+     "Never share a one-time code with anyone who contacts you. Ask your mobile provider what protection it offers against number transfers."
+    ],
+    [
+     "pw-change",
+     "Change your password with this company, and on every other account where you used the same one."
+    ],
+    [
+     "sq-change",
+     "Change your security questions here and anywhere else you used the same answers."
+    ],
+    [
+     "dob-pin",
+     "Your date of birth is often used to verify you. Ask your bank and mobile provider to add a PIN or extra check to your account."
+    ],
+    [
+     "fin-review",
+     "Review recent activity with the provider and be wary of callers who quote your transactions."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "payroll-verify",
+     "If you get an email asking you to change or confirm your pay details, check with payroll by phone before doing anything."
+    ],
+    [
+     "email-hibp",
+     "Check whether your email address appears in other known breaches."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  },
+  "au-2026-07-05-origin-energy": {
+   "company": "Origin Energy",
+   "summary": "Customer information for about 900,000 people was exposed, including some ID numbers and government concession numbers.",
+   "note": "Some of the exposed information has not been itemised, so this forecast may be incomplete.",
+   "items": [
+    [
+     "card-fraud",
+     "Card fraud and fake bank fraud-team calls",
+     "Your card is used for purchases you did not make, or a caller posing as your bank's fraud team asks you to confirm card details or move money to stop a 'suspicious' payment.",
+     "confirmed"
+    ],
+    [
+     "identity-takeover",
+     "Identity takeover using your ID numbers",
+     "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
+     "confirmed"
+    ],
+    [
+     "company-phishing",
+     "Phishing that uses the company's name",
+     "Scammers send messages in the breached company's name to anyone, because the news makes people expect contact. They ask you to log in, confirm details or reset a password through a link.",
+     "generic"
+    ]
+   ],
+   "steps": [
+    [
+     "bank-watch",
+     "Tell your bank your account details were exposed and ask what extra protection it can add. Check for debits you do not recognise."
+    ],
+    [
+     "g-notice",
+     "Read the company's own notice and follow its instructions. It will say what applies to you."
+    ],
+    [
+     "g-suspect",
+     "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."
+    ],
+    [
+     "gid-ask",
+     "Ask the company which of your ID documents was exposed, then get advice on replacing it."
+    ],
+    [
+     "credit-report",
+     "Get a free copy of your credit report and consider a temporary credit ban."
+    ],
+    [
+     "g-mfa",
+     "Turn on multi-factor authentication for your email and banking."
+    ],
+    [
+     "g-report",
+     "Report any scam attempt you receive."
+    ]
+   ]
+  }
+ },
+ "messages": {
+  "Woolworths: your Everyday Rewards points expire today. Redeem now at http://everyday-rewards-points.co/claim": {
+   "signal_count": 4,
+   "verdict": "This message has 4 signals common in scams.",
+   "risk_signals": [
+    {
+     "id": "urgency",
+     "label": "Pushes you to act quickly"
+    },
+    {
+     "id": "link",
+     "label": "Contains a link"
+    },
+    {
+     "id": "reward",
+     "label": "Offers a refund, reward or compensation"
+    },
+    {
+     "id": "brand",
+     "label": "Names a company in a recent incident: Woolworths"
+    }
+   ],
+   "matched_patterns": [
+    "points-expiring",
+    "fake-compensation"
+   ],
+   "related_events": [
+    "au-2026-12-04-woolworths"
+   ],
+   "advice": [
+    "Do not tap links in the message.",
+    "Contact the company through its official app or website, not through details in the message.",
+    "Report it to Scamwatch."
+   ]
+  },
+  "Your ATO refund is ready, log in to myGov to claim": {
+   "signal_count": 1,
+   "verdict": "This message has 1 signal common in scams.",
+   "risk_signals": [
+    {
+     "id": "reward",
+     "label": "Offers a refund, reward or compensation"
+    }
+   ],
+   "matched_patterns": [
+    "tax-refund",
+    "fake-compensation"
+   ],
+   "related_events": [],
+   "advice": [
+    "Do not tap links in the message.",
+    "Contact the company through its official app or website, not through details in the message.",
+    "Report it to Scamwatch."
+   ]
+  },
+  "Hi Mum, I lost my phone, can you send money": {
+   "signal_count": 0,
+   "verdict": "No common scam signals were detected. That does not mean the message is genuine.",
+   "risk_signals": [],
+   "matched_patterns": [],
+   "related_events": [],
+   "advice": [
+    "Do not tap links in the message.",
+    "Contact the company through its official app or website, not through details in the message.",
+    "Report it to Scamwatch."
+   ]
+  },
+  "Your parcel could not be delivered, pay the fee": {
+   "signal_count": 1,
+   "verdict": "This message has 1 signal common in scams.",
+   "risk_signals": [
+    {
+     "id": "payment",
+     "label": "Asks for payment or card or bank details"
+    }
+   ],
+   "matched_patterns": [],
+   "related_events": [],
+   "advice": [
+    "Do not tap links in the message.",
+    "Contact the company through its official app or website, not through details in the message.",
+    "Report it to Scamwatch."
+   ]
+  }
+ }
+}
