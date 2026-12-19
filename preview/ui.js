@@ -29,7 +29,7 @@
     const c = CORE.country();
     document.title = "Scam Forecast: " + c.name;
     $("country-name").textContent = c.name;
-    $("pick-scope").textContent = "Recent breaches in " + c.name + ". Pick any.";
+    $("pick-scope").textContent = "Recent breaches in " + (c.place || c.name) + ". Pick any.";
     $("brand-search").placeholder = c.search_placeholder;
     $("msg-sender").placeholder = c.sender_placeholder;
     $("meta-line").innerHTML = "<span>Issued " + fmtDate(CORE.UPDATED) + "</span><span>" + CORE.published().length + " incidents on record</span>";
@@ -232,7 +232,7 @@
   }
 
   function renderCustom() {
-    $("custom-types").innerHTML = CORE.CUSTOM_GROUPS.map(g => '<p class="label">' + esc(g[0]) + '</p><div class="chips">' + g[1].map(t =>
+    $("custom-types").innerHTML = (CORE.country().custom_groups || CORE.CUSTOM_GROUPS).map(g => '<p class="label">' + esc(g[0]) + '</p><div class="chips">' + g[1].map(t =>
       '<button type="button" class="chip" data-ctype="' + t + '" aria-pressed="' + customSel.has(t) + '">' + esc(CORE.TYPE_LABELS[t]) + "</button>").join("") + "</div>").join("");
     $("custom-clear").hidden = !customSel.size;
     const r = CORE.customForecast(Array.from(customSel)), out = $("custom-out");
@@ -269,6 +269,7 @@
   document.addEventListener("click", ev => {
     const t = ev.target.closest("button");
     if (!t) return;
+    if (t.dataset.cc) return switchCountry(t.dataset.cc);
     if (t.dataset.mode) return setMode(t.dataset.mode);
     if (t.dataset.remove) return toggle(t.dataset.remove);
     if (t.dataset.id) {
@@ -281,7 +282,7 @@
     if (t.dataset.ctype) { customSel.has(t.dataset.ctype) ? customSel.delete(t.dataset.ctype) : customSel.add(t.dataset.ctype); return renderCustom(); }
     if (t.id === "custom-clear") { customSel.clear(); return renderCustom(); }
     if (t.id === "chips-more") { showAllChips = !showAllChips; renderChips(); }
-    if (t.id === "check-example") { $("msg-text").value = "Woolworths: your Everyday Rewards points expire today. Redeem now at http://everyday-rewards-points.co/claim"; $("msg-sender").value = ""; setCount(); $("msg-text").focus(); }
+    if (t.id === "check-example") { $("msg-text").value = CORE.country().example_message; $("msg-sender").value = ""; setCount(); $("msg-text").focus(); }
     if (t.id === "check-clear") { $("msg-text").value = ""; $("msg-sender").value = ""; setCount(); $("check-out").innerHTML = ""; }
   });
   // Arrow keys move between tabs, as the tab pattern expects.
@@ -311,5 +312,19 @@
   sysDark.addEventListener("change", paintTheme);
   paintTheme();
 
-  renderHeader(); renderChips(); renderResults(); renderCustom();
+  // Country switch (PRD v2 §5): #us or #au in the address; the page's default comes from data-country on <html>.
+  function switchCountry(code, fromHash) {
+    if (!CORE.COUNTRIES[code]) return;
+    CORE.setCountry(code);
+    selected = CORE.country().default_selected.slice();
+    query = ""; $("brand-search").value = ""; showAllChips = false;
+    customSel.clear(); done.clear(); $("check-out").innerHTML = "";
+    document.querySelectorAll("[data-cc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cc === code)));
+    document.querySelectorAll("[data-country]").forEach(p => { p.hidden = p.dataset.country !== code; });
+    if (!fromHash && location.hash.toLowerCase() !== "#" + code.toLowerCase()) history.replaceState(null, "", "#" + code.toLowerCase());
+    renderHeader(); renderChips(); renderResults(); renderCustom();
+  }
+  const fromAddress = () => { const h = location.hash.slice(1).toUpperCase(); return CORE.COUNTRIES[h] ? h : null; };
+  window.addEventListener("hashchange", () => { const h = fromAddress(); if (h && h !== CORE.country().code) switchCountry(h, true); });
+  switchCountry(fromAddress() || document.documentElement.dataset.country || "AU", true);
 })();

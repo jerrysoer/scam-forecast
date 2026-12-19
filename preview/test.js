@@ -68,7 +68,7 @@ ok("notice keys all matched", C.NOTICE_UNUSED.length === 0, C.NOTICE_UNUSED);
 ok("TFE: 3 not-exposed types and a notice link", E("adina").not_exposed.length === 3 && !!E("adina").notice_link);
 ok("AusPost customers: no impersonation call, staff group kept separate", !ids(fc("australia post")).includes("impersonation-call") && E("auspost").extra_groups[0].types.includes("salary_details"), ids(fc("australia post")));
 ok("Kinatico still top tier", C.tierOf(E("kinatico")) === "fin");
-ok("still 34 published, ids unique", C.published().length === 84 && new Set(C.EVENTS.map(e => e.id)).size === 84);
+ok("still 34 published, ids unique", C.published().length === 84 && new Set(C.EVENTS.filter(e => e.country === "AU").map(e => e.id)).size === 84);
 ok("Monash: health scam in forecast, tier fin", ids(fc("monash ivf")).includes("health-impersonation") && C.tierOf(E("monash")) === "fin", ids(fc("monash ivf")));
 ok("Coles: none reported, company phishing only", E("coles").data_impact === "none_reported" && ids(fc("coles")).join() === "company-phishing");
 ok("Quest: card fraud and identity takeover in forecast", ["card-fraud","identity-takeover"].every(i => ids(fc("quest")).includes(i)), ids(fc("quest")));
@@ -93,4 +93,34 @@ ok("search: spacing does not matter", co("door dash") === "DoorDash" && co("flig
 ok("search: near-miss names of other companies find nothing", ["boots", "optus", "kmart", "telstra", "medibank"].every(q => mc(q).kind === "none"));
 ok("search: filtered list follows the same rule", C.searchEvents("wollworths").map(e => e.company).join() === "Woolworths" && C.searchEvents("boots").length === 0);
 ok("Regis: notice is the December 2026 one, not the 2020 statement", /newsroom-important-message/.test(C.matchCompany("regis").events[0].notice_link.url) && !/released publicly/.test(JSON.stringify(C.matchCompany("regis").events[0])));
+/* ---------- PRD v2: United States ---------- */
+{ // Australian output must not change while the US is added (challenge-spec, Dec 18)
+  const S = require("./au-snapshot.js"), want = JSON.parse(require("fs").readFileSync(S.file, "utf8")), got = JSON.parse(JSON.stringify(S.snapshot()));
+  const diff = Object.keys(want.events).filter(k => JSON.stringify(want.events[k]) !== JSON.stringify(got.events[k]));
+  ok("AU snapshot: every Australian forecast, step and message result unchanged", want.count === got.count && !diff.length && JSON.stringify(want.messages) === JSON.stringify(got.messages), diff.slice(0, 5));
+  C.setCountry("AU");
+}
+{
+  const us = C.EVENTS.filter(e => e.country === "US");
+  ok("US: 10 incidents, all from events-us.js, ids prefixed us-", us.length === 10 && us.every(e => e.id.startsWith("us-")) && C.US_EVENTS.length === 10);
+  ok("US: every incident has an attorney-general filing and a notice letter read on a date", us.every(e => e.sources.some(s => s.kind === "ag_portal") && e.sources.some(s => s.kind === "company_notice") && /^\d{4}-\d{2}-\d{2}$/.test(e.read_on)));
+  ok("US: every incident quotes its notice and links it", us.every(e => e.quotes.length === 1 && e.quotes[0].split(/\s+/).length <= 25 && e.notice_link && e.quote_source));
+  ok("US: no attacker claims recorded", us.every(e => !(e.claimed_data_types || []).length && e.status === "confirmed"));
+  ok("US: types in vocabulary", us.every(e => e.data_types.every(t => C.TYPE_LABELS[t])));
+  C.setCountry("US");
+  ok("US: switching lists only US incidents", C.published().length === 10 && C.published().every(e => e.country === "US"));
+  ok("US: Australian incident not found from the US page", C.matchCompany("woolworths").kind === "none" && C.matchCompany("coinbase").kind === "match");
+  const voya = C.forecastEvent(C.matchCompany("voya").events[0]);
+  ok("US: Social Security numbers bring identity takeover and IRS wording", ids(voya).includes("identity-takeover") && voya.items.find(i => i.pattern.id === "tax-refund").pattern.name.includes("IRS"));
+  const steps = C.stepsFor([C.matchCompany("voya").events[0]]).map(s => s.step.id);
+  ok("US: SSN steps are freezes at all three bureaus and the IRS PIN", ["freeze-equifax", "freeze-experian", "freeze-transunion", "ssn-ippin"].every(id => steps.includes(id)), steps);
+  const allText = JSON.stringify([C.PLAYBOOK_US, C.patterns(), C.country()]);
+  ok("US: no Australian bodies named in the US playbook, patterns or country text", !/myGov|ATO\b|Scamwatch|Medicare|superannuation fund|IDCARE|\.gov\.au/.test(allText.replace(/"medicare_numbers"|"superannuation_details"/g, "")), allText.match(/myGov|ATO\b|Scamwatch|IDCARE|\.gov\.au/));
+  ok("US: report links are US", C.country().playbook.report_channels.every(l => /ftc\.gov|identitytheft\.gov|ic3\.gov/.test(l.url)));
+  ok("US: message check says FTC, not Scamwatch", /FTC/.test(C.checkMessage("Your package is on hold, pay the fee", "").advice.join(" ")));
+  ok("US: Australia's pattern objects untouched", C.PATTERNS.find(p => p.id === "tax-refund").name === "Tax office and refund impersonation");
+  ok("US: default selection is a US incident", C.country().default_selected.every(id => C.EVENTS.some(e => e.id === id && e.country === "US")));
+  C.setCountry("AU");
+}
+
 console.log(fail ? fail + " FAILED" : "ALL PASS"); process.exit(fail ? 1 : 0);

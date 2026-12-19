@@ -12,7 +12,8 @@ const TYPE_LABELS = {
   purchase_history: "Purchase history", booking_details: "Booking details", health_information: "Health information",
   employment_details: "Employment details", salary_details: "Salary or payroll details", loyalty_numbers: "Loyalty membership numbers",
   ticket_barcodes: "Ticket or pass barcodes", trading_account_numbers: "Trading account numbers", medicare_numbers: "Medicare numbers",
-  tax_file_numbers: "Tax file numbers", superannuation_details: "Superannuation details", abns: "ABNs"
+  tax_file_numbers: "Tax file numbers", superannuation_details: "Superannuation details", abns: "ABNs",
+  social_security_numbers: "Social Security numbers", health_insurance: "Health insurance details"
 };
 const HIBP_MAP = {
   "names": "names", "usernames": "usernames", "email addresses": "email_addresses", "phone numbers": "phone_numbers",
@@ -24,11 +25,12 @@ const HIBP_MAP = {
   "social media profiles": "social_media_profiles", "purchases": "purchase_history", "booking details": "booking_details",
   "personal health data": "health_information", "employers": "employment_details", "occupations": "employment_details",
   "job titles": "employment_details", "income levels": "salary_details", "earnings": "salary_details",
-  "loyalty program details": "loyalty_numbers", "taxation records": "tax_file_numbers"
+  "loyalty program details": "loyalty_numbers", "taxation records": "tax_file_numbers",
+  "social security numbers": "social_security_numbers"
 };
 const HEAVY = new Set(["government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "tax_file_numbers",
   "bank_account_numbers", "credit_cards", "trading_account_numbers", "health_information", "passwords",
-  "superannuation_details", "ticket_barcodes", "booking_details", "loyalty_numbers"]);
+  "superannuation_details", "ticket_barcodes", "booking_details", "loyalty_numbers", "social_security_numbers", "health_insurance"]);
 
 // Incidents default to Australia. For another country pass { country: "NZ" } in the last argument:
 // the code becomes the id prefix and decides which country's page lists the incident.
@@ -785,6 +787,21 @@ Object.assign(NOTICE, {
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
+/* US incidents live in events-us.js (PRD v2 §6) so the nightly Australian sweep never edits them.
+   Each one was read from a state attorney-general filing and the company's notice letter. */
+const KIND_LABEL = { ag_portal: "State attorney-general filing", company_notice: "Company notice letter", news: "News report", regulator: "Regulator" };
+const US_EVENTS = (typeof US_EVENTS_FN === "function" ? US_EVENTS_FN : typeof require === "function" ? require("./events-us.js") : () => [])(ev).map(e => {
+  const notice = e.sources.find(s => s.kind === "company_notice");
+  const src = e.sources.map(s => ({ label: s.label, url: s.url, kind: s.kind, official: s.kind !== "news", verified_at: e.read_on }));
+  return Object.assign(e, {
+    sources: src, updated_at: e.read_on,
+    notice_link: notice ? src[e.sources.indexOf(notice)] : undefined,
+    quote_source: notice ? src[e.sources.indexOf(notice)] : undefined,
+    quotes: e.notice_quote ? [e.notice_quote] : []
+  });
+});
+EVENTS.push(...US_EVENTS);
+
 const PATTERNS = [
   { id: "points-expiring", name: "Fake 'points expiring' messages", triggered_by: ["loyalty_numbers", "email_addresses", "phone_numbers"], requires_all: ["loyalty_numbers"], channel: "sms", severity: 2, sectors: ["retail", "hospitality"],
     description: "A text or email says your rewards points are about to expire and links to a copy of the loyalty site that collects your login or card details.",
@@ -821,12 +838,12 @@ const PATTERNS = [
     red_flags: ["Asks you to pay a fee or fine through a link", "Asks for a photo of your passport or a selfie holding it", "A website that charges for a visa or travel permit you did not start applying for"],
     example_lure_summary: "A notice quoting part of a real passport number, saying the passport has been flagged and must be re-verified by uploading documents and paying a fee.",
     keywords: ["passport", "visa", "immigration", "border", "travel authority", "eta", "customs"] },
-  { id: "identity-takeover", name: "Identity takeover using your ID numbers", triggered_by: ["government_ids", "passport_numbers", "drivers_licences", "medicare_numbers"], channel: "mail", severity: 3,
+  { id: "identity-takeover", name: "Identity takeover using your ID numbers", triggered_by: ["government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "social_security_numbers"], channel: "mail", severity: 3,
     description: "Stolen ID numbers are used to pass identity checks: opening accounts, applying for credit, or taking over your phone number and existing accounts.",
     red_flags: ["Letters or emails about accounts or loans you did not apply for", "Your phone suddenly loses service", "Credit checks you do not recognise"],
     example_lure_summary: "Often no message at all: the first sign is a welcome letter, a debt notice or a phone that stops working.",
     keywords: ["identity", "verify your identity", "licence", "license", "passport", "medicare"] },
-  { id: "tax-refund", name: "Tax office and refund impersonation", triggered_by: ["tax_file_numbers", "abns"], channel: "email", severity: 3, sectors: ["finance"],
+  { id: "tax-refund", name: "Tax office and refund impersonation", triggered_by: ["tax_file_numbers", "abns", "social_security_numbers"], channel: "email", severity: 3, sectors: ["finance"],
     description: "A message poses as the tax office, quoting your tax file number or ABN, and offers a refund or threatens a penalty to get your bank or myGov login details.",
     red_flags: ["A refund or debt you were not expecting", "A link to log in to myGov", "Threats of arrest or immediate penalties"],
     example_lure_summary: "An email or text in tax office styling that quotes part of the victim's TFN and links to a fake login page.",
@@ -846,7 +863,7 @@ const PATTERNS = [
     red_flags: ["Password reset emails you did not request", "Login alerts from unfamiliar places", "Being locked out of an account"],
     example_lure_summary: "Usually silent. The signs are unexpected reset emails or new-device login alerts.",
     keywords: ["password", "reset", "login", "sign in", "locked"] },
-  { id: "health-impersonation", name: "Clinic and health provider impersonation", triggered_by: ["health_information"], channel: "call", severity: 3, sectors: ["health"],
+  { id: "health-impersonation", name: "Clinic and health provider impersonation", triggered_by: ["health_information", "health_insurance"], channel: "call", severity: 3, sectors: ["health"],
     description: "A caller or email poses as your clinic or health fund and uses knowledge of your treatment or condition to request payment, or threatens to release the information.",
     red_flags: ["Mentions private health details to gain trust", "Asks for payment for a test, refund or overdue bill", "Threatens to share your information"],
     example_lure_summary: "A call referring to a real appointment or treatment and asking for card details to settle an invoice.",
@@ -931,16 +948,100 @@ const PLAYBOOK = {
   report_channels: [LINKS.scamwatch, L("ReportCyber", "https://www.cyber.gov.au/"), LINKS.idcare]
 };
 
+/* ---------- United States (PRD v2 §6). Links are agency and bureau pages; recheck each before launch. ---------- */
+const SRC_US = { label: "State attorney-general breach filings and the companies' notice letters", url: "https://oag.ca.gov/privacy/databreach/list" };
+const LU = (label, url) => ({ label, url, official: true, verify_status: "to_verify", verified_at: null });
+const LINKS_US = {
+  ftc: LU("ReportFraud.ftc.gov", "https://reportfraud.ftc.gov/"),
+  idtheft: LU("IdentityTheft.gov", "https://www.identitytheft.gov/"),
+  ic3: LU("FBI Internet Crime Complaint Center", "https://www.ic3.gov/"),
+  equifax: LU("Equifax credit freeze", "https://www.equifax.com/personal/credit-report-services/credit-freeze/"),
+  experian: LU("Experian credit freeze", "https://www.experian.com/freeze/center.html"),
+  transunion: LU("TransUnion credit freeze", "https://www.transunion.com/credit-freeze"),
+  ippin: LU("IRS Identity Protection PIN", "https://www.irs.gov/identity-theft-fraud-scams/get-an-identity-protection-pin"),
+  ssa: LU("Social Security Administration", "https://www.ssa.gov/"),
+  reports: LU("AnnualCreditReport.com", "https://www.annualcreditreport.com/"),
+  ftcinfo: LU("FTC consumer advice", "https://consumer.ftc.gov/"),
+  hibp: LINKS.hibp
+};
+const SU = (id, priority, text, link) => ({ id, priority, text, link: link ? LINKS_US[link] : undefined });
+const FREEZE = [SU("freeze-equifax", 1, "Freeze your credit at Equifax. It is free and stops new accounts being opened in your name.", "equifax"),
+  SU("freeze-experian", 1, "Freeze your credit at Experian too. A freeze must be placed at each bureau.", "experian"),
+  SU("freeze-transunion", 1, "And at TransUnion.", "transunion")];
+const PLAYBOOK_US = {
+  country: "US",
+  general_steps: [
+    SU("g-notice", 1, "Read the company's own notice and follow its instructions. It will say what applies to you."),
+    SU("g-suspect", 1, "Treat unexpected calls, texts and emails that mention the company as suspect. Contact it only through its official app or website."),
+    SU("g-mfa", 2, "Turn on multi-factor authentication for your email and banking.", "ftcinfo"),
+    SU("g-report", 3, "Report any scam attempt you receive.", "ftc")
+  ],
+  by_data_type: {
+    social_security_numbers: FREEZE.concat([
+      SU("ssn-ippin", 1, "Get an IRS Identity Protection PIN so no one else can file a tax return with your number.", "ippin"),
+      SU("ssn-reports", 2, "Check your credit reports for accounts you don't recognise. They are free every week.", "reports"),
+      SU("ssn-idtheft", 2, "If someone uses your number, report it and get a recovery plan.", "idtheft")]),
+    government_ids: [SU("gid-ask", 1, "Ask the company which ID document was exposed. Contact the agency that issued it about a replacement.")].concat(FREEZE),
+    drivers_licences: [SU("dl-dmv", 1, "Contact your state's motor vehicle agency about your licence. The rules differ in each state.")].concat(FREEZE),
+    passport_numbers: [SU("pp-state", 1, "Check the State Department's guidance on whether to replace your passport.")].concat(FREEZE),
+    dates_of_birth: [SU("dob-pin", 2, "Your date of birth is often used to verify you. Ask your bank and mobile carrier to add a PIN or passcode to your account.")],
+    bank_account_numbers: [SU("bank-call", 1, "Call your bank on the number on its website or card. Ask it to watch the account and whether it should be changed.")],
+    credit_cards: [SU("card-replace", 1, "Ask your card issuer for a new card number and check recent statements for charges you didn't make.")],
+    financial_transactions: [SU("fin-review", 2, "Review recent activity with the provider and be wary of callers who quote your transactions.")],
+    passwords: [SU("pw-change", 1, "Change your password with this company, and on every other account where you used the same one.")],
+    usernames: [SU("user-pw", 2, "If you use the same username and password elsewhere, change the password on those accounts.")],
+    health_information: [SU("health-direct", 2, "If someone contacts you about your health details, hang up and call your provider on its published number.")],
+    health_insurance: [SU("eob-check", 2, "Read the explanation of benefits statements from your insurer and report any care you didn't receive.", "ftcinfo")],
+    phone_numbers: [SU("phone-codes", 1, "Never share a one-time code with anyone who contacts you. Ask your mobile carrier to add a port-out PIN to your number.")],
+    email_addresses: [SU("email-hibp", 3, "Check whether your email address appears in other known breaches.", "hibp")],
+    physical_addresses: [SU("addr-parcel", 3, "Be wary of delivery texts asking you to confirm your address or pay a fee. Track parcels in the carrier's app.")],
+    purchase_history: [SU("purchase-callers", 3, "Be wary of anyone who quotes a past order to seem genuine. Check orders in the store's own app or site.")]
+  },
+  report_channels: [LINKS_US.ftc, LINKS_US.idtheft, LINKS_US.ic3]
+};
+// Pattern wording that names Australian bodies is replaced for the US. Australia uses PATTERNS unchanged.
+const PATTERN_TEXT_US = {
+  "tax-refund": { name: "IRS and tax refund impersonation",
+    description: "A message poses as the IRS or a tax preparer, quoting part of your Social Security number, and offers a refund or threatens a penalty to get your bank or login details.",
+    red_flags: ["A refund or debt you were not expecting", "A link to log in or 'verify' your tax account", "Threats of arrest or immediate penalties"],
+    example_lure_summary: "A text or email in IRS styling that quotes the last digits of the victim's Social Security number and links to a fake login page.",
+    keywords: ["irs", "tax", "refund", "ssn", "social security", "stimulus"] },
+  "identity-takeover": { keywords: ["identity", "verify your identity", "license", "licence", "passport", "social security", "ssn"] },
+  "health-impersonation": { keywords: ["clinic", "appointment", "patient", "medical", "insurance", "invoice"] },
+  "payroll-redirect": { name: "Payroll and retirement account redirection",
+    description: "Scammers use your employer and pay details to pose as you to payroll or your retirement plan and redirect payments, or pose as HR to collect your bank details.",
+    keywords: ["payroll", "salary", "401k", "direct deposit", "hr", "paystub"] }
+};
+
 /* ---------- logic ---------- */
 function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
 // One entry per country. To add a country: add an entry here with its own playbook, links and source,
 // and give its incidents that country code. The page shows one country at a time.
 const COUNTRIES = {
-  AU: { code: "AU", name: "Australia", adjective: "Australian", people: "people in Australia", playbook: PLAYBOOK, links: LINKS, source: SRC,
-    search_placeholder: "Search, for example Woolies or Adina", sender_placeholder: "For example, Australia Post", default_selected: ["au-2026-12-04-woolworths"] }
+  AU: { code: "AU", name: "Australia", place: "Australia", adjective: "Australian", people: "people in Australia", playbook: PLAYBOOK, links: LINKS, source: SRC,
+    search_placeholder: "Search, for example Woolies or Adina", sender_placeholder: "For example, Australia Post", default_selected: ["au-2026-12-04-woolworths"],
+    message_report: "Report it to Scamwatch.", custom_groups: null,
+    example_message: "Woolworths: your Everyday Rewards points expire today. Redeem now at http://everyday-rewards-points.co/claim" },
+  US: { code: "US", name: "United States", place: "the United States", adjective: "US", people: "people in the United States", playbook: PLAYBOOK_US, links: LINKS_US, source: SRC_US,
+    search_placeholder: "Search, for example Coinbase or Best Egg", sender_placeholder: "For example, USPS", default_selected: ["us-2026-12-18-coinbase"],
+    message_report: "Report it to the FTC at ReportFraud.ftc.gov.", pattern_text: PATTERN_TEXT_US,
+    custom_groups: [
+      ["Contact details", ["names", "email_addresses", "phone_numbers", "physical_addresses", "dates_of_birth"]],
+      ["Logins", ["passwords", "usernames", "security_questions"]],
+      ["Money", ["credit_cards", "bank_account_numbers", "financial_transactions", "salary_details"]],
+      ["Identity documents", ["social_security_numbers", "drivers_licences", "passport_numbers", "government_ids"]],
+      ["Other", ["health_information", "health_insurance", "booking_details", "loyalty_numbers", "purchase_history", "employment_details"]]],
+    example_message: "USPS: your package is on hold because of an incomplete address. Update it within 24 hours at http://usps-redelivery-help.top/update" }
 };
 let ACTIVE_COUNTRY = "AU";
 const country = () => COUNTRIES[ACTIVE_COUNTRY];
+const PATTERN_CACHE = {};
+// Australia gets PATTERNS itself; other countries get copies with their own wording.
+function patterns() {
+  const t = country().pattern_text;
+  if (!t) return PATTERNS;
+  return PATTERN_CACHE[ACTIVE_COUNTRY] || (PATTERN_CACHE[ACTIVE_COUNTRY] = PATTERNS.map(p => t[p.id] ? Object.assign({}, p, t[p.id]) : p));
+}
 const setCountry = code => { if (!COUNTRIES[code]) throw new Error("Unknown country: " + code); ACTIVE_COUNTRY = code; return country(); };
 const published = () => EVENTS.filter(e => e.published && e.country === ACTIVE_COUNTRY).slice().sort((a, b) => b.date.localeCompare(a.date) || a.company.localeCompare(b.company));
 function terms(e) { return [e.company].concat(e.aliases || []).map(norm).filter(Boolean); }
@@ -1004,12 +1105,12 @@ function rank(list) {
 function forecastTypes(confirmed, claimed, sector) {
   const c = new Set(confirmed), all = new Set(confirmed.concat(claimed || []));
   const out = [], seen = new Set();
-  for (const p of PATTERNS) {
+  for (const p of patterns()) {
     const r = scorePattern(p, c, sector);
     if (r) { out.push({ pattern: p, score: r.score, matched: r.matched, basis: p.any ? "generic" : "confirmed" }); seen.add(p.id); }
   }
   const claimedOut = [];
-  for (const p of PATTERNS) {
+  for (const p of patterns()) {
     if (seen.has(p.id) || p.any) continue;
     const r = scorePattern(p, all, sector);
     if (r) claimedOut.push({ pattern: p, score: r.score, matched: r.matched, basis: "claimed" });
@@ -1017,8 +1118,8 @@ function forecastTypes(confirmed, claimed, sector) {
   return rank(out).concat(rank(claimedOut));
 }
 function forecastEvent(e) {
-  const generic = () => PATTERNS.filter(p => p.generic).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
-  const onlyCompany = () => PATTERNS.filter(p => p.any).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
+  const generic = () => patterns().filter(p => p.generic).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
+  const onlyCompany = () => patterns().filter(p => p.any).map(p => ({ pattern: p, score: p.severity, matched: [], basis: "generic" }));
   if (e.data_impact === "none" || e.data_impact === "none_reported")
     return { note: "No data exposure has been reported, so there is no data-based forecast. Scammers still use the news, so expect messages that borrow the company's name.", items: onlyCompany() };
   if (e.data_impact === "not_known_taken") {
@@ -1075,7 +1176,7 @@ function stepsFor(events) {
   return Array.from(by.values()).sort((a, b) => a.step.priority - b.step.priority || (a.precaution - b.precaution) || a.step.id.localeCompare(b.step.id));
 }
 
-const FIN_ID = ["credit_cards", "bank_account_numbers", "government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "tax_file_numbers", "trading_account_numbers"];
+const FIN_ID = ["credit_cards", "bank_account_numbers", "social_security_numbers", "government_ids", "passport_numbers", "drivers_licences", "medicare_numbers", "tax_file_numbers", "trading_account_numbers"];
 const TIERS = {
   fin: { label: "IDs, cards or bank details", rank: 4 },
   health: { label: "Health information", rank: 3 },
@@ -1129,7 +1230,7 @@ function checkMessage(text, sender) {
   const lower = " " + norm(raw) + " ";
   const relatedPatternIds = new Set();
   for (const e of related) for (const i of forecastEvent(e).items) relatedPatternIds.add(i.pattern.id);
-  const matched = PATTERNS.map(p => ({ p, hits: p.keywords.filter(k => lower.includes(" " + norm(k) + " ") || lower.includes(norm(k) + "s ")).length }))
+  const matched = patterns().map(p => ({ p, hits: p.keywords.filter(k => lower.includes(" " + norm(k) + " ") || lower.includes(norm(k) + "s ")).length }))
     .filter(x => x.hits >= 2 || (x.hits >= 1 && relatedPatternIds.has(x.p.id)))
     .sort((a, b) => (relatedPatternIds.has(b.p.id) - relatedPatternIds.has(a.p.id)) || b.hits - a.hits)
     .slice(0, 3).map(x => x.p);
@@ -1139,10 +1240,10 @@ function checkMessage(text, sender) {
     : "This message has " + n + " signal" + (n === 1 ? "" : "s") + " common in scams.";
   return {
     signal_count: n, verdict, risk_signals: signals, matched_patterns: matched, related_events: related,
-    advice: ["Do not tap links in the message.", "Contact the company through its official app or website, not through details in the message.", "Report it to Scamwatch."]
+    advice: ["Do not tap links in the message.", "Contact the company through its official app or website, not through details in the message.", country().message_report]
   };
 }
 
 const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
-  norm, ev, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
+  norm, ev, COUNTRIES, country, setCountry, patterns, US_EVENTS, LINKS_US, PLAYBOOK_US, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
 if (typeof module !== "undefined") module.exports = CORE;
