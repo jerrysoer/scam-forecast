@@ -782,6 +782,44 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 19 December 2026 (Sydney date 18 December) */
+const PRESS19 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-18" });
+const ITNEWS_AMP = "https://www.itnews.com.au/news/amp-bank-home-loan-customers-caught-in-data-breach-631200";
+for (const [id, company, aliases, line] of [
+  ["pushys", "Pushys", ["Pushys Bikes"], "Pushys is named as affected."],
+  ["muscle-nation", "Muscle Nation", [], "Muscle Nation is named as affected."],
+  ["aje", "Aje", ["AJE"], "Aje is named as affected."],
+  ["orange-sherbet", "Orange Sherbet", [], "Orange Sherbet is named as affected."],
+  ["meshki", "Meshki", [], "Meshki is named as affected."],
+  ["mingle", "Mingle", [], "Mingle is named as affected."],
+  ["mx-store", "MX Store", [], "MX Store is named as affected."],
+  ["independence-australia", "Independence Australia", [], "Independence Australia is named as affected."]
+]) {
+  EVENTS.push(ev(id, company, "2026-12-17", "retail", C, X, ["names", "email_addresses", "phone_numbers", "purchase_history"], {
+    aliases, via_vendor: "Yotpo", sources: [],
+    summary: "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses, phone numbers and order details may be involved, depending on the retailer. Its own systems are not reported as breached." }));
+  NOTICE[id] = {
+    quote_source: PRESS19("Yotpo CEO, as quoted by ABC News, 17 December 2026 (updated 18 December)", ABC_YOTPO),
+    quotes: ["Depending on the merchant, it may include shopper names, email addresses, phone numbers, and order and product details."],
+    who_affected: "Shoppers who placed orders with " + company + " through a site that uses Yotpo. " + company + " has not said how many.",
+    not_exposed: ["credit_cards", "bank_account_numbers", "passwords"],
+    data_notes: "This is a news report quoting Yotpo, not a notice from " + company + ". " + line + " The data types are Yotpo's general list and may differ for this retailer. ABC reports Yotpo says no credit card details, bank details or passwords were stolen. The date shown is when " + company + " was first named in the report we read."
+  };
+}
+EVENTS.push(
+  ev("amp-bank", "AMP Bank (Simpology)", "2026-12-18", "finance", C, X, ["names", "drivers_licences", "passport_numbers", "medicare_numbers"], { aliases: ["AMP", "AMP Bank home loans", "Simpology", "Loanapp"], via_vendor: "Simpology", sources: [],
+    affected_count_text: "About 4,950 home loan applicants",
+    summary: "AMP Bank says a breach at Simpology, the outside company behind the home loan application platform its brokers use, exposed information on about 4,950 home loan applicants. It says this includes identity documents, names, contact details and mortgage application records, and that it varies between customers." })
+);
+Object.assign(NOTICE, {
+  "amp-bank": {
+    quote_source: PRESS19("AMP Bank and Simpology, as quoted by iTnews, 18 December 2026", ITNEWS_AMP),
+    quotes: ["data relating to one lender customer was retrieved", "affects a relatively small proportion of AMP Bank home loan customers"],
+    who_affected: "About 4,950 home loan applicants, according to AMP. It says it is still working out exactly what was accessed for each person.",
+    notification: "AMP says it is working with Simpology to identify and contact affected customers.",
+    data_notes: "This is a news report quoting AMP and Simpology, not AMP's own notice. iTnews reports the data includes identity documents such as driver's licences, passports and Medicare card information, plus names, contact details and mortgage application records, and that this varies between customers. Simpology is the platform AMP partnered with in 2024. AMP's own page was not reachable from this session."
+  }
+});
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
