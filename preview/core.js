@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-20";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -782,6 +782,98 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 20 December 2026 (Sydney). News reports were read in full on 20 December; each is labelled as a news report quoting the company. */
+const PRESS20 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-20" });
+const ABC_KMART19 = "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640";
+EVENTS.push(
+  ev("amp-bank", "AMP Bank", "2026-12-18", "finance", C, X, ["government_ids"], { aliases: ["AMP", "AMP home loans"], via_vendor: "Simpology", data_types_unspecified: true, sources: [],
+    affected_count_text: "About 4,950 people (preliminary)",
+    summary: "AMP Bank says a subset of its home loan customers' information was accessed at Simpology, an outside company that supports its mortgage lending. ABC reports it includes identity documents, personal details and mortgage application records. AMP says its savings and transaction accounts are not affected." }),
+  ev("kmart", "Kmart", "2026-12-19", "retail", C, X, ["names", "email_addresses", "purchase_history"], { aliases: ["Kmart Australia", "Wesfarmers"], via_vendor: "Yotpo", sources: [],
+    summary: "Kmart told customers an outside party accessed their names, email addresses and order details through a breach at Yotpo, the company that runs its product reviews. Kmart has not said how many customers are involved." }),
+  ev("officeworks", "Officeworks", "2026-12-19", "retail", C, X, ["email_addresses", "purchase_history"], { aliases: ["Officeworks Australia", "Wesfarmers"], via_vendor: "Bazaarvoice", sources: [],
+    summary: "Officeworks says customer email addresses, order IDs and customer-chosen nicknames were accessed in a breach at Bazaarvoice, the company that runs its product reviews. It says no passwords, credit card details or other payment information were accessed." }),
+  ev("aldi", "Aldi", "2026-12-19", "retail", C, "none_reported", [], { aliases: ["Aldi Australia"], sources: [],
+    summary: "Aldi says a security incident has affected some internal applications and limited supplier systems. It says no customer data was affected." }),
+  ev("tasmanian-government", "Tasmanian Government", "2026-12-17", "government", C, "none_reported", [], { aliases: ["Tasmania Treasury", "Natural Resources and Environment Tasmania", "Tasmanian Parks and Wildlife Service", "Parks and Wildlife Tasmania"], sources: [],
+    summary: "The Tasmanian Government took the Treasury and Natural Resources and Environment Tasmania websites offline on 17 December after security software flagged suspicious activity. It says there is no evidence its systems were compromised and no personal data was affected." }),
+  ev("home-affairs", "Department of Home Affairs", "2026-12-20", "government", C, "unknown", [], { aliases: ["Home Affairs", "Department of Home Affairs Australia"], data_types_unspecified: true, sources: [],
+    summary: "The department says it is responding to a cyber incident affecting a limited number of non-core online services, and has taken some online forms and portals offline. It has not said what was affected or whether any data was accessed." })
+);
+for (const [id, company, aliases, extra] of [
+  ["huxbaby", "Huxbaby", [], ""],
+  ["kidstuff", "Kidstuff", [], ""],
+  ["kikki-k", "Kikki.K", ["kikki.K", "Kikki K"], ""],
+  ["mocka", "Mocka", [], ""],
+  ["mode-mischief", "Mode Mischief", [], ""],
+  ["pe-nation", "P.E. Nation", ["PE Nation", "P.E Nation"], ""],
+  ["quad-lock", "Quad Lock", ["Quadlock"], ""],
+  ["selfie-leslie", "Selfie Leslie", [], ""],
+  ["strandbags", "Strandbags", [], ""],
+  ["future-collective", "The Future Collective Company", ["Nourished Life", "Flora & Fauna", "Flora and Fauna", "Future Collective"], " The company is the parent of Nourished Life and Flora & Fauna."]
+]) {
+  EVENTS.push(ev(id, company, "2026-12-18", "retail", C, X, ["names", "email_addresses", "purchase_history"], {
+    aliases, via_vendor: "Yotpo", sources: [],
+    summary: "The retailer is one of several named as affected by a breach at Yotpo, an outside company that runs product reviews and loyalty programs. Yotpo says shopper names, email addresses and order details may be involved, depending on the retailer. Its own systems are not reported as breached." }));
+  NOTICE[id] = {
+    quote_source: PRESS20("SmartCompany, 18 December 2026: retailers named as affected by the Yotpo breach", SC_CRISIS),
+    who_affected: "Shoppers who placed orders with " + company + " through a site that uses Yotpo. " + company + " has not said how many.",
+    data_notes: "This is a news report naming " + company + " as affected, not a notice from " + company + ". SmartCompany lists names, addresses, email addresses and purchase history for Yotpo customers in general; ABC reports Yotpo says Kmart's shoppers' addresses and phone numbers were not accessed, so addresses are not listed here until " + company + " says." + extra + " Yotpo says it became aware of third-party claims of access on 10 December."
+  };
+}
+Object.assign(NOTICE, {
+  "amp-bank": {
+    quote_source: PRESS20("AMP Bank and Simpology statements, as quoted by ABC News, 18 December 2026", "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942"),
+    quotes: ["There is no impact to AMP Bank savings and transaction accounts or account information.", "We have not found evidence that data belonging to any other customer was retrieved."],
+    who_affected: "A subset of AMP Bank home loan customers, about 4,950 people on Simpology's preliminary investigation. Simpology's chief executive says the data of one lender's customers was extracted; the report does not reconcile the two.",
+    not_exposed: ["bank_account_numbers"],
+    notification: "AMP encourages home loan customers to contact it if they are concerned.",
+    data_notes: "This is a news report quoting AMP Bank and Simpology. ABC reports Simpology found unauthorised activity on its Loanapp platform on 17 December and AMP confirmed on 18 December. The data is described as identity documents, personal details and mortgage application records; the report does not itemise them. Investigations are continuing."
+  },
+  "kmart": {
+    quote_source: PRESS20("Kmart notice to customers, as reported by ABC News, 19 December 2026", ABC_KMART19),
+    who_affected: "Kmart customers who ordered through a site that uses Yotpo. Kmart has not said how many.",
+    not_exposed: ["phone_numbers", "physical_addresses", "passwords", "credit_cards"],
+    notification: "Kmart sent customers a notice late on 18 December and warned them to be wary of emails claiming to be from Kmart or Yotpo.",
+    data_notes: "This is a news report on Kmart's notice. ABC reports the data is names, email addresses, order numbers and products purchased, and that Yotpo confirmed Kmart customers' phone numbers, addresses, passwords and payment details were not accessed. Yotpo says it became aware of the access on 10 December."
+  },
+  "officeworks": {
+    quote_source: PRESS20("Officeworks statement, as quoted by ABC News, 19 December 2026", ABC_KMART19),
+    quotes: ["Importantly, no passwords, credit card details or other payment information were accessed."],
+    who_affected: "Officeworks customers who left or were linked to product reviews. Officeworks has not said how many.",
+    not_exposed: ["passwords", "credit_cards"],
+    data_notes: "This is a news report quoting Officeworks. ABC reports the data is email addresses, order IDs and customer-chosen nicknames, held by Bazaarvoice. Officeworks' own notice has not been read."
+  },
+  "aldi": {
+    quote_source: PRESS20("Aldi spokesperson, as quoted by ABC News, 19 December 2026", ABC_KMART19),
+    quotes: ["some internal applications and limited supplier systems"],
+    who_affected: "Aldi says no customer data was affected. It has not said whether supplier or staff data was.",
+    data_notes: "This is a news report quoting Aldi. ABC reports Aldi says supply chains are not disrupted and it is working to restore access to the affected systems."
+  },
+  "tasmanian-government": {
+    quote_source: PRESS20("Tasmanian Minister Felix Ellis, as quoted by ABC News, 17 December 2026", "https://www.abc.net.au/news/2026-12-17/tasmanian-government-websites-outage-parks-treasury/107510636"),
+    quotes: ["Cyber security software detected suspicious activity"],
+    who_affected: "No one has been named. The government says there is no evidence of compromise of departmental systems and no personal data was compromised.",
+    data_notes: "This is a news report quoting the minister. ABC reports the websites, including the Parks and Wildlife Service site, were taken offline as a precaution on 17 December. The Nightly's list dates a Tasmanian Government hack to 11 December; ABC reported on 12 December that no personal data was compromised in a hack of an internal IT system. Both are listed here as one entry."
+  },
+  "home-affairs": {
+    quote_source: PRESS20("Department of Home Affairs website notice, as quoted by ABC News, 20 December 2026", "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296"),
+    quotes: ["responding to a cyber incident affecting a limited number of non-core online services"],
+    who_affected: "Not stated. The department has not said which portals or forms are affected or whether any data was accessed.",
+    data_notes: "This is a news report quoting the department's website. ABC reports some online forms and portals were taken offline as a precaution, with alternative arrangements set up where possible."
+  }
+});
+Object.assign(NOTICE["queensland-department-of-justice"], {
+  quote_source: PRESS20("Queensland Attorney-General Deb Frecklington, as quoted by ABC News, 18 December 2026", "https://www.abc.net.au/news/2026-12-18/hundreds-of-beenleigh-court-details-leaked-in-hack/107516980"),
+  quotes: ["At this stage there is no evidence that this information that has been accessed has been released."],
+  who_affected: "At least 199 victims of crime in cases at Beenleigh Magistrates Court, confirmed in an initial review. The Attorney-General has not ruled out more people.",
+  notification: "Authorities are contacting affected people with help from the Office of the Victims Commissioner.",
+  data_notes: "This is a news report quoting the Attorney-General. ABC reports a Microsoft Teams caller posing as IT staff got a staff member to share their screen and log-on details on 9 December, and that about 11,600 files were downloaded (earlier reports said about 11,200 documents). Twelve files with names of victims and witnesses were found first. The files also include verdicts and judgments from closed and children's courts and information from the Office of Liquor and Gaming and the Office of Fair Trading. The report does not list which details of victims were exposed. Further review of the files is under way."
+});
+NOTICE["coles"].data_notes = "ABC News reported on 18 December that sources say the November intruder obtained dozens of user credentials, entered through a worker safety training portal, and that the impact was wider than Coles first said (three stores offline, hundreds of Liquorland orders affected, distribution disrupted). The sources also say AI tools likely played a part; Coles has not confirmed that. Coles says it still has not identified any evidence that customer, team or supplier data was compromised or removed. This is a news report relying on unnamed sources.";
+NOTICE["coles"].quote_source = PRESS20("ABC News, 18 December 2026: Coles hack bigger than reported", "https://www.abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394");
+NOTICE["woolworths"].notice_link = Object.assign({}, NOTICE["woolworths"].notice_link, { verified_at: "2026-12-20" });
+NOTICE["woolworths"].service_impact = Object.assign({}, NOTICE["woolworths"].service_impact, { as_of: "2026-12-20" });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
