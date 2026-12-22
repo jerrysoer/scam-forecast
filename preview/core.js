@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-21";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -782,6 +782,110 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 21 December 2026 (Sydney). Pages were read on 21 December. Where a company's own page could not be reached, the source is a news report quoting the company and is labelled so. */
+const PRESS21 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-21" });
+const ABC_AMP = "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942";
+const ABC_KMART = "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640";
+const ABC_HOMEAFFAIRS = "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296";
+const IA_LATEST = "https://ia.acs.org.au/article/2026/latest-attacks--home-affairs--kmart--officeworks--aldi--amp-bank.html";
+const CD_ALLIANCE = "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack";
+const SC_IKEA = "https://www.smartcompany.com.au/information-technology/ikea-australia-kmart-david-jones-yotpo-cyber-breach/";
+const ABC_COUNCIL = "https://www.abc.net.au/news/2026-12-20/sunshine-coast-council-cyber-vishing-scam/107519864";
+EVENTS.push(
+  ev("amp-bank", "AMP Bank", "2026-12-18", "finance", C, X, ["government_ids"], { aliases: ["AMP", "Simpology", "Loanapp"], via_vendor: "Simpology", sources: [],
+    affected_count_text: "About 4,950 individuals (preliminary)",
+    summary: "AMP says an outside mortgage technology provider, Simpology, had a breach that exposed some AMP Bank home loan customer information, including identity documents, personal details and mortgage application records. Its savings and transaction accounts are not affected." }),
+  ev("aldi-australia", "Aldi Australia", "2026-12-19", "retail", C, "none_reported", [], { aliases: ["Aldi", "ALDI"], sources: [],
+    summary: "Aldi says a security incident affected some internal applications and limited supplier systems. It says no customer data is affected and supply chains are not disrupted. It has not said how the incident happened." }),
+  ev("kmart", "Kmart", "2026-12-19", "retail", C, X, ["names", "email_addresses", "purchase_history"], { aliases: ["Kmart Australia"], via_vendor: "Yotpo", sources: [],
+    summary: "Kmart told customers an unauthorised party accessed some of their information through Yotpo, an outside company that runs its product reviews. It says no phone numbers, addresses, passwords or payment details were accessed. It has not said how many customers." }),
+  ev("officeworks", "Officeworks", "2026-12-19", "retail", C, X, ["names", "email_addresses", "drivers_licences", "passport_numbers", "purchase_history"], { aliases: ["Moorup", "Bazaarvoice"], via_vendor: "Bazaarvoice", sources: [],
+    summary: "Officeworks reported two separate incidents. At review provider Bazaarvoice, email addresses, order IDs and nicknames were accessed. A week earlier, a trade-in service supplier, Moorup Technology, had an incident affecting about 10,000 customers, including names, contact details and driver licence or passport numbers." }),
+  ev("alliance-airlines", "Alliance Airlines", "2026-12-18", "transport", C, X, [], { aliases: ["Alliance"], data_types_unspecified: true, sources: [],
+    summary: "The airline told the ASX it is investigating a cyber incident in which a small amount of employee, former employee and contractor personal information and commercial data was accessed. It says no passenger or client data has been identified as accessed." }),
+  ev("home-affairs", "Department of Home Affairs", "2026-12-20", "government", C, "unknown", [], { aliases: ["Home Affairs", "Department of Home Affairs"], data_types_unspecified: true, sources: [],
+    summary: "The department says it is responding to a cyber incident affecting a limited number of non-core online services and has taken some online forms and portals offline. It has not said whether any data was accessed." }),
+  ev("ikea-australia", "IKEA Australia", "2026-12-21", "retail", C, X, [], { aliases: ["IKEA"], via_vendor: "Yotpo", data_types_unspecified: true, sources: [],
+    summary: "IKEA told customers who left a product review in 2024 or earlier that their data was exposed in the Yotpo breach. It says its own systems were not affected and has not said which details were involved." }),
+  ev("sunshine-coast-council", "Sunshine Coast Council", "2026-12-20", "government", C, "none", [], { aliases: ["Sunshine Coast Regional Council"], sources: [],
+    summary: "A caller posing as the council's IT help desk persuaded a staff member to grant access, and about 3,000 files were viewed. The council says they held internal process instructions, not sensitive or personal information." })
+);
+Object.assign(NOTICE, {
+  "amp-bank": {
+    quote_source: PRESS21("AMP Bank statement, as quoted by ABC News, 18 December 2026", ABC_AMP),
+    quotes: ["unauthorised access to a subset of AMP Bank home loan customer information", "no impact to AMP Bank savings and transaction accounts or account information"],
+    who_affected: "A subset of AMP Bank home loan customers. A preliminary investigation indicates information relating to about 4,950 individuals was accessed, and it is continuing.",
+    notification: "AMP says it is working with Simpology to identify and directly contact affected people and give them information, protective advice and support.",
+    data_notes: "This is a news report quoting AMP, not AMP's own notice (listed under needs a browser read). ABC lists the data as identity documents, personal details and mortgage application records. Simpology says it found unauthorised activity on its Loanapp lending platform and its CEO said data relating to one lender's customer was extracted and it had not found evidence that other customers' data was retrieved. The two accounts are not reconciled in the reports we read."
+  },
+  "aldi-australia": {
+    quote_source: PRESS21("Aldi spokesperson, as quoted by Information Age, 21 December 2026", IA_LATEST),
+    quotes: ["We can confirm no customer data is affected.", "Our supply chains are not disrupted."],
+    who_affected: "Aldi says no customers. It says internal applications and limited supplier systems were affected.",
+    data_notes: "This is a news report quoting Aldi. Aldi reported the incident on Saturday 19 December and did not say what was targeted, how it happened or how long restoration will take. This is the company's statement, not a finding we can confirm."
+  },
+  "kmart": {
+    quote_source: PRESS21("Kmart notice to customers, as quoted by ABC News, 19 December 2026", ABC_KMART),
+    quotes: ["no Kmart customer phone numbers, addresses, passwords, payment details or Kmart account information were accessed"],
+    who_affected: "Kmart customers whose details are held by Yotpo. Kmart has not said how many.",
+    not_exposed: ["phone_numbers", "physical_addresses", "passwords", "credit_cards"],
+    notification: "Kmart has told customers by email and warned of emails impersonating Kmart or Yotpo.",
+    data_notes: "This is a news report quoting Kmart, not Kmart's own notice. ABC lists the accessed data as names, email addresses, order numbers and products purchased. Yotpo says it first became aware of the access on 10 December. Other Yotpo retailers' notices list phone numbers; Kmart's does not."
+  },
+  "officeworks": {
+    quote_source: PRESS21("Officeworks, as quoted by ABC News, 19 December 2026", ABC_KMART),
+    quotes: ["no passwords, credit card details or other payment information were accessed"],
+    who_affected: "Reviewers whose details sit with Bazaarvoice (number not disclosed), and about 10,000 customers in the separate Moorup Technology incident.",
+    not_exposed: ["passwords", "credit_cards"],
+    data_notes: "This is a news report quoting Officeworks, not its own notice. ABC reports the Bazaarvoice incident exposed email addresses, order IDs and customer-nominated nicknames. Information Age (21 December) reports a separate incident the week before, linked to supplier Moorup Technology, affecting about 10,000 customers, with data including names, contact details and driver licence or passport numbers. The ID types in this card come from the Moorup incident and not every customer had them taken. We have not read Officeworks' own notices."
+  },
+  "alliance-airlines": {
+    quote_source: PRESS21("Alliance Airlines ASX statement, as reported by Cyber Daily, 18 December 2026", CD_ALLIANCE),
+    quotes: ["No passenger or client data has been identified as having been accessed or exfiltrated in the incident."],
+    who_affected: "Employees, former employees and contractors. Alliance has not said how many.",
+    notification: "Alliance says it has notified the Australian Cyber Security Centre and engaged forensic experts.",
+    data_notes: "This is a news report quoting Alliance's ASX statement. Cyber Daily reports Alliance became aware of the incident on 14 December and that a small amount of employee, former employee and contractor personal information, and commercial data, was involved. It says its flight safety systems and aircraft operations are unaffected. The data types were not listed. The ASX filing itself has not been read."
+  },
+  "home-affairs": {
+    quote_source: PRESS21("Department of Home Affairs, as quoted by ABC News, 20 December 2026", ABC_HOMEAFFAIRS),
+    quotes: ["responding to a cyber incident affecting a limited number of non-core online services"],
+    who_affected: "Not stated. The department has not said which services were affected or whether any data was accessed.",
+    data_notes: "This is a news report quoting the department. It says it took some online forms and portals offline as a precaution, that the affected system is public-facing and supports a discrete business function, and that it found the incident through its own monitoring. It has not named the attacker, and an expert's guesses in the report are not findings."
+  },
+  "ikea-australia": {
+    quote_source: PRESS21("IKEA Australia, as reported by SmartCompany", SC_IKEA),
+    who_affected: "Customers who submitted a product review for IKEA in 2024 or earlier.",
+    notification: "IKEA told customers, and urged them to stay alert to unexpected emails that may be impersonating IKEA.",
+    data_notes: "This is a news report on IKEA's customer message, not IKEA's own notice. SmartCompany says IKEA has not said which data was affected, and that other retailers in the Yotpo breach reported names, email addresses, phone numbers and purchase details. SmartCompany says IKEA told customers 'on Monday' without giving the date; we have shown 21 December. IKEA says its own systems were not affected."
+  },
+  "sunshine-coast-council": {
+    quote_source: PRESS21("Sunshine Coast Council, as quoted by ABC News, 20 December 2026", ABC_COUNCIL),
+    quotes: ["isolated attack"],
+    who_affected: "The council says no one's personal information was involved.",
+    data_notes: "This is a news report quoting the council's chief executive. ABC reports a scammer viewed about 3,000 files and the council says they held internal process instructions only. Police were called."
+  }
+});
+/* Updates to incidents already tracked, 21 December */
+Object.assign(NOTICE["queensland-department-of-justice"], {
+  quote_source: PRESS21("Queensland Attorney-General, as quoted by ABC News, 18 December 2026", "https://www.abc.net.au/news/2026-12-18/hundreds-of-beenleigh-court-details-leaked-in-hack/107516980"),
+  quotes: ["At this stage there is no evidence that this information that has been accessed has been released."],
+  affected_count_text: "More than 11,600 files; 199 victims of crime so far",
+  who_affected: "ABC reports 199 victims of crime in cases at Beenleigh Magistrates Court have so far been found to have confidential data accessed. Further people cannot be ruled out while the files are reviewed.",
+  data_notes: "This is a news report quoting the Queensland Government (18 December). It says an initial review found more than 11,600 files accessed, up from the 11,200 first reported, including confidential victim information and judgments from closed and children's courts. ABC says the access began with a Microsoft Teams call from someone posing as IT support, who got a staff member to share their screen and log-on details. The Attorney-General says there is no evidence the information has been released. The report gives 'more than 11,600' accessed and 'about 11,600' downloaded, so the exact figure is not settled."
+});
+NOTICE["coles"].data_notes += " On 18 December ABC News reported, from anonymous sources, that the November attack caused wider disruption than Coles first said (some supermarkets taken off the network, the refunds system and distribution centres affected) and may have used AI tools. Coles has not confirmed the AI claim, and the report found no confirmed data theft.";
+Object.assign(NOTICE["woolworths"], {
+  notice_link: Object.assign({}, NOTICE["woolworths"].notice_link, { verified_at: "2026-12-21" })
+});
+NOTICE["woolworths"].service_impact = Object.assign({}, NOTICE["woolworths"].service_impact, { as_of: "2026-12-21",
+  note: NOTICE["woolworths"].service_impact.note + " As of 21 December Woolworths says its online services will not be restored until the new year, the Everyday Rewards app and website and the Everyday Mobile app and website are offline, and Everyday Insurance's website is shut down." });
+NOTICE["nestle"] = {
+  quote_source: PRESS21("Have I Been Pwned: Nestlé breach, added 20 December 2026", "https://haveibeenpwned.com/api/v3/breaches"),
+  data_types: ["names", "email_addresses", "phone_numbers", "employment_details", "geographic_locations"], data_types_unspecified: false,
+  affected_count_text: "About 1.05 million accounts, per Have I Been Pwned",
+  quotes: ["information on employees as well as certain consumer and partner data"],
+  data_notes: "Have I Been Pwned (public breach list, added 20 December) lists about 1.05 million accounts with email addresses, names, job titles, phone numbers, employers and geographic locations, and quotes Nestlé's statement as saying the breach contained 'information on employees as well as certain consumer and partner data'. Whether Australians are among them is still not known. The 'two ransomware groups' claims shown above remain claims."
+};
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
