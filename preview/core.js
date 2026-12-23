@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-22";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -782,6 +782,33 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 22 December 2026 */
+const PRESS22 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-22" });
+const SBS_KMART = "https://www.sbs.com.au/news/article/kmart-becomes-latest-retailer-to-be-hit-by-a-cyber-attack/l6viy68w8";
+const ITN_KMART = "https://www.itnews.com.au/news/kmart-and-aldi-australia-disclose-cyberattacks-631219";
+EVENTS.push(
+  ev("kmart", "Kmart", "2026-12-19", "retail", C, X, ["names", "email_addresses", "purchase_history"], { aliases: ["Kmart Australia"], via_vendor: "Yotpo", sources: [],
+    summary: "Kmart emailed customers on 19 December to say an unauthorised party accessed names, email addresses, order numbers and products ordered, through a breach at Yotpo, an outside company that runs its product ratings and loyalty programs." }),
+  ev("aldi", "Aldi Australia", "2026-12-19", "retail", C, "none_reported", [], { aliases: ["Aldi"], sources: [],
+    summary: "Aldi's Australian business says it is aware of a security incident that affected some internal applications and supplier systems. It says customer data was not affected." })
+);
+Object.assign(NOTICE, {
+  "kmart": {
+    quote_source: PRESS22("Kmart, as reported by SBS News, 19 December 2026", SBS_KMART),
+    quotes: ["We are sorry for any concerns this incident may cause."],
+    who_affected: "Kmart customers whose details were held by Yotpo. Kmart has not said how many.",
+    not_exposed: ["phone_numbers", "physical_addresses", "passwords", "credit_cards"],
+    notification: "Kmart emailed customers on Saturday 19 December.",
+    data_notes: "This is a news report quoting Kmart, not Kmart's own notice. SBS reports an unauthorised party accessed names, email addresses, order numbers and products purchased, and that phone numbers, addresses, passwords and payment details were not accessed. iTnews (21 December) attributes the same not-accessed list to Yotpo and says Yotpo told it the access has been contained. No affected count has been given. Neither report mentions scams."
+  },
+  "aldi": {
+    quote_source: PRESS22("Aldi Australia, as reported by iTnews, 21 December 2026", ITN_KMART),
+    quotes: ["Our supply chains are not disrupted."],
+    who_affected: "No customers reported affected. Aldi says customer data was not affected.",
+    data_notes: "This is a news report quoting Aldi, not Aldi's own notice. iTnews reports Aldi says it is aware of a security incident, that customer data was not affected, and that it is restoring access to some internal applications and supplier systems. The cause has not been given and no link to Yotpo is reported. Aldi's own notice has not been read."
+  }
+});
+{ const n = EVENTS.find(e => e.id.endsWith("-nestle")); if (n) n.data_notes = (n.data_notes || "") + " On 20 December Have I Been Pwned added a Nestlé entry listing email addresses, employers, geographic locations, job titles, names and phone numbers for about 1 million accounts. HIBP attributes this to an extortion group's claim; it is not a Nestlé confirmation."; }
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
