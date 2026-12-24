@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-23";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -780,6 +780,31 @@ Object.assign(NOTICE, {
     quote_source: PRESS18("Cabrini Health, as quoted by ABC News, 17 December 2026", ABC_VIC17),
     quotes: ["We are aware that data associated with this incident has been published online"],
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
+  }
+});
+/* Sweep 23 December 2026 */
+const PRESS23 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-23" });
+const ABC_LIVE24 = "https://www.abc.net.au/news/2026-12-24/asx-markets-business-news-live-updates-thursday-24-december/107534058";
+const SC_REDCAT = "https://www.smartcompany.com.au/exclusive/redcat-cyber-breach-major-aussie-food-chains-loyalty-programs/";
+EVENTS.push(
+  ev("fantastic-furniture", "Fantastic Furniture", "2026-12-22", "retail", C, X, ["names", "email_addresses", "purchase_history"], { aliases: ["Fantastic"], via_vendor: "Yotpo", sources: [],
+    summary: "Fantastic Furniture emailed customers about a breach at Yotpo, an outside company that manages its product reviews. It says names, email addresses, order details and products bought may be affected, and that its own website and systems were not." }),
+  ev("redcat", "Redcat (food chain loyalty programs)", "2026-12-21", "food", C, "unknown", ["names", "email_addresses", "phone_numbers"], { aliases: ["Redcat Systems"], sources: [],
+    summary: "Redcat, which runs loyalty programs for several food chains, told customers it detected unauthorised activity in its IT environment in late November. Names, email addresses and phone numbers are listed. It has not said whether data was stolen, how many people are affected, or which chains." })
+);
+Object.assign(NOTICE, {
+  "fantastic-furniture": {
+    quote_source: PRESS23("Fantastic Furniture, as quoted in an ABC News live blog, 24 December 2026", ABC_LIVE24),
+    quotes: ["Fantastic Furniture's website and our own systems were not impacted."],
+    who_affected: "Fantastic Furniture customers whose details were held by Yotpo. The company has not said how many.",
+    not_exposed: ["passwords", "credit_cards", "phone_numbers"],
+    data_notes: "This is a news report quoting Fantastic Furniture, not the company's own notice. ABC reports the company says Yotpo confirmed on 13 December that an unauthorised third party downloaded some customer information, and that Yotpo does not store passwords or payment information and phone numbers were not affected. ABC does not give the date of the customer email; 22 December comes from The Nightly's list and has not been checked against the company. Its own notice has not been read."
+  },
+  "redcat": {
+    quote_source: PRESS23("Redcat, as reported by SmartCompany, 21 December 2026", SC_REDCAT),
+    quotes: [],
+    who_affected: "Customers of food chains that use Redcat loyalty programs. Redcat has not said how many people, or which chains, are affected.",
+    data_notes: "This is a news report on Redcat's notification, not Redcat's own notice. SmartCompany reports Redcat detected unauthorised activity in late November, lists names, email addresses and phone numbers, and says it has found no evidence the information has been misused, published or shared further. Redcat did not say whether data was stolen. SmartCompany names Nando's, Boost Juice and Chatime among Redcat's clients but says it is unclear which clients had customers affected. Boost Juice is also tracked here for a separate incident."
   }
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
