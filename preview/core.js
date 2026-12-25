@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-24";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -730,6 +730,7 @@ NOTICE["nsw-police-website"] = Object.assign(NOTICE["nsw-police-website"], {
   data_notes: "This is a news report quoting a NSW Police spokesperson. On 16 December ABC News reported that a third-party provider linked to the force's website was breached and a small number of documents were exported. The NSW Police Community Portal and GunSafe Portal were taken offline, so some online reporting and permit services are unavailable. Police have not said whose details were accessed."
 });
 /* Sweep 18 December 2026 */
+const PRESS24 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-24" });
 const PRESS18 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-18" });
 const ABC_JOBS17 = "https://www.abc.net.au/news/2026-12-17/jobs-report-test-asx-woolworths-boss-speaks/107509740";
 const ABC_VIC17 = "https://www.abc.net.au/news/2026-12-17/health-service-hacks-victoria-inevitable-cybersecurity-experts/107509898";
@@ -753,6 +754,17 @@ for (const [id, company, aliases, line] of [
 NOTICE["bonds"].quotes = ["Bonds' internal systems, including its website and payment systems, have not been affected."];
 NOTICE["bonds"].quote_source = PRESS18("Bonds, as quoted by ABC News, 17 December 2026", ABC_YOTPO);
 NOTICE["bonds"].data_notes += " ABC reports Bonds has disabled product reviews while it reviews Yotpo's security.";
+const SC_IKEA = "https://www.smartcompany.com.au/information-technology/ikea-australia-kmart-david-jones-yotpo-cyber-breach/";
+EVENTS.push(
+  ev("ikea-australia", "IKEA Australia", "2026-12-21", "retail", C, X, [], { aliases: ["IKEA", "Ikea"], via_vendor: "Yotpo", data_types_unspecified: true, sources: [],
+    summary: "IKEA Australia told customers that some customer data was accessed and downloaded through Yotpo, an outside company that runs product reviews and loyalty programs. IKEA says the breach was inside Yotpo's systems and its own were not affected. It has not said which data types were involved. Customers who left a product review in 2024 or earlier may be affected." }));
+NOTICE["ikea-australia"] = {
+  quote_source: PRESS24("IKEA Australia, as quoted by SmartCompany, 22 December 2026", SC_IKEA),
+  quotes: ["IKEA\u2019s own systems were not affected."],
+  who_affected: "Customers who submitted a product review in 2024 or earlier may be affected, according to SmartCompany. IKEA has not said how many.",
+  not_exposed: [],
+  data_notes: "This is a news report quoting IKEA Australia, not IKEA's own notice. SmartCompany says IKEA has not specified which data types were affected. It also reports IKEA urging customers to avoid clicking links or opening attachments, and to watch for scams impersonating IKEA about orders, refunds, warranties or deliveries. Yotpo told SmartCompany the unauthorised access has been contained."
+};
 EVENTS.push(
   ev("klevo-flywallet", "Klevo Group (Fly Wallet)", "2026-12-17", "finance", C, X, [], { aliases: ["Klevo", "FlyWallet", "Fly Wallet", "KLV"], data_types_unspecified: true, sources: [],
     affected_count_text: "About 1,800 Australian users",
