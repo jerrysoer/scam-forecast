@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-25";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -43,7 +43,8 @@ function ev(id, company, date, sector, status, impact, types, o) {
 const C = "confirmed", X = "exposed";
 const EVENTS = [
   ev("nestle", "Nestlé", "2026-12-11", "food", C, X, [], { aliases: ["Nestle"], data_types_unspecified: true,
-    data_notes: "Staff, partner and some customer data. It is not known whether Australians are affected.",
+    hibp_breach_id: "Nestle", affected_count_text: "About 1 million employee and guest accounts in a directory, per Have I Been Pwned",
+    data_notes: "Staff, partner and some customer data. It is not known whether Australians are affected. Have I Been Pwned lists email addresses, names, job titles, phone numbers, employers and locations from a staff and guest account directory.",
     attacker_claims: "Two ransomware groups have claimed responsibility. One says it holds 51GB of data including ID photos and payment logs.",
     summary: "The Swiss food company confirmed that staff, partner and some customer data was accessed. Its Australian staff were warned to watch for scams." }),
   ev("boost-juice", "Boost Juice", "2026-12-10", "retail", C, X, ["names", "dates_of_birth", "genders", "email_addresses", "geographic_locations"], {
@@ -783,6 +784,16 @@ Object.assign(NOTICE, {
   }
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
+/* Sweep of 25 Dec 2026 (Sydney). Backfill: disclosed 20 Dec, before the 72-hour window, but not yet tracked. */
+EVENTS.push(
+  ev("home-affairs", "Department of Home Affairs", "2026-12-20", "government", C, "unknown", [], { aliases: ["Home Affairs", "Department of Home Affairs online forms", "ImmiAccount"], data_types_unspecified: true, sources: [],
+    summary: "The federal department says a public-facing system that supports a single business function was hit by a cyber incident and that some online forms and portals were taken offline. It has not said whether any data was accessed.",
+    quote_source: { label: "Information Age, 21 December 2026 (news report quoting the department)", url: "https://ia.acs.org.au/article/2026/latest-attacks--home-affairs--kmart--officeworks--aldi--amp-bank.html", official: false, verified_at: "2026-12-25" },
+    quotes: ["As a precaution, some online forms and portals have been taken offline while investigations continue."],
+    who_affected: "Not stated. The department has not said whether any personal information was accessed.",
+    data_notes: "Information Age reports the department described a limited number of non-core online services and a public-facing system outside its core operational systems. No data types, counts or vendor were given. This is a news report quoting the department; the department's own notice has not been read.",
+    updated_at: "2026-12-25" })
+);
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 const PATTERNS = [
