@@ -794,6 +794,7 @@ EVENTS.push(
     data_notes: "Information Age reports the department described a limited number of non-core online services and a public-facing system outside its core operational systems. No data types, counts or vendor were given. This is a news report quoting the department; the department's own notice has not been read.",
     updated_at: "2026-12-25" })
 );
+{ const h = EVENTS.find(e => e.id.endsWith("-home-affairs")); h.sources = [h.quote_source]; }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 const PATTERNS = [
