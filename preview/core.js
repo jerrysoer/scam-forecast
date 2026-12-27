@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-26";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -781,6 +781,57 @@ Object.assign(NOTICE, {
     quotes: ["We are aware that data associated with this incident has been published online"],
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
+});
+/* Sweep 26 December 2026 */
+const PRESS26 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-26" });
+const ABC_SUPRE = "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746";
+const ABC_MATCHWORKS = "https://www.abc.net.au/news/2026-12-24/matchworks-data-cyber-attack-centrelink-medical-information/107535870";
+const ABC_DENTAL = "https://www.abc.net.au/news/2026-12-24/melbourne-university-dental-clinic-data-breach-victoria/107534284";
+const ABC_LIVE24 = "https://www.abc.net.au/news/2026-12-24/asx-markets-business-news-live-updates-thursday-24-december/107534058";
+EVENTS.push(
+  ev("supre", "Supr\u00e9", "2026-12-24", "retail", C, X, ["credit_cards", "names", "email_addresses", "phone_numbers", "physical_addresses"], { aliases: ["Supre"], via_vendor: "SkyGlue", sources: [],
+    affected_count_text: "More than 32,000 customers may have had card details stolen",
+    summary: "Fake payment window added to Supr\u00e9's online checkout through a third-party website monitoring tool. Supr\u00e9 says more than 32,000 customers may have had card details stolen. ABC News reports the skimming ran from 10 November to 24 December." }),
+  ev("matchworks", "MatchWorks", "2026-12-24", "employment services", C, X, ["names", "email_addresses", "phone_numbers", "dates_of_birth", "health_information", "government_ids"], { aliases: ["GenU", "Match Works"], sources: [],
+    affected_count_text: "25,000 clients contacted",
+    summary: "The employment services provider says it has contacted 25,000 clients whose information was accessed. ABC News reports, from an email MatchWorks sent clients, that it may include Centrelink customer reference numbers and payment information, disability and health information, names, contact details and dates of birth. What was accessed varied by client." }),
+  ev("melbourne-dental-clinic", "Melbourne Dental Clinic", "2026-12-23", "health", C, X, [], { aliases: ["University of Melbourne dental clinic", "Melbourne Teaching Health Clinics"], data_types_unspecified: true, sources: [],
+    summary: "The clinic emailed patients on 23 December that two former employees copied and removed patient information from its systems in November. It says this was not a cyber attack and has not confirmed exactly what was taken or how many patients are affected." }),
+  ev("fantastic-furniture", "Fantastic Furniture", "2026-12-24", "retail", C, X, ["names", "email_addresses", "purchase_history"], { aliases: ["Fantastic Furniture Australia"], via_vendor: "Yotpo", sources: [],
+    summary: "Fantastic Furniture says a breach at Yotpo, an outside company that runs its product reviews, exposed customer names, email addresses, order details and the products bought. It says its own website and systems were not affected." })
+);
+Object.assign(NOTICE, {
+  "supre": {
+    quote_source: PRESS26("Supr\u00e9 spokesperson, as quoted by ABC News, 24 December 2026", ABC_SUPRE),
+    quotes: ["Both our internal and independent cybersecurity specialists have verified that the website is now operating securely"],
+    who_affected: "Customers who paid at the Supr\u00e9 online checkout. Supr\u00e9 says more than 32,000 may have had card details stolen and that it has notified customers it believes were potentially affected.",
+    notification: "Supr\u00e9 says it notified all customers it believed were potentially affected.",
+    data_notes: "This is a news report quoting Supr\u00e9, not Supr\u00e9's own notice. The data types come from a security researcher's analysis of the malicious code (Dvuln, as reported by ABC), not from Supr\u00e9: card numbers, expiry dates, security codes, names, emails, phone numbers and postal addresses. ABC reports the code was added through SkyGlue, a third-party website monitoring tool, which Supr\u00e9 switched off, and that there was no sign payments by digital wallet were stolen the same way. ABC reports no fraud or scams linked to this attack so far."
+  },
+  "matchworks": {
+    quote_source: PRESS26("MatchWorks and GenU, as quoted by ABC News, 24 December 2026", ABC_MATCHWORKS),
+    quotes: ["We apologise deeply for what has occurred."],
+    who_affected: "About 25,000 MatchWorks clients, including people on government support payments. What was accessed varied by person; not all had health or Centrelink information accessed.",
+    notification: "MatchWorks says it has written directly to affected clients, restricted access and secured its systems. It urges clients to be wary of suspicious emails, texts and calls.",
+    data_notes: "This is a news report quoting MatchWorks and an email it sent clients, not MatchWorks' own notice. ABC reports some information was a flag only, such as a payment type without the dollar amount or a disability flag without details. ABC also reports Services Australia saying criminals cannot access people's records with a Customer Reference Number alone, and that it will identify people whose credentials may be compromised. ABC does not report how the attack happened or any scams yet."
+  },
+  "melbourne-dental-clinic": {
+    quote_source: PRESS26("Melbourne Dental Clinic, as quoted by ABC News, 24 December 2026", ABC_DENTAL),
+    quotes: ["This is not a cyber attack."],
+    who_affected: "Patients of the clinic in Carlton. The clinic has not said how many.",
+    notification: "The clinic emailed patients on the evening of 23 December and reported the breach to the OAIC.",
+    data_notes: "This is a news report quoting the clinic, not its own notice. The clinic says the information was copied and removed by two former employees, has been contained, and that it is reviewing what was involved. It asks patients to be extra alert to unexpected calls, emails or messages mentioning the clinic or their dental care. ABC says there is no suggestion the data was taken to be sold or used for crime."
+  },
+  "fantastic-furniture": {
+    quote_source: PRESS26("Fantastic Furniture, as quoted by ABC News live blog, 24 December 2026", ABC_LIVE24),
+    quotes: ["Fantastic Furniture's website and our own systems were not impacted,"],
+    who_affected: "Customers who ordered from Fantastic Furniture. It has not said how many.",
+    not_exposed: ["passwords", "credit_cards", "phone_numbers"],
+    data_notes: "This is a news report quoting Fantastic Furniture, not its own notice. It says Yotpo confirmed on 13 December that an unauthorised third party downloaded some customer information, and that Yotpo does not store passwords or payment information. The Nightly's list says customers were emailed on 22 December, which differs from the ABC entry dated 24 December."
+  }
+});
+NOTICE["nestle"] = Object.assign(NOTICE["nestle"] || {}, {
+  data_notes: "Staff, partner and some customer data. It is not known whether Australians are affected. Have I Been Pwned lists a N\u00e9stl\u00e9 breach added on 20 December 2026 covering about 1 million accounts, with email addresses, employers, locations, job titles, names and phone numbers. Source: Have I Been Pwned."
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
