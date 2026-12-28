@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-27";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -618,7 +618,7 @@ NOTICE["bunnings"] = Object.assign(NOTICE["bunnings"] || {}, {
   summary: "Bunnings has reported two linked incidents. Names, email addresses and some phone numbers in about 70,000 customer and supplier records were accessed, and then names, addresses, emails, phone numbers and order information from its online order systems.",
   who_affected: "Customers and suppliers in Australia and New Zealand with Bunnings accounts, and customers who ordered through Bunnings websites, apps or Bunnings Marketplace. Bunnings says it is working to confirm how many customers the second incident affects.",
   notification: "Bunnings says it is contacting affected customers and suppliers directly, and points customers to its data breach page for updates.",
-  data_notes: "On 10 December Bunnings said about 70,000 customer and supplier records were accessed, limited to names, email addresses and, in some cases, phone numbers. On 14 December it said its investigation had found further access to its online order systems, adding addresses and order information. It says the two incidents involve different systems but appear to share the same root cause, and that stores and online shopping are not disrupted."
+  data_notes: "On 26 and 27 December Bunnings emailed online customers again; ABC News, 27 December, reports the email lists names, email addresses, billing and delivery addresses, phone numbers, online order details and Flybuys account numbers as possibly accessed, and says Bunnings is 'not able to confirm whether other customers may have been affected'. Some people who got the email had earlier been told they were not affected. ABC does not give a new count. Source: news report quoting the company, not the company's notice. On 10 December Bunnings said about 70,000 customer and supplier records were accessed, limited to names, email addresses and, in some cases, phone numbers. On 14 December it said its investigation had found further access to its online order systems, adding addresses and order information. It says the two incidents involve different systems but appear to share the same root cause, and that stores and online shopping are not disrupted."
 });
 NOTICE["nab"] = Object.assign(NOTICE["nab"] || {}, {
   notice_link: READ("NAB statement", "https://www.nab.com.au/news/nab-updates/service-disruption-update"),
@@ -1143,6 +1143,19 @@ function checkMessage(text, sender) {
   };
 }
 
+EVENTS.push(
+  ev("praemium", "Praemium (Powerwrap)", "2026-12-24", "finance", C, X, ["names", "dates_of_birth"], { aliases: ["Praemium", "Powerwrap", "PPS"], sources: [],
+    affected_count_text: "Not yet known",
+    summary: "Praemium told the ASX that unauthorised access hit a secondary data environment for its Powerwrap platform. It says the information involved may include names, contact details, dates of birth and account information, and it has found no evidence client funds were accessed." })
+);
+NOTICE["praemium"] = {
+  notice_link: Object.assign(NL("Praemium ASX release: Important update regarding security incident for Powerwrap, 24 December 2026", "https://announcements.asx.com.au/asxpdf/20261224/pdf/07874wzcxy61sx.pdf"), { verified_at: "2026-12-27" }),
+  quotes: ["The information involved may include names, contact details, dates of birth and account information.", "We have found no evidence that client funds have been accessed."],
+  who_affected: "Powerwrap clients. Praemium is still working out who was affected and has not given a number.",
+  notification: "Praemium says it has reported the incident to the OAIC. The release does not say customers have been contacted.",
+  data_notes: "The incident was in a secondary data environment hosted on AWS, separate from Praemium's primary investment platform. Praemium says compromised credentials were revoked. The release does not say which contact details or account information were involved."
+};
+{ const p = EVENTS.find(e => e.id.endsWith("-praemium")); p.sources = [NOTICE["praemium"].notice_link]; }
 const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
   norm, ev, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
 if (typeof module !== "undefined") module.exports = CORE;
