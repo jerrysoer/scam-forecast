@@ -1155,6 +1155,7 @@ NOTICE["praemium"] = {
   notification: "Praemium says it has reported the incident to the OAIC. The release does not say customers have been contacted.",
   data_notes: "The incident was in a secondary data environment hosted on AWS, separate from Praemium's primary investment platform. Praemium says compromised credentials were revoked. The release does not say which contact details or account information were involved."
 };
+{ const p = EVENTS.find(e => e.id.endsWith("-praemium")); p.sources = [NOTICE["praemium"].notice_link]; }
 const CORE = { CUSTOM_GROUPS, customForecast, NOTICE_UNUSED, TIERS, tierOf, combinedExposure, WHO_UNUSED, UPDATED, SRC, TYPE_LABELS, EVENTS, PATTERNS, PLAYBOOK, LINKS, CHANNEL_LABELS, MAX_MESSAGE,
   norm, ev, COUNTRIES, country, setCountry, published, matchCompany, searchEvents, forecastEvent, forecastTypes, mapDataTypes, stepsFor, checkMessage };
 if (typeof module !== "undefined") module.exports = CORE;
