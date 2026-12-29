@@ -30,7 +30,7 @@ ok("qantas -> none", C.matchCompany("qantas").kind === "none");
 
 let w = fc("woolworths"); ok("Woolworths includes points + impersonation", ids(w).includes("points-expiring") && ids(w).includes("impersonation-call"), ids(w));
 console.log("  Woolworths top3:", ids(w).slice(0, 3), w.items.slice(0, 5).map(i => i.score));
-ok("Bunnings: no points-expiring without loyalty numbers", !ids(fc("bunnings")).includes("points-expiring"), ids(fc("bunnings")));
+ok("Bunnings: points-expiring follows the Flybuys numbers ABC reported on 27 Dec", ids(fc("bunnings")).includes("points-expiring"), ids(fc("bunnings")));
 ok("Lorna Jane: no points-expiring", !ids(fc("lorna jane")).includes("points-expiring"));
 ok("who_affected keys all matched", C.WHO_UNUSED.length === 0, C.WHO_UNUSED);
 ok("who_affected set on 76 events", C.EVENTS.filter(e => e.who_affected).length === 76, C.EVENTS.filter(e => e.who_affected).length);
