@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-28";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -783,6 +783,19 @@ Object.assign(NOTICE, {
   }
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
+/* Sweep 28 December 2026 */
+const PRESS28 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-28" });
+{
+  const b = EVENTS.find(e => e.id.endsWith("-bunnings"));
+  const src = PRESS28("ABC News, 27 December 2026: Bunnings data breach could be larger than first thought", "https://www.abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944");
+  b.sources = [b.sources[0], src].concat(b.sources.slice(1));
+  b.updated_at = "2026-12-28";
+  if (!b.data_types.includes("loyalty_numbers")) b.data_types = b.data_types.concat("loyalty_numbers");
+  b.quotes = b.quotes.concat(["may have been illegally accessed"]);
+  b.affected_count_text = "About 70,000 records in the first incident. Bunnings has not said how many online customers may now be affected";
+  b.who_affected += " On 26 and 27 December Bunnings emailed all customers who shopped online to say their information may have been accessed. It has not said how many people that is.";
+  b.data_notes += " On 27 December ABC News reported that Bunnings emailed all online customers over the Boxing Day weekend, warning that their information 'may have been illegally accessed', and listed names, email addresses, billing and delivery addresses, phone numbers, online order details and Flybuys account numbers. ABC says Bunnings reports no evidence that passwords, dates of birth or credit card details were accessed, and that some recipients had earlier been told they were not affected. This update comes from news reports (ABC News, 27 and 28 December), not from a Bunnings page we could read.";
+}
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 const PATTERNS = [
