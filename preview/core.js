@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-29";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -782,8 +782,45 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 29 December 2026 */
+const PRESS29 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-29" });
+const ABC_SUPRE = "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746";
+const ABC_ELX27 = "https://www.abc.net.au/news/2026-12-27/electrolux-malicious-code-18000-customers/107538966";
+const ABC_BUN27 = "https://www.abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944";
+EVENTS.push(
+  ev("supre", "Supré", "2026-12-24", "retail", C, X, ["names", "email_addresses", "phone_numbers", "physical_addresses", "credit_cards"], { aliases: ["Supre", "Cotton On Group"], via_vendor: "SkyGlue", sources: [],
+    affected_count_text: "More than 32,000 customers may have had card details stolen (estimate)",
+    summary: "Supré says more than 32,000 customers may have had card details stolen by code that showed a look-alike payment window on its online checkout. ABC News reports the code ran from 10 November to 24 December and reached the site through a third-party website monitoring tool. Supré says it has notified customers it believed were affected." }),
+  ev("electrolux", "Electrolux (and Westinghouse, AEG, Beefeater, Unilux)", "2026-12-25", "retail", C, X, ["names", "email_addresses", "phone_numbers", "physical_addresses", "credit_cards"], { aliases: ["Electrolux Australia", "Westinghouse", "AEG Australia", "Beefeater BBQ", "BeefEater", "Unilux", "Unilux Accessories"], sources: [],
+    affected_count_text: "About 18,000 consumers may be impacted (preliminary, per Electrolux)",
+    summary: "Electrolux says about 18,000 consumers who entered card details at checkout on five of its Australian shop sites between 1 September and 25 December may be affected, after code on the checkout sent details to an unauthorised form. It says the attacker got in through one of its third-party suppliers." })
+);
+Object.assign(NOTICE, {
+  "supre": {
+    quote_source: PRESS29("Supré, as quoted by ABC News, 24 December 2026", ABC_SUPRE),
+    quotes: ["more than 32,000 customers may have had their credit card details stolen", "Both our internal and independent cybersecurity specialists have verified that the website is now operating securely."],
+    who_affected: "Customers who paid by card on the Supré online checkout while the code was live. Supré has notified those it believed were potentially affected.",
+    notification: "Supré says it notified all the customers it believed were potentially affected. ABC reports Supré has advised replacing cards where it notified customers directly.",
+    data_notes: "This is a news report quoting Supré, not Supré's own notice (needs a browser read). ABC reports the code captured card numbers, expiry dates and security codes, plus names, email addresses, phone numbers and postal addresses, ran from 10 November to 24 December, and targeted about 30 per cent of site traffic. It says the code was added through a third-party monitoring tool called SkyGlue, and found no sign that Apple Pay, Google Pay or PayPal payments were taken the same way. The 32,000 figure is an estimate. ABC says researchers documented the code on 23 December; the date shown follows the ABC report date."
+  },
+  "electrolux": {
+    quote_source: PRESS29("Electrolux, as quoted by ABC News, 27 December 2026", ABC_ELX27),
+    quotes: ["approximately 18,000 consumers may be impacted by this incident", "may include names, email addresses, postal addresses, phone numbers, and credit card details."],
+    who_affected: "Consumers who entered payment card details at checkout on the Electrolux, Westinghouse, AEG, Beefeater BBQ and Unilux Accessories shop sites between 1 September and 25 December 2026. The count is preliminary.",
+    notification: "Electrolux says it will contact affected consumers as soon as it has further clarity on contact details. ABC reports at least one customer had not yet received an email. Electrolux says anyone seeing suspicious transactions should contact their card issuer.",
+    data_notes: "This is a news report quoting Electrolux, not Electrolux's own notice (needs a browser read). ABC reports (26 December) the company disabled its payment gateways on 25 December, now says all sites are operating normally, and that its investigation has found no evidence that its core systems or databases were compromised; that statement does not say card details entered at checkout were safe. ABC says the attacker got in through a third-party supplier, not named. An earlier ABC report (25 December) said a look-alike payment window collected card details and then showed the real one. Forensic investigations are ongoing."
+  }
+});
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
+{
+  const b = EVENTS.find(e => e.id.endsWith("-bunnings"));
+  b.affected_count_text = "About 70,000 records in the first incident. Bunnings has emailed all online customers and says it cannot confirm whether others were affected";
+  b.who_affected += " On 26 and 27 December Bunnings emailed all customers who have shopped online, including some who had earlier been told their information was not affected.";
+  b.data_notes += " ABC News (27 December) reports Bunnings' new emails say personal information on its e-commerce platforms may have been illegally accessed, possibly names, email addresses, billing and delivery addresses, telephone numbers, online order details and Flybuys account numbers, and that Bunnings has found no evidence passwords, dates of birth or credit card details were accessed. Flybuys account numbers are named as possible, not confirmed, so they are not added to the data types. Bunnings says it has fixed the common root cause and is not able to confirm whether other customers may have been affected. This is a news report; the Bunnings data breach page returned 403 to us.";
+  b.sources = [PRESS29("Bunnings emails to online customers, as reported by ABC News, 27 December 2026", ABC_BUN27)].concat(b.sources);
+  b.updated_at = "2026-12-29";
+}
 
 const PATTERNS = [
   { id: "points-expiring", name: "Fake 'points expiring' messages", triggered_by: ["loyalty_numbers", "email_addresses", "phone_numbers"], requires_all: ["loyalty_numbers"], channel: "sms", severity: 2, sectors: ["retail", "hospitality"],
