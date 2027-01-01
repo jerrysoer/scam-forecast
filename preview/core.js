@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2026-12-31";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -782,7 +782,83 @@ Object.assign(NOTICE, {
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
 });
+/* Sweep 31 December 2026 (Sydney). Every source below is a news report quoting the company, read in full on 31 December; the companies' own pages were not read. */
+const PRESS31 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2026-12-31" });
+const ABC_COMMSEC = "https://www.abc.net.au/news/2026-12-31/commsec-clients-passport-details-stolen-cyber-attack/107548210";
+const ABC_EQUIFAX = "https://www.abc.net.au/news/2026-12-31/equifax-customers-fraudulent-loan-pepper-money/107546766";
+const ABC_LEW = "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748";
+const ABC_BUNNINGS27 = "https://www.abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944";
+EVENTS.push(
+  ev("commsec", "CommSec", "2026-12-31", "finance", C, X, ["passport_numbers"], { aliases: ["Commonwealth Securities", "CBA CommSec"], via_vendor: "AU10TIX", sources: [],
+    affected_count_text: "Not disclosed. A subset of customers with international trading accounts",
+    summary: "CommSec is telling some customers that copies of their passport or photo ID were taken in a breach at AU10TIX, an outside company that checks identity documents for its clients." }),
+  ev("equifax-australia", "Equifax Australia", "2026-12-31", "finance", C, X, [], { aliases: ["Equifax", "Equifax credit reports"], data_types_unspecified: true, sources: [],
+    affected_count_text: "Not known. ABC knows of at least 10 people told of a loan attempt",
+    summary: "Equifax says someone used login details issued to one of its lending customers to look up individual credit files over three days. Some people have since been told of a $1,000 loan attempt in their name." }),
+  ev("peter-alexander", "Peter Alexander", "2026-12-31", "retail", C, X, ["names", "email_addresses", "phone_numbers"], { aliases: ["Peter Alexander Australia"], sources: [],
+    summary: "The retailer says first names and email addresses were taken, plus last names and mobile numbers where customers gave them." }),
+  ev("smiggle", "Smiggle", "2026-12-31", "retail", C, X, ["names", "email_addresses", "phone_numbers"], { aliases: ["Smiggle Australia"], sources: [],
+    summary: "The retailer says first names and email addresses were taken, plus last names and mobile numbers where customers gave them." }),
+  ev("mycar", "mycar Tyre & Auto", "2026-12-31", "retail", C, X, ["names", "credit_cards"], { aliases: ["mycar", "mycar Tyre and Auto"], sources: [],
+    summary: "The company says names, contact details and partial card numbers of some customers who booked services online were taken." })
+);
+Object.assign(NOTICE, {
+  "commsec": {
+    quote_source: PRESS31("CommSec, as quoted by ABC News, 31 December 2026", ABC_COMMSEC),
+    quotes: ["The majority of affected customers have been informed and we're working to contact the remaining customers."],
+    who_affected: "A subset of CommSec customers with international trading accounts. The Commonwealth Bank, CommSec's owner, declined to say how many.",
+    notification: "CommSec says most affected customers have been told and it is contacting the rest. Its message to customers recommends contacting the Australian Passport Office.",
+    data_notes: "This is a news report quoting CommSec, not CommSec's own notice. ABC reports passport images or photo ID were taken, and one customer said selfie images submitted with the passport were included. The report does not say whether other details were taken. AU10TIX says it found the problem on 25 November and fixed it within hours; the AU10TIX breach was first disclosed on 5 December. CommSec says it was told of its exposure on 21 December. ABC says Coinbase, Saxo Bank and Payoneer have also said customers were exposed through AU10TIX. The date shown is when CommSec began telling customers."
+  },
+  "equifax-australia": {
+    quote_source: PRESS31("Equifax Australia, as quoted by ABC News, 31 December 2026", ABC_EQUIFAX),
+    quotes: ["unauthorised third party used credentials assigned to an Equifax Australia lending customer"],
+    who_affected: "People whose credit files were looked up. The number is not clear. ABC knows of at least 10 people who were notified of a $1,000 loan attempt in their name from Pepper Money.",
+    notification: "Equifax says it will notify affected people by mail, remove the unauthorised enquiries and place blocks on their credit reports.",
+    data_notes: "This is a news report quoting Equifax, not Equifax's own notice. ABC reports the access ran over three days, Equifax has disabled the access, and its own investigations found no sign its systems were compromised. The report does not say which fields of a credit file were viewed. Pepper Money's chief executive is quoted saying the company did not request the checks, has received no related loan applications and that its systems have not been compromised. Both say they are investigating. The exact dates of the access are not given."
+  },
+  "peter-alexander": {
+    quote_source: PRESS31("Peter Alexander, as quoted by ABC News, 1 January 2027", ABC_LEW),
+    quotes: ["avoid clicking on suspicious links"],
+    who_affected: "Customers of Peter Alexander. The company has not said how many.",
+    not_exposed: ["passwords", "physical_addresses", "dates_of_birth", "credit_cards", "purchase_history"],
+    notification: "ABC reports emails were sent to customers and a statement was posted on the website on 31 December.",
+    data_notes: "This is a news report quoting the company. ABC reports passwords, addresses, dates of birth, card or payment details and order details were not accessed, and that the site is open and taking orders. It is not known whether Peter Alexander and Smiggle (both owned by the same investor) were hit in one attack or separately, and no vendor was named."
+  },
+  "smiggle": {
+    quote_source: PRESS31("Smiggle, as quoted by ABC News, 1 January 2027", ABC_LEW),
+    quotes: ["avoid clicking on suspicious links"],
+    who_affected: "Customers of Smiggle. The company has not said how many.",
+    not_exposed: ["passwords", "physical_addresses", "dates_of_birth", "credit_cards", "purchase_history"],
+    notification: "ABC reports emails were sent to customers and a statement was posted on the website on 31 December.",
+    data_notes: "This is a news report quoting the company. ABC reports passwords, addresses, dates of birth, card or payment details and order details were not accessed, and that the site is open and taking orders. It is not known whether Smiggle and Peter Alexander (both owned by the same investor) were hit in one attack or separately, and no vendor was named."
+  },
+  "mycar": {
+    quote_source: PRESS31("mycar Tyre & Auto, as quoted by ABC News, 1 January 2027", ABC_LEW),
+    quotes: [],
+    who_affected: "Some customers who booked services online. In-store bookings were not affected. The company has not said how many.",
+    data_notes: "This is a news report quoting the company's website statement of 31 December. ABC reports the company found the problem on 23 December. Names, contact details and partial card numbers were taken. Full card numbers were not. The report does not say which contact details."
+  }
+});
+/* Updates to incidents already tracked (31 Dec) */
+Object.assign(NOTICE["bunnings"], {
+  affected_count_text: "About 70,000 records in the first incident. Bunnings now says any customer who shopped online may be affected and cannot confirm how many",
+  data_notes: NOTICE["bunnings"].data_notes + " On 26 and 27 December Bunnings emailed customers who had shopped online. ABC News reports (27 December) the emails say names, email addresses, billing and delivery addresses, phone numbers, online order details and Flybuys account numbers may have been accessed (Flybuys numbers are noted here and not yet counted in the data types), and not passwords, dates of birth or credit card details. Bunnings told ABC it could not confirm how many customers are affected, and some people who got the new emails had earlier been told they were not affected."
+});
+Object.assign(NOTICE["woolworths"], {
+  notice_link: Object.assign({}, NOTICE["woolworths"].notice_link, { verified_at: "2026-12-31" }),
+  notes: "Woolworths is investigating a further attack after the first incident announced on 4 December, and shut its online retail operations as a precaution. On 31 December its page still said online ordering and the Woolworths app were not available yet."
+});
+NOTICE["woolworths"].service_impact = Object.assign({}, NOTICE["woolworths"].service_impact, { as_of: "2026-12-31",
+  note: NOTICE["woolworths"].service_impact.note + " On 31 December the page said stores are open, online ordering is not available yet, and it is working to bring back online ordering and the Woolworths app \"in the coming weeks\". It said Everyday Rewards cards still work in store, points earned from 3pm on 8 December to 6am on 12 December will be added once systems are restored, and the Bank for Christmas re-lock date was extended to 31 January 2027." });
+NOTICE["nestle"] = Object.assign(NOTICE["nestle"] || {}, {
+  data_types: ["names", "email_addresses", "phone_numbers", "employment_details", "geographic_locations"], data_types_unspecified: false,
+  data_notes: (NOTICE["nestle"] && NOTICE["nestle"].data_notes || "Staff, partner and some customer data. It is not known whether Australians are affected.") + " Have I Been Pwned added a Nestl\u00e9 entry on 20 December covering about 1 million employee and guest accounts, with email addresses, names, job titles, phone numbers, employers and locations. HIBP says the extortion group published a copy of the directory, and quotes Nestl\u00e9 saying the breach contained information on employees and certain consumer and partner data. It is not known whether Australians are included."
+});
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
+for (const [k, src] of [["bunnings", PRESS31("ABC News, 27 December 2026: Bunnings data breach could be larger than first thought", ABC_BUNNINGS27)], ["nestle", PRESS31("Have I Been Pwned: Nestl\u00e9 (added 20 December 2026)", "https://haveibeenpwned.com/")]]) {
+  const e = EVENTS.find(x => x.id.endsWith("-" + k)); e.sources = e.sources.concat([src]); e.updated_at = "2026-12-31";
+}
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
 
 const PATTERNS = [
