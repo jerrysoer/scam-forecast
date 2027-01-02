@@ -1,5 +1,5 @@
 /* Scam Forecast preview: data + pure logic (PRD v1.1 §7, §10). Shared by the page and the node test. */
-const UPDATED = "2026-12-18";
+const UPDATED = "2027-01-01";
 const SRC = { label: "The Nightly, list of hacked Australian companies (updated 11 Dec 2026)", url: "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109" };
 
 const TYPE_LABELS = {
@@ -781,6 +781,81 @@ Object.assign(NOTICE, {
     quotes: ["We are aware that data associated with this incident has been published online"],
     data_notes: "Limited patient information was potentially taken, along with business data. ABC reports on 17 December that Cabrini says administrative information may have been accessed, that no core records were compromised, and that data from the incident has been published online. This is a news report quoting Cabrini; its own notice has not been read."
   }
+});
+/* Sweep 1 January 2027 (Sydney). News reports only: no company notice could be read this run. */
+const PRESS27 = (label, url) => Object.assign(PRESS(label, url), { verified_at: "2027-01-01" });
+const ABC_SMIGGLE27 = "https://www.abc.net.au/news/2027-01-01/smiggle-peter-alexander-hacks-customer-data-taken/107549748";
+const SBS_CW27 = "https://www.sbs.com.au/news/article/chemist-warehouse-cyberattack/84gapj1d2";
+const ABC_COMMSEC27 = "https://www.abc.net.au/news/2026-12-31/commsec-clients-passport-details-stolen-cyber-attack/107548210";
+const ABC_EQUIFAX27 = "https://www.abc.net.au/news/2026-12-31/equifax-customers-fraudulent-loan-pepper-money/107546766";
+for (const [id, company, aliases] of [["smiggle", "Smiggle", []], ["peter-alexander", "Peter Alexander", []]]) {
+  EVENTS.push(ev(id, company, "2026-12-31", "retail", C, X, ["names", "email_addresses", "phone_numbers"], {
+    aliases, sources: [],
+    summary: company + " says an unauthorised third party accessed some customers' names, email addresses and phone numbers in Australia and New Zealand. It says more sensitive details were not accessed. It has not said how many customers are affected." }));
+  NOTICE[id] = {
+    quote_source: PRESS27(company + ", as quoted by ABC News, 1 January 2027", ABC_SMIGGLE27),
+    quotes: ["more sensitive information was not accessed", "We recommend that you avoid clicking on suspicious links"],
+    who_affected: "Some " + company + " customers in Australia and New Zealand. The company has not said how many.",
+    notification: "The company says it has contacted affected customers directly.",
+    not_exposed: ["passwords", "physical_addresses", "dates_of_birth", "credit_cards"],
+    contact_rule: { text: company + " tells customers to be careful with unexpected emails, texts and calls, including ones that appear to come from the retailer.", quote: "We recommend that you avoid clicking on suspicious links" },
+    data_notes: "This is a news report quoting the company, not the company's notice (its own page has not been read). ABC reports the statements were issued on 31 December 2026 and that first names and email addresses were taken, plus last names and mobile numbers where customers had given them. It reports passwords, addresses, dates of birth, payment details and order details were not accessed. The report does not name a vendor and says it is not known whether Smiggle and Peter Alexander (both owned by Premier Investments) were hit in one attack or two. The website stays online and orders are being accepted. No scam linked to this incident is described."
+  };
+}
+EVENTS.push(
+  ev("chemist-warehouse", "Chemist Warehouse", "2027-01-01", "retail", C, X, ["credit_cards"], { aliases: ["Chemist Warehouse Australia", "Sigma Healthcare"], sources: [],
+    affected_count_text: "About 4,300 customers in Australia and New Zealand",
+    summary: "A company spokesperson says about 4,300 customers' details were accessed from a record of declined online payments, including the last four digits and expiry dates of cards. It says no personal health information was accessed. The website is offline until further notice." }),
+  ev("mycar-tyre-auto", "mycar Tyre & Auto", "2027-01-01", "retail", C, X, ["names", "credit_cards"], { aliases: ["mycar", "Mycar Tyre and Auto"], sources: [],
+    summary: "The tyre and auto chain says customers who booked a service online had names, contact details and partial card numbers accessed. It says no full card numbers were accessed and in-store bookings were not affected. It has not said how many customers." }),
+  ev("commsec-au10tix", "CommSec", "2026-12-31", "finance", C, X, ["passport_numbers", "government_ids"], { aliases: ["AU10TIX"], via_vendor: "AU10TIX", sources: [],
+    summary: "ABC reports some CommSec clients had passport or photo ID images and identity selfies stolen in an attack on AU10TIX, an ID-verification provider. CommSec says most affected customers have been told. It has not said how many." }),
+  ev("equifax-australia", "Equifax Australia", "2026-12-31", "finance", C, X, [], { aliases: ["Equifax", "Equifax credit file"], data_types_unspecified: true, sources: [],
+    summary: "Equifax Australia says an unauthorised third party used credentials assigned to one of its lending customers to access individual credit files over three days. Some people report loan attempts made in their name. Equifax says its own systems were not compromised." }),
+  ev("wa-dlgirs-fuelwatch", "WA Department of Local Government, Industry Regulation and Safety (FuelWatch)", "2027-01-01", "government", C, "unknown", [], { aliases: ["FuelWatch", "WA DLGIRS", "Western Australia FuelWatch"], data_types_unspecified: true, sources: [],
+    summary: "The WA department shut down the FuelWatch website and some other systems after suspicious cyber activity was detected. It calls the shutdown a preventative measure. No data loss has been reported in the report we read." })
+);
+Object.assign(NOTICE, {
+  "chemist-warehouse": {
+    quote_source: PRESS27("Chemist Warehouse spokesperson, as quoted by SBS News (AAP), 1 January 2027", SBS_CW27),
+    quotes: ["There was no personal health information accessed.", "Each of those customers will be personally contacted to inform them of the breach and what they can do to protect themselves."],
+    who_affected: "About 4,300 customers in Australia and New Zealand, per the spokesperson.",
+    notification: "The spokesperson says each affected customer will be contacted personally.",
+    not_exposed: ["health_information"],
+    data_notes: "This is a news report quoting a company spokesperson, not the company's notice (its site was offline and has not been read). The report says hackers first accessed the records several weeks before the breach was identified and halted on 29 December, and that the data came from a system that flagged declined online payments as possibly fraudulent. It lists some personal information plus the last four digits and expiry dates of cards used in those payments, and does not say which personal details. The website is offline until further notice with no restore date. Card numbers are not reported as complete."
+  },
+  "mycar-tyre-auto": {
+    quote_source: PRESS27("mycar Tyre & Auto, as quoted by ABC News, 1 January 2027", ABC_SMIGGLE27),
+    quotes: ["No full card numbers were accessed and in-store bookings were not affected."],
+    who_affected: "Customers who booked a service online. The company has not said how many.",
+    not_exposed: [],
+    data_notes: "This is a news report quoting the company, not the company's notice. ABC reports names, contact details and partial credit card numbers were taken, and that the breach was first identified on 23 December. The report names no vendor and gives no count. The date shown is the date of the report."
+  },
+  "commsec-au10tix": {
+    quote_source: PRESS27("CommSec, as quoted by ABC News, 31 December 2026", ABC_COMMSEC27),
+    quotes: ["The majority of affected customers have been informed and we're working to contact the remaining customers."],
+    who_affected: "CommSec clients whose ID was checked by AU10TIX. ABC understands only some clients with international trading accounts are affected. CommSec would not give a number.",
+    notification: "CommSec says most affected customers have been told and it is contacting the rest. ABC reports its message to customers recommends contacting the Australian Passport Office.",
+    not_exposed: [],
+    data_notes: "This is a news report quoting CommSec, not a CommSec notice. ABC reports passport or photo ID images and selfies submitted for ID checks were stolen from AU10TIX, a vendor, in November. AU10TIX says it found the breach on 25 November; it was first disclosed on 5 December, and CommSec says it was told on 21 December. ABC says Coinbase, Saxo Bank and Payoneer have also confirmed customers were exposed through the same breach. The report does not say whether account or financial data was involved."
+  },
+  "equifax-australia": {
+    quote_source: PRESS27("Equifax Australia, as quoted by ABC News, 31 December 2026", ABC_EQUIFAX27),
+    quotes: ["unauthorised third party used credentials assigned to an Equifax Australia lending customer"],
+    who_affected: "People whose credit files were accessed. Equifax has not said how many.",
+    notification: "Equifax says it will notify affected people by mail and place blocks on their credit reports.",
+    not_exposed: [],
+    data_notes: "This is a news report quoting Equifax, not its notice. The report does not list the data types in the files. ABC says it knows of at least 10 people told someone tried to take out a $1,000 loan in their name from Pepper Money; customers report this, and Pepper Money says it did not request the checks and its systems have not been compromised. Equifax says it disabled the credentials and that its investigations have not shown its own systems were compromised."
+  },
+  "wa-dlgirs-fuelwatch": {
+    quote_source: PRESS27("WA Department of Local Government, Industry Regulation and Safety, as reported by SBS News (AAP), 1 January 2027", SBS_CW27),
+    quotes: ["a preventative measure"],
+    who_affected: "Not stated. The report says form submissions, licence renewals and online payments were affected by the shutdown.",
+    data_notes: "This is a news report, not a department notice. It says the FuelWatch website was shut down after suspicious cyber activity was detected, and the department also shut down its website and some other systems over the New Year weekend. It does not say any data was taken."
+  }
+});
+Object.assign(NOTICE["woolworths"], {
+  notes: NOTICE["woolworths"].notes + " On 31 December ABC News reported Woolworths told the ASX sales were hit by about $1.0 billion between 8 and 30 December, and that online shopping and core retail systems are expected back by the end of January. ABC's page carries a related headline saying online shopping restarts in 2027; the two were not reconciled."
 });
 for (const e of EVENTS) { const k = e.id.replace(/^[a-z]{2}-\d{4}-\d{2}-\d{2}-/, ""); if (NOTICE[k]) { Object.assign(e, NOTICE[k]); e.updated_at = (src0 => src0 && src0.verified_at || "2026-12-11")(e.quote_source || e.notice_link); const src = e.quote_source || e.notice_link; if (src) e.sources = [src].concat(e.sources); } }
 const NOTICE_UNUSED = Object.keys(NOTICE).filter(k => !EVENTS.some(e => e.id.endsWith("-" + k)));
